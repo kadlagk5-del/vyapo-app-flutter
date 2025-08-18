@@ -1,0 +1,13 @@
+class AppImages {
+   AppImages._();
+  ///file extension icon paths
+  static const String pdfFileExtensionIcon = "assets/extension_icons/pdf_icon.png";
+  static const String docFileExtensionIcon = "assets/extension_icons/doc_icon.png";
+  static const String fileExtensionIcon = "assets/extension_icons/file_icon.png";
+  static const String statsBottomSheetIcon = "assets/images/stats.svg";
+  static const String bookMarkSvgIcon = "assets/images/bookmark.svg";
+  static const String emojiHappySvgIcon ='assets/images/emoji_happy.svg';
+  static const String emojiSadSvgIcon ='assets/images/emoji_sad.svg';
+  static const String differAddSvgIcon='assets/images/diff_added.svg';
+  static const String arrowCircleLeftBackIcon='assets/images/arrow_circle_left.svg';
+}

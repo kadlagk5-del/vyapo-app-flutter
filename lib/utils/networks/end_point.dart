@@ -1,0 +1,21 @@
+import '../../environment_config/environment_config.dart';
+class EndPoint {
+  EndPoint._();
+
+  static var appId = EnvironmentConfiguration.appId;
+  static var appBaseUrl = EnvironmentConfiguration.baseUrlApi;
+  static var transactionBaseUrl =EnvironmentConfiguration.transactionBaseApi;
+
+
+  // use here your API endpoints
+  static const String refreshTokenUrl = '/auth/api/auth/refresh-token';
+  static const String sendOtpUrl='/auth/api/auth/request-otp';
+  static const String verifyOtpUrl='/auth/api/auth/verify-otp';
+  static const String loginUrl = '/auth/api/auth/login';
+  static const String groupUrl = '/auth/api/clients';
+  static const String getDeviceUrl = '/auth/api/clients/';
+  static const String saveFirebaseToken = '/auth/api/firebase-tokens';
+  static  String transactionUrl='http://$transactionBaseUrl/transactions_by_filter';
+  static  String transactionBalenceApi= 'http://$transactionBaseUrl/balance';
+
+}

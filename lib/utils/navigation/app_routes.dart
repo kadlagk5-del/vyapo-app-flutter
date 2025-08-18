@@ -1,0 +1,13 @@
+class AppRoutes {
+  AppRoutes._();
+  static const String defaultLocation = "/";
+  static const String splash = '/splash';
+  static const String home = "/home";
+  static const String accountTypes = "/account-types";
+  static const String clientScreen = "/client-screen";
+  static const String supplierScreen = "/supplier-screen";
+  static const String transactionScreen = "/transaction-screen";
+  static const String loginScreen = "/login-screen";
+  static const String phoneOtpLoginScreen = "/phone-otp-login-screen";
+  static const String organizationScreen = "/organization-screen";
+}

@@ -1,0 +1,145 @@
+import 'dart:developer';
+import 'package:dio/dio.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:go_router/go_router.dart';
+
+import '../constants/app_strings/local_storage_key_strings.dart';
+import 'api_logger.dart';
+import 'end_point.dart';
+
+enum RefreshTokenStatus { active, expired, fail, pending }
+
+enum ErrorCheckResults { end, retry, next, renewSession }
+
+class AppInterceptor extends Interceptor {
+  AppInterceptor(
+    this._baseUrl, {
+    this.skipUnauthorizedHandler = false,
+  });
+
+  final String _baseUrl;
+  final bool skipUnauthorizedHandler;
+
+  @override
+  Future<void> onRequest(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
+    options.extra['skipUnauthorizedHandler'] = skipUnauthorizedHandler;
+    handler.next(options);
+  }
+
+  @override
+  Future<void> onResponse(
+    Response response,
+    ResponseInterceptorHandler handler,
+  ) async {
+    return handler.next(response);
+  }
+
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) async {
+    Response? response = err.response;
+    final skipHandler = err.requestOptions.extra['skipUnauthorizedHandler'] as bool? ?? false;
+    if (err.response?.statusCode == 401) {
+      if (skipHandler) {
+        handler.next(err);
+        return;
+      }
+
+      String? newAccessToken;
+      Map<String, dynamic> loginResp = GetStorage().read(LocalStorageKeyStrings.loginResp)??{};
+      if (loginResp.isEmpty) {
+        logout();
+        return;
+      }
+
+    // final loginResponse = LoginResponse.fromJson(loginResp);
+
+
+      // newAccessToken = await onRequireRefreshAccessToken(response, loginResponse.refreshToken ?? '');
+
+      try {
+        final requestOptions = err.response!.requestOptions;
+        requestOptions.headers['Authorization'] = 'Bearer $newAccessToken';
+
+        final dioRefresh = Dio(
+          BaseOptions(
+            baseUrl: requestOptions.baseUrl,
+            headers: <String, String>{'accept': 'application/json'},
+          ),
+        );
+
+        final response = await dioRefresh.request<dynamic>(
+          requestOptions.path,
+          data: requestOptions.data,
+          queryParameters: requestOptions.queryParameters,
+          options: Options(
+            method: requestOptions.method,
+            headers: requestOptions.headers,
+          ),
+        );
+
+        return handler.resolve(response);
+      } on DioException catch (e) {
+        if (e.response?.statusCode == 401) {
+          logout();
+        }
+      }
+    }
+
+    handler.next(err);
+  }
+
+Future<String?> onRequireRefreshAccessToken(Response? response, String refreshToken) async {
+  try {
+    const refreshTokenUrl = EndPoint.refreshTokenUrl;
+    GetStorage().remove(LocalStorageKeyStrings.refreshToken);
+    Uri uri = Uri.https(_baseUrl, refreshTokenUrl);
+    final resp = await Dio().postUri(uri, data: {
+      'refresh_token': refreshToken,
+    });
+    final newRefreshToken = resp.data['refresh_token'];
+    GetStorage().write(LocalStorageKeyStrings.refreshToken, newRefreshToken);
+
+    final accessToken = resp.data['assess_token'];
+    if (accessToken != null) {
+      GetStorage().write(LocalStorageKeyStrings.authToken, "$accessToken");
+    }
+
+    return accessToken;
+  } catch (e, stack) {
+    log('Error while refreshing token: $e\n$stack');
+    return null;
+  }
+}}
+
+
+logout() async {
+  await GetStorage().erase();
+  LocalStorageKeyStrings.appNavKey.currentContext!.go('/');
+}
+
+class Logging extends Interceptor {
+  final Dio dio;
+
+  Logging(this.dio);
+
+  @override
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    ApiLogger.logDioRequest(options);
+    return super.onRequest(options, handler);
+  }
+
+  @override
+  void onResponse(Response response, ResponseInterceptorHandler handler) {
+    ApiLogger.logDioResponse(response);
+    return super.onResponse(response, handler);
+  }
+
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) {
+    ApiLogger.logDioError(err);
+    return super.onError(err, handler);
+  }
+}
