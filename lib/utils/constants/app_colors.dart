@@ -19,5 +19,12 @@ class AppColors {
   static const Color containerColor = Color(0xffEFEFEF);
   static const Color greyColor = Color(0xff808080);
   static const Color avatarColor = Color(0x33FFFFFF);
+  static const Color blackTextColor = Color(0xFF202020);
+  static const Color resendOtpTextColor = Color(0xFFD38C00);
+  static const Color nextBtnColor = Color(0xFFFDA802);
+  static const Color otpInputBackgroundColor = Color(0xFFFDE9D2);
+
+
+
 
 }

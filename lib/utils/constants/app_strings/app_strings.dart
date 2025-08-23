@@ -17,4 +17,17 @@ class AppStrings {
   static const String  passwordText=  "Password";
   static const String  organizationText=  "Organizations";
   static const String  selectOrganizationText=  "Select your organization to continue";
+
+  // Login 
+  static const String  loginText =  "Login";
+  static const String  goodToSeeText =  "Good to see you";
+  static const String  typeYourOtpText =  "Type your OTP";
+  static const String  resendOtpText =  "Resend OTP";
+  static const String  nextText =  "Next";
+
+
+
+
+
+  
 }
