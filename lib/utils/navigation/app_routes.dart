@@ -2,6 +2,7 @@ class AppRoutes {
   AppRoutes._();
   static const String defaultLocation = "/";
   static const String splash = '/splash';
+  static const String welcomeScreen = '/welcome-screen';
   static const String home = "/home";
   static const String accountTypes = "/account-types";
   static const String clientScreen = "/client-screen";
