@@ -46,6 +46,7 @@ dependencies:
   flutter_dotenv: ^5.2.1
   carousel_slider: ^5.1.1
   get: ^4.7.2
+  flutter_svg: ^2.0.7
 
 dev_dependencies:
   flutter_test:
@@ -70,6 +71,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/extension_icons/
     - assets/images/
     - assets/env/
     - assets/

@@ -13,4 +13,9 @@ class AppImages {
   static const String threadPickIcon='assets/images/thread_pick.gif';
   static const String onlineshopIcon='assets/images/onlineshop.gif';
   static const String shopcartIcon='assets/images/shop_cart.gif';
+  static const String bubble1Image='assets/images/bubble_1.svg';
+  static const String bubble2Image='assets/images/bubble_2.svg';
+  static const String bubble3Image='assets/images/bubble_3.svg';
+  static const String bubble4Image='assets/images/bubble_4.svg';
+
 }
