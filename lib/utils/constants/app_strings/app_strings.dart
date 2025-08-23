@@ -17,4 +17,20 @@ class AppStrings {
   static const String  passwordText=  "Password";
   static const String  organizationText=  "Organizations";
   static const String  selectOrganizationText=  "Select your organization to continue";
+
+  // Welcome Text
+  static const String vyapoText = "𝓥𝔂𝓪𝓹𝓸";
+  static const String letsGetStarted = "Let's get started";
+  static const String alreadyHaveAccount = "I already have an account ";
+  static const String discoverTopProducts = "Discover Top Products";
+  static const String fromBestNearbySellers = "From Best Nearby Sellers";
+  static const String atDiscountedPrices = "At Discounted Prices";
+
+  static const String connectText= "Connect, Grow, and Succeed in ";
+  static const String smartText= "Smart Wholesale Effortlessly.";
+
+  static const String ecommerceText= "Beautiful E-Commerce  for";
+  static const String servicesText= "your fast services";
 }
+
+

@@ -10,6 +10,9 @@ class AppImages {
   static const String emojiSadSvgIcon ='assets/images/emoji_sad.svg';
   static const String differAddSvgIcon='assets/images/diff_added.svg';
   static const String arrowCircleLeftBackIcon='assets/images/arrow_circle_left.svg';
+  static const String threadPickIcon='assets/images/thread_pick.gif';
+  static const String onlineshopIcon='assets/images/onlineshop.gif';
+  static const String shopcartIcon='assets/images/shop_cart.gif';
   static const String bubble1Image='assets/images/bubble_1.svg';
   static const String bubble2Image='assets/images/bubble_2.svg';
   static const String bubble3Image='assets/images/bubble_3.svg';
