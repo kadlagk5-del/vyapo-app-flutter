@@ -10,4 +10,9 @@ class AppImages {
   static const String emojiSadSvgIcon ='assets/images/emoji_sad.svg';
   static const String differAddSvgIcon='assets/images/diff_added.svg';
   static const String arrowCircleLeftBackIcon='assets/images/arrow_circle_left.svg';
+  static const String bubble1Image='assets/images/bubble_1.svg';
+  static const String bubble2Image='assets/images/bubble_2.svg';
+  static const String bubble3Image='assets/images/bubble_3.svg';
+  static const String bubble4Image='assets/images/bubble_4.svg';
+
 }
