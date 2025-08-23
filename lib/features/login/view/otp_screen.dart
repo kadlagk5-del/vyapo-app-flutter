@@ -5,6 +5,7 @@ import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
+import '../../../utils/widgets/buttons/primary_elevated_button.dart';
 import '../widget/custom_login_backgrout_widget.dart';
 
 class OtpScreen extends StatelessWidget {
@@ -102,28 +103,19 @@ class OtpScreen extends StatelessWidget {
                       ),
                     ),
                     50.height,
-                    Container(
+                    SizedBox(
                       width: double.infinity,
-                      height: 50,
-                      margin: const EdgeInsets.only(bottom: 40),
-                      child: ElevatedButton(
+                      child: PrimaryElevatedButton(
+                        label: AppStrings.nextText,
                         onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.nextBtnColor,
-                          foregroundColor: AppColors.white,
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: Text(
-                          AppStrings.nextText,
-                          style: AppTextStyle.largeHeader.copyWith(
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
+                        buttonColor: AppColors.nextBtnColor,
+                        textColor: AppColors.blackTextColor,
+                        borderRadius: 12,
+                        height: 50,
+                        width: double.infinity,
+                        fontSize: 18,
                       ),
-                    ),
+                    )
                   ],
                 ),
               ),
