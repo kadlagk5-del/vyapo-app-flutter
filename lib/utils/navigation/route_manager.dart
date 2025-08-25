@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:vyapo_app/features/login/view/otp_screen.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vyapo_app/features/login/view/login_screen.dart';
@@ -7,6 +8,7 @@ import 'package:vyapo_app/features/splash/controller/splash_controller.dart';
 import 'package:vyapo_app/features/welcomes/controller/slider_controller.dart';
 import 'package:vyapo_app/features/welcomes/view/getstarted_screen.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
+import '../../features/login/controller/otp_controller.dart';
 import '../../features/login/controller/otp_controller.dart';
 import '../../features/login/view/otp_screen.dart';
 import '../../features/splash/view/splash_screen.dart';
@@ -33,8 +35,7 @@ class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.loginScreen,
-        builder: (context, state) => LoginScreen()
-        ,
+        builder: (context, state) => LoginScreen(),
       ),
       GoRoute(
         path: AppRoutes.otpScreen,
