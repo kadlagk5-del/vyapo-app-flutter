@@ -20,6 +20,15 @@ class AppColors {
   static const Color containerColor = Color(0xffEFEFEF);
   static const Color greyColor = Color(0xff808080);
   static const Color avatarColor = Color(0x33FFFFFF);
+<<<<<<< HEAD
+  static const Color blackTextColor = Color(0xFF202020);
+  static const Color resendOtpTextColor = Color(0xFFD38C00);
+  static const Color nextBtnColor = Color(0xFFFDA802);
+  static const Color otpInputBackgroundColor = Color(0xFFFDE9D2);
+
+
+
+=======
   static const Color whiteColor = Color(0XffFFFFFF);
   static const Color lightWhiteColor = Color.fromARGB(255, 228, 228, 228);
   static const Color blackColor = Color.fromRGBO(0, 0, 0, 1);
@@ -99,5 +108,6 @@ class AppColors {
 
 
   static const Color acceptButtonColor = Color(0xffF9C870);
+>>>>>>> ae93440a05949ffb9c0d2d4c92701170399d907c
 
 }
