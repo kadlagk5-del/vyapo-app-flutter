@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:vyapo_app/features/controller/otp_controller.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import '../../../utils/widgets/buttons/primary_elevated_button.dart';
+import '../controller/otp_controller.dart';
 import '../widget/custom_login_backgrout_widget.dart';
+import 'package:flutter/services.dart'; 
 
 class OtpScreen extends StatelessWidget {
   const OtpScreen({super.key});
@@ -14,6 +15,7 @@ class OtpScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      
       backgroundColor: AppColors.white,
       body: GetBuilder<OtpController>(
         init: OtpController(),
@@ -56,9 +58,13 @@ class OtpScreen extends StatelessWidget {
                                   color: AppColors.otpInputBackgroundColor,
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
-                                    color: isFocused
-                                        ? AppColors.buttonColor
-                                        : AppColors.otpInputBackgroundColor,
+                                    color: controller.invalidIndexes
+                                            .contains(index)
+                                        ? AppColors.redSnackColor
+                                        : (isFocused
+                                            ? AppColors.buttonColor
+                                            : AppColors
+                                                .otpInputBackgroundColor),
                                     width: 2,
                                   ),
                                 ),
@@ -66,12 +72,15 @@ class OtpScreen extends StatelessWidget {
                                   controller: controller.textControllers[index],
                                   focusNode: controller.focusNodes[index],
                                   textAlign: TextAlign.center,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                  ],
                                   keyboardType: TextInputType.number,
                                   maxLength: 1,
                                   obscureText: true,
                                   obscuringCharacter: '●',
                                   style: const TextStyle(
-                                    fontSize: 15,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.bold,
                                     color: AppColors.buttonColor,
                                   ),
@@ -80,8 +89,7 @@ class OtpScreen extends StatelessWidget {
                                     counterText: '',
                                     contentPadding: EdgeInsets.zero,
                                   ),
-                                  onChanged: (value) =>
-                                      controller.onChanged(value, index),
+                                  onChanged: (value) => controller.onChanged(value, index),
                                 ),
                               );
                             },
@@ -89,13 +97,25 @@ class OtpScreen extends StatelessWidget {
                         );
                       }),
                     ),
-                    20.height,
+                    10.height,
+                    GetBuilder<OtpController>(
+                      id: OtpController.otpFieldKey,
+                      builder: (controller) {
+                        if (controller.invalidIndexes.isNotEmpty) {
+                          return Text(AppStrings.errorMassageText,
+                              style: AppTextStyle.mediumNormalText.copyWith(
+                                color: AppColors.redSnackColor,
+                              ));
+                        } else {
+                          return const SizedBox.shrink();
+                        }
+                      },
+                    ),
+                    5.height,
                     Align(
                       alignment: Alignment.centerRight,
                       child: TextButton(
-                        onPressed: () {
-                          controller.clearOtp();
-                        },
+                        onPressed: () => controller.clearOtp(),
                         child: Text(AppStrings.resendOtpText,
                             style: AppTextStyle.largeHeader.copyWith(
                                 color: AppColors.resendOtpTextColor,
@@ -107,7 +127,7 @@ class OtpScreen extends StatelessWidget {
                       width: double.infinity,
                       child: PrimaryElevatedButton(
                         label: AppStrings.nextText,
-                        onPressed: () {},
+                        onPressed: () =>  controller.validateAndProceed(),
                         buttonColor: AppColors.buttonColor,
                         textColor: AppColors.textColor,
                         borderRadius: 12,
