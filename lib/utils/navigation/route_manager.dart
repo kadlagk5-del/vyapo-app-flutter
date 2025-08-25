@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:get/get.dart';
-import 'package:vyapo_app/features/controller/otp_controller.dart';
-import 'package:vyapo_app/features/login/view/otp_screen.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:go_router/go_router.dart';
+import 'package:vyapo_app/features/login/view/login_screen.dart';
 import 'package:vyapo_app/features/splash/controller/splash_controller.dart';
 import 'package:vyapo_app/features/welcomes/controller/slider_controller.dart';
 import 'package:vyapo_app/features/welcomes/view/getstarted_screen.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
+import '../../features/controller/otp_controller.dart';
+import '../../features/login/view/otp_screen.dart';
 import '../../features/splash/view/splash_screen.dart';
 import '../constants/app_strings/local_storage_key_strings.dart';
 
@@ -29,8 +31,13 @@ class AppRouter {
           return const GetStartScreen();
         },
       ),
-       GoRoute(
+      GoRoute(
         path: AppRoutes.loginScreen,
+        builder: (context, state) => LoginScreen()
+        ,
+      ),
+      GoRoute(
+        path: AppRoutes.otpScreen,
         builder: (context, state) {
           Get.lazyPut<OtpController>(() => OtpController());
           return const OtpScreen();
