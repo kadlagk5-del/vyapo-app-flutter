@@ -29,15 +29,15 @@ class OtpScreen extends StatelessWidget {
                     60.height,
                     Text(AppStrings.loginText,
                         style: AppTextStyle.veryLargeHeader.copyWith(
-                            fontSize: 50, color: AppColors.blackTextColor)),
+                            fontSize: 50, color: AppColors.textColor)),
                     Text(AppStrings.goodToSeeText,
                         style: AppTextStyle.largeHeader.copyWith(
-                            color: AppColors.blackTextColor,
+                            color: AppColors.textColor,
                             fontWeight: FontWeight.w400)),
                     40.height,
                     Text(AppStrings.typeYourOtpText,
                         style: AppTextStyle.largeNormalText.copyWith(
-                          color: AppColors.blackTextColor,
+                          color: AppColors.textColor,
                         )),
                     16.height,
                     Row(
@@ -57,7 +57,7 @@ class OtpScreen extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
                                     color: isFocused
-                                        ? AppColors.nextBtnColor
+                                        ? AppColors.buttonColor
                                         : AppColors.otpInputBackgroundColor,
                                     width: 2,
                                   ),
@@ -73,7 +73,7 @@ class OtpScreen extends StatelessWidget {
                                   style: const TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.bold,
-                                    color: AppColors.nextBtnColor,
+                                    color: AppColors.buttonColor,
                                   ),
                                   decoration: const InputDecoration(
                                     border: InputBorder.none,
@@ -108,10 +108,10 @@ class OtpScreen extends StatelessWidget {
                       child: PrimaryElevatedButton(
                         label: AppStrings.nextText,
                         onPressed: () {},
-                        buttonColor: AppColors.nextBtnColor,
-                        textColor: AppColors.blackTextColor,
+                        buttonColor: AppColors.buttonColor,
+                        textColor: AppColors.textColor,
                         borderRadius: 12,
-                        height: 50,
+                        height: 61,
                         width: double.infinity,
                         fontSize: 18,
                       ),
