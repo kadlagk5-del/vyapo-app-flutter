@@ -19,5 +19,6 @@ class AppColors {
   static const Color containerColor = Color(0xffEFEFEF);
   static const Color greyColor = Color(0xff808080);
   static const Color avatarColor = Color(0x33FFFFFF);
+  static const Color customBrown = Color(0xFF856F5B);
 
 }
