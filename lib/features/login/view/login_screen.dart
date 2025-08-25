@@ -92,7 +92,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       .copyWith(fontSize: 14, color: AppColors.customBrown),
                   errorText: fieldError,
                   onChanged: (value) {
-                    // Normalize to lowercase so capital letters are not retained
                     final String lower = value.toLowerCase();
                     if (value != lower) {
                       emailController.text = lower;
@@ -105,8 +104,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       return;
                     }
 
-                    // Limit to 10 when user is entering only digits
-                    if (RegexStrings.onlyDigits.hasMatch(value) && value.length > 10) {
+                    if (RegexStrings.onlyDigits.hasMatch(value) &&
+                        value.length > 10) {
                       final String trimmed = value.substring(0, 10);
                       emailController.text = trimmed;
                       emailController.selection = TextSelection.fromPosition(
@@ -130,7 +129,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     textColor: AppColors.blackColor,
                     label: AppStrings.next,
                     onPressed: () {
-                      final String? msg = _getValidationMessage(emailController.text);
+                      final String? msg =
+                          _getValidationMessage(emailController.text);
                       setState(() {
                         fieldError = msg;
                       });
