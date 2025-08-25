@@ -1,9 +1,21 @@
 class RegexStrings {
   RegexStrings._();
 
-  // static final RegExp emailRegex = RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+");
+  // Email: allow exactly one dot in the domain (e.g., user@domain.tld)
   static final RegExp emailRegex = RegExp(
-  r"^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
-);
+    r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+\.[a-zA-Z]{2,}$",
+  );
+
+  // Digits-only
+  static final RegExp onlyDigits = RegExp(r"^\d+$");
+
+  // Exactly 10 digits
+  static final RegExp tenDigitMobile = RegExp(r"^\d{10}$");
+
+  // 10 identical digits (e.g., 0000000000, 1111111111)
+  static final RegExp allSameDigit = RegExp(r"^(\d)\1{9}$");
+
+  // Starts with 6-9 and total 10 digits
+  static final RegExp startsWithSixToNine = RegExp(r"^[6-9]\d{9}$");
 
 }
