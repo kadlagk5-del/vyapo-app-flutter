@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:get/get.dart';
 import 'package:vyapo_app/features/controller/otp_controller.dart';
 import 'package:vyapo_app/features/login/view/otp_screen.dart';
+import 'package:vyapo_app/features/merchant_registration/select_business/view/select_business_type_screen.dart';
 import 'package:vyapo_app/features/splash/controller/splash_controller.dart';
 import 'package:vyapo_app/features/welcomes/controller/slider_controller.dart';
 import 'package:vyapo_app/features/welcomes/view/getstarted_screen.dart';
@@ -13,7 +14,7 @@ import '../constants/app_strings/local_storage_key_strings.dart';
 class AppRouter {
   static final GoRouter router = GoRouter(
     navigatorKey: LocalStorageKeyStrings.appNavKey,
-    initialLocation: AppRoutes.loginScreen,
+    initialLocation: AppRoutes.selectBusinessTypeScreen,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -34,6 +35,13 @@ class AppRouter {
         builder: (context, state) {
           Get.lazyPut<OtpController>(() => OtpController());
           return const OtpScreen();
+        },
+      ),
+       GoRoute(
+        path: AppRoutes.selectBusinessTypeScreen,
+        builder: (context, state) {
+        //  Get.lazyPut<OtpController>(() => OtpController());
+          return const SelectBusinessTypeScreen();
         },
       ),
     ],

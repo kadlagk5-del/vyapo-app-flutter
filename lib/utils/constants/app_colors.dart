@@ -102,6 +102,14 @@ class AppColors {
   static const Color otpInputBackgroundColor = Color(0xFFFDE9D2);
   static const Color resendOtpTextColor = Color(0xFFD38C00);
 
+  static const Color manifacturerBgColor = Color(0xFFD2E5F3);
+  static const Color manifacturerTextColor = Color(0xFF032741);
+  static const Color distributortextColor = Color(0xFFF4A798);
+  static const Color wholesalerBgColor= Color(0xFF275248);
+  static const Color distributorBgColor = Color(0xFF144963);
+  static const Color retailerTextColor = Color(0xFF34157C);
+  static const Color onlineResellerColor= Color(0xFFF9C870);
+
 
 
 }
