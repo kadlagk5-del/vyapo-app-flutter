@@ -3,7 +3,9 @@ class AppRoutes {
   static const String defaultLocation = "/";
   static const String splash = '/splash';
   static const String welcomeScreen = '/welcome-screen';
-  static const String home = "/home";
+  static const String retailHome = "/reatailHome";
+  static const String productDetails = '/productDetails';
+  static const String storeListScreen = '/storeListScreen';
   static const String accountTypes = "/account-types";
   static const String clientScreen = "/client-screen";
   static const String supplierScreen = "/supplier-screen";

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:get/get.dart';
+import 'package:vyapo_app/features/retail_home/controller/bottom_navigation_controller.dart';
+import 'package:vyapo_app/features/retail_home/controller/rating_controller.dart';
+import 'package:vyapo_app/features/retail_home/view/retail_home_screen.dart';
 import 'package:vyapo_app/features/splash/controller/splash_controller.dart';
-import 'package:vyapo_app/features/welcomes/controller/slider_controller.dart';
-import 'package:vyapo_app/features/welcomes/view/getstarted_screen.dart';
+import 'package:vyapo_app/features/retail/controller/slider_controller.dart';
+import 'package:vyapo_app/features/retail/view/getstarted_screen.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import '../../features/splash/view/splash_screen.dart';
 import '../constants/app_strings/local_storage_key_strings.dart';
@@ -25,6 +28,15 @@ class AppRouter {
         builder: (context, state) {
           Get.lazyPut<SliderController>(() => SliderController());
           return const GetStartScreen();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.retailHome,
+        builder: (context, state) {
+          Get.lazyPut<BottomNavigationController>(() => BottomNavigationController());
+           Get.lazyPut<SliderController>(() => SliderController());
+           Get.lazyPut<RetailHomeController>(() => RetailHomeController());
+          return const RetailHomeScreen();
         },
       ),
     ],

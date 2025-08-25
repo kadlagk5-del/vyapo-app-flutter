@@ -18,4 +18,14 @@ class AppImages {
   static const String bubble3Image='assets/images/bubble_3.svg';
   static const String bubble4Image='assets/images/bubble_4.svg';
 
+  // _BottomNavigationWidget IMG
+  static const String homeIcon = 'assets/images/home.svg';
+  static const String cartIcon = 'assets/images/cart.svg';
+  static const String searchIcon = 'assets/images/search.svg';
+  static const String heart = 'assets/images/heart.svg';
+  static const String personIcon = 'assets/images/person.svg';
+  
+  static const String settingsIcon = 'assets/images/settingsIcon.svg';
+  static const String bellIcon = 'assets/images/bellIcon.svg';
+
 }

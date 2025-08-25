@@ -31,6 +31,15 @@ class AppStrings {
 
   static const String ecommerceText= "Beautiful E-Commerce  for";
   static const String servicesText= "your fast services";
+
+  static const recentlyViewed = "Recently viewed";
+  static const storesNearby = "Stores NearBy";
+  static const discountSection = "Get up to 40% OFF";
+  static const seeAll = "See All";
+  static const offerBanner = "Offer Banner";
+  static const discountBanner = "Discount Banner";
+  static const product = "Product";
+  static const price = "₹299";
 }
 
 
