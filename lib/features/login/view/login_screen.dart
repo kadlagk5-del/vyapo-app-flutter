@@ -36,6 +36,7 @@ class LoginScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
+                  
                     color: AppColors.black,
                   ),
                 ),
@@ -49,7 +50,7 @@ class LoginScreen extends StatelessWidget {
                       fontSize: 14,
                     ),
                     filled: true,
-                    fillColor: const Color(0xFFFFF4E6),
+                    fillColor: AppColors.textFormFieldColor,
                     border: _inputBorder(),
                     enabledBorder: _inputBorder(),
                     focusedBorder: _inputBorder(focused: true),
@@ -60,11 +61,13 @@ class LoginScreen extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: PrimaryElevatedButton(
-                    onPressed: () {},
+                    buttonColor: AppColors.darkOrangeColor,
+                    textColor: AppColors.blackColor,
                     label: AppStrings.next,
-                    textColor: AppColors.black,
-                    fontSize: 22,
-                    buttonColor: AppColors.beer,
+                    onPressed: () {},
+                    borderRadius: 12,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    fontSize: 18,
                   ),
                 ),
                 const Spacer(flex: 3),

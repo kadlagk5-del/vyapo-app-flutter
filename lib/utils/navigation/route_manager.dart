@@ -1,19 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vyapo_app/features/login/view/login_screen.dart';
+import 'package:vyapo_app/features/splash/controller/splash_controller.dart';
+import 'package:vyapo_app/features/welcomes/controller/slider_controller.dart';
+import 'package:vyapo_app/features/welcomes/view/getstarted_screen.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
+import '../../features/login/view/otp_screen.dart';
 import '../../features/splash/view/splash_screen.dart';
 import '../constants/app_strings/local_storage_key_strings.dart';
 
 class AppRouter {
-  // Define routes
   static final GoRouter router = GoRouter(
     navigatorKey: LocalStorageKeyStrings.appNavKey,
     initialLocation: AppRoutes.loginScreen,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
-        builder: (context, state) => const SplashScreen(),
+        builder: (context, state) {
+          Get.lazyPut<SplashController>(() => SplashController());
+          return const SplashScreen();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.welcomeScreen,
+        builder: (context, state) {
+          Get.lazyPut<SliderController>(() => SliderController());
+          return const GetStartScreen();
+        },
       ),
        GoRoute(
         path: AppRoutes.loginScreen,
