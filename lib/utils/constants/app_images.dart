@@ -40,4 +40,16 @@ class AppImages {
   static const String blacktreeImage = 'assets/images/black_tree.png.jpg';
   static const String cottonshirtImage = 'assets/images/cotton_shirt.png.png';
   static const String greytreeImage = 'assets/images/grey_tree.png.png';
+  static const String manifacturerImage ='assets/images/manufacturer_image.svg';
+  static const String wholesalerImage ='assets/images/whole_dist.svg';
+  static const String distributorImage ='assets/images/people-working.svg';
+  static const String retailerImage ='assets/images/retail_store.svg';
+  static const String onlineResellerImage ='assets/images/online_reseller.svg';
+  static const String backArrowIcon ='assets/images/back_arrow.svg';
+
+  static const String wholesaleImage ='assets/images/wholesale.gif';
+
+
+
+
 }
