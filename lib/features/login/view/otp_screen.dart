@@ -8,16 +8,15 @@ import '../../../utils/widgets/buttons/primary_elevated_button.dart';
 import '../controller/otp_controller.dart';
 import '../widget/custom_login_backgrout_widget.dart';
 import 'package:flutter/services.dart';
-
-import '../widget/custom_otp_text_field.dart'; 
-
+ 
+import '../widget/custom_otp_text_field.dart';
+ 
 class OtpScreen extends StatelessWidget {
   const OtpScreen({super.key});
-
+ 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
       backgroundColor: AppColors.white,
       body: GetBuilder<OtpController>(
         init: OtpController(),
@@ -31,8 +30,8 @@ class OtpScreen extends StatelessWidget {
                 children: [
                   60.height,
                   Text(AppStrings.loginText,
-                      style: AppTextStyle.veryLargeHeader.copyWith(
-                          fontSize: 50, color: AppColors.textColor)),
+                      style: AppTextStyle.veryLargeHeader
+                          .copyWith(fontSize: 50, color: AppColors.textColor)),
                   Text(AppStrings.goodToSeeText,
                       style: AppTextStyle.largeHeader.copyWith(
                           color: AppColors.textColor,
@@ -43,23 +42,24 @@ class OtpScreen extends StatelessWidget {
                         color: AppColors.textColor,
                       )),
                   16.height,
-                 Row(
-  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  children: List.generate(6, (index) {
-    return GetBuilder<OtpController>(
-      id: OtpController.otpFieldKey,
-      builder: (controller) {
-        return OtpTextField(
-          controller: controller.textControllers[index],
-          focusNode: controller.focusNodes[index],
-          isInvalid: controller.invalidIndexes.contains(index),
-          onChanged: (value) => controller.onChanged(value, index),
-        );
-      },
-    );
-  }),
-),
-
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: List.generate(6, (index) {
+                      return GetBuilder<OtpController>(
+                        id: OtpController.otpFieldKey,
+                        builder: (controller) {
+                          return OtpTextField(
+                            controller: controller.textControllers[index],
+                            focusNode: controller.focusNodes[index],
+                            isInvalid:
+                                controller.invalidIndexes.contains(index),
+                            onChanged: (value) =>
+                                controller.onChanged(value, index),
+                          );
+                        },
+                      );
+                    }),
+                  ),
                   10.height,
                   GetBuilder<OtpController>(
                     id: OtpController.otpFieldKey,
@@ -90,7 +90,7 @@ class OtpScreen extends StatelessWidget {
                     width: double.infinity,
                     child: PrimaryElevatedButton(
                       label: AppStrings.nextText,
-                      onPressed: () =>  controller.validateAndProceed(),
+                      onPressed: () => controller.validateAndProceed(),
                       buttonColor: AppColors.buttonColor,
                       textColor: AppColors.textColor,
                       borderRadius: 12,
@@ -108,3 +108,5 @@ class OtpScreen extends StatelessWidget {
     );
   }
 }
+ 
+ 
