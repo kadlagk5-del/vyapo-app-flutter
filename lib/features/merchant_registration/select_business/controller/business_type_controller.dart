@@ -6,8 +6,8 @@ class BusinessTypeController extends GetxController {
   String selectedBusinessType = '';
   int selectedBusinessIndex = -1;
 
-  String continueButton = "continue_button";
-  String businessList = "business_list";
+   String continueButton = "continue_button";
+   String businessList = "business_list";
   static List<Map<String, dynamic>> businessTypes = [
     const {
       'title': 'Manufacturer',
@@ -61,7 +61,7 @@ class BusinessTypeController extends GetxController {
       selectedBusinessIndex = index;
       selectedBusinessType = businessTypes[index]['title'];
 
-      update([businessList, continueButton]);
+    update([businessList, continueButton]);
     }
   }
 
