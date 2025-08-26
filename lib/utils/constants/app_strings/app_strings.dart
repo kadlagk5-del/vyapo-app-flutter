@@ -44,21 +44,15 @@ class AppStrings {
   // static const String  organizationText=  "Organizations";
   // static const String  selectOrganizationText=  "Select your organization to continue";
 
-  // Login 
-  static const String  loginText =  "Login";
-  static const String  goodToSeeText =  "Good to see you";
-  static const String  typeYourOtpText =  "Type your OTP";
-  static const String  resendOtpText =  "Resend OTP";
-  static const String  nextText =  "Next";
-  static const String  selectyourBusinessText =  "Select Your Business Type";
-  static const String  errorMassageText =  "Please fill all OTP digits";
+  // Login
+  static const String loginText = "Login";
+  static const String goodToSeeText = "Good to see you";
+  static const String typeYourOtpText = "Type your OTP";
+  static const String resendOtpText = "Resend OTP";
+  static const String nextText = "Next";
+  static const String selectyourBusinessText = "Select Your Business Type";
+  static const String errorMassageText = "Please fill all OTP digits";
 
-
-
-
-
-
-  
   // Welcome Text
   static const String vyapoText = "𝓥𝔂𝓪𝓹𝓸";
   static const String letsGetStarted = "Let's get started";
@@ -67,12 +61,15 @@ class AppStrings {
   static const String fromBestNearbySellers = "From Best Nearby Sellers";
   static const String atDiscountedPrices = "At Discounted Prices";
 
-  static const String connectText= "Connect, Grow, and Succeed in ";
-  static const String smartText= "Smart Wholesale Effortlessly.";
+  static const String connectText = "Connect, Grow, and Succeed in ";
+  static const String smartText = "Smart Wholesale Effortlessly.";
 
-  static const String ecommerceText= "Beautiful E-Commerce  for";
-  static const String servicesText= "your fast services";
+  static const String ecommerceText = "Beautiful E-Commerce  for";
+  static const String servicesText = "your fast services";
+
+  static const String longText =
+      "We're excited to offer you a seamless \nand efficient mobile experience to\n manage your ";
+  static const String wholesaleText = "wholesale";
+  static const String orderAndInventoryText = " orders and \ninventory on the go.";
 
 }
-
-

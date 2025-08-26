@@ -25,5 +25,9 @@ class AppImages {
   static const String onlineResellerImage ='assets/images/online_reseller.svg';
   static const String backArrowIcon ='assets/images/back_arrow.svg';
 
+  static const String wholesaleImage ='assets/images/wholesale.gif';
+
+
+
 
 }

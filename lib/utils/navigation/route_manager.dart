@@ -9,6 +9,7 @@ import 'package:vyapo_app/features/login/view/otp_screen.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vyapo_app/features/login/view/login_screen.dart';
+import 'package:vyapo_app/features/merchant_registration/select_business/view/wholesale_welcome_screen.dart';
 import 'package:vyapo_app/features/splash/controller/splash_controller.dart';
 import 'package:vyapo_app/features/welcomes/controller/slider_controller.dart';
 import 'package:vyapo_app/features/welcomes/view/getstarted_screen.dart';
@@ -31,6 +32,7 @@ class AppRouter {
           return const SplashScreen();
         },
       ),
+
       GoRoute(
         path: AppRoutes.welcomeScreen,
         builder: (context, state) {
@@ -38,7 +40,7 @@ class AppRouter {
           return const GetStartScreen();
         },
       ),
-       GoRoute(
+      GoRoute(
         path: AppRoutes.loginScreen,
         builder: (context, state) => LoginScreen(),
       ),
@@ -49,13 +51,16 @@ class AppRouter {
           return const OtpScreen();
         },
       ),
-       GoRoute(
+      GoRoute(
         path: AppRoutes.selectBusinessTypeScreen,
         builder: (context, state) {
-        Get.lazyPut<BusinessTypeController>(() => BusinessTypeController());
+          Get.lazyPut<BusinessTypeController>(() => BusinessTypeController());
           return const SelectBusinessTypeScreen();
         },
       ),
+            GoRoute(
+          path: AppRoutes.wholesaleWelcomeScreen,
+          builder: (context, state) => const WholesaleWelcomeScreen()),
     ],
   );
 }
