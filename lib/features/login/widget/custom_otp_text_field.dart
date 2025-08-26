@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
+import 'package:vyapo_app/utils/themes/app_text_style.dart';
 
 class OtpTextField extends StatelessWidget {
   final TextEditingController controller;
@@ -44,11 +45,9 @@ class OtpTextField extends StatelessWidget {
         maxLength: 1,
         obscureText: true,
         obscuringCharacter: '●',
-        style: const TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.bold,
-          color: AppColors.buttonColor,
-        ),
+        style: AppTextStyle.mediumNormalText.copyWith(          color: AppColors.buttonColor,
+),
+       
         decoration: const InputDecoration(
           border: InputBorder.none,
           counterText: '',

@@ -43,7 +43,7 @@ class SelectBusinessTypeScreen extends StatelessWidget {
             10.height,
             Expanded(
               child: GetBuilder<BusinessTypeController>(
-                id: 'business_list',
+                id: controller.businessList,
                 builder: (controller) {
                   return ListView.builder(
                     itemCount: BusinessTypeController.businessTypes.length,

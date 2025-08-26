@@ -6,10 +6,13 @@ class BusinessTypeController extends GetxController {
   String selectedBusinessType = '';
   int selectedBusinessIndex = -1;
 
+  String continueButton = "continue_button";
+  String businessList = "business_list";
   static List<Map<String, dynamic>> businessTypes = [
     const {
       'title': 'Manufacturer',
-      'description': 'Select This Option If You Produce The Products like Fabric, Shirts, T shirts, Footwear, Furniture.',
+      'description':
+          'Select This Option If You Produce The Products like Fabric, Shirts, T shirts, Footwear, Furniture.',
       'backgroundColor': AppColors.manifacturerBgColor,
       'titleColor': AppColors.manifacturerTextColor,
       'descriptionTextColor': AppColors.textColor,
@@ -17,7 +20,8 @@ class BusinessTypeController extends GetxController {
     },
     {
       'title': 'Wholesaler',
-      'description': 'Select This Option If You Purchase The Products like Fabric, Shirts, T shirts, Footwear, Furniture.',
+      'description':
+          'Select This Option If You Purchase The Products like Fabric, Shirts, T shirts, Footwear, Furniture.',
       'backgroundColor': AppColors.wholesalerBgColor,
       'titleColor': AppColors.whiteColor,
       'descriptionTextColor': AppColors.whiteColor,
@@ -25,7 +29,8 @@ class BusinessTypeController extends GetxController {
     },
     const {
       'title': 'Distributor',
-      'description': 'Select This Option If You Purchase The Products like Fabric, Shirts, T shirts, Footwear, Furniture.',
+      'description':
+          'Select This Option If You Purchase The Products like Fabric, Shirts, T shirts, Footwear, Furniture.',
       'backgroundColor': AppColors.distributorBgColor,
       'titleColor': AppColors.distributortextColor,
       'descriptionTextColor': AppColors.whiteColor,
@@ -33,7 +38,8 @@ class BusinessTypeController extends GetxController {
     },
     const {
       'title': 'Retailer',
-      'description': 'Select This Option If You Purchase The Products like Fabric, Shirts, T shirts, Footwear, Furniture.',
+      'description':
+          'Select This Option If You Purchase The Products like Fabric, Shirts, T shirts, Footwear, Furniture.',
       'backgroundColor': AppColors.whiteColor,
       'titleColor': AppColors.retailerTextColor,
       'descriptionTextColor': AppColors.textColor,
@@ -41,7 +47,8 @@ class BusinessTypeController extends GetxController {
     },
     const {
       'title': 'Online Reseller',
-      'description': 'Select This Option If You Purchase The Products like Fabric, Shirts, T shirts, Footwear, Furniture.',
+      'description':
+          'Select This Option If You Purchase The Products like Fabric, Shirts, T shirts, Footwear, Furniture.',
       'backgroundColor': AppColors.onlineResellerColor,
       'titleColor': AppColors.wholesalerBgColor,
       'descriptionTextColor': AppColors.textColor,
@@ -53,12 +60,8 @@ class BusinessTypeController extends GetxController {
     if (index >= 0 && index < businessTypes.length) {
       selectedBusinessIndex = index;
       selectedBusinessType = businessTypes[index]['title'];
-      
-      update(['business_list', 'continue_button']);
-      
-     
-      
 
+      update([businessList, continueButton]);
     }
   }
 
@@ -78,8 +81,6 @@ class BusinessTypeController extends GetxController {
     selectedBusinessIndex = -1;
     update(['business_list', 'continue_button']);
   }
-
-  
 
   bool isValidSelection() {
     return selectedBusinessType.isNotEmpty && selectedBusinessIndex != -1;
