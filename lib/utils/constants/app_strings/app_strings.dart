@@ -50,6 +50,9 @@ class AppStrings {
   static const String  typeYourOtpText =  "Type your OTP";
   static const String  resendOtpText =  "Resend OTP";
   static const String  nextText =  "Next";
+  static const String  selectyourBusinessText =  "Select Your Business Type";
+  static const String  errorMassageText =  "Please fill all OTP digits";
+
 
 
 

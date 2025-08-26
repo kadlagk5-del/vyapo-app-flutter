@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:get/get.dart';
+import 'package:vyapo_app/features/login/view/otp_screen.dart';
+import 'package:vyapo_app/features/merchant_registration/select_business/controller/business_type_controller.dart';
+import 'package:vyapo_app/features/merchant_registration/select_business/view/select_business_type_screen.dart';
 import 'package:get/get.dart';
 import 'package:vyapo_app/features/login/view/otp_screen.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -17,7 +22,7 @@ import '../constants/app_strings/local_storage_key_strings.dart';
 class AppRouter {
   static final GoRouter router = GoRouter(
     navigatorKey: LocalStorageKeyStrings.appNavKey,
-    initialLocation: AppRoutes.loginScreen,
+    initialLocation: AppRoutes.splash,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -33,7 +38,7 @@ class AppRouter {
           return const GetStartScreen();
         },
       ),
-      GoRoute(
+       GoRoute(
         path: AppRoutes.loginScreen,
         builder: (context, state) => LoginScreen(),
       ),
@@ -42,6 +47,13 @@ class AppRouter {
         builder: (context, state) {
           Get.lazyPut<OtpController>(() => OtpController());
           return const OtpScreen();
+        },
+      ),
+       GoRoute(
+        path: AppRoutes.selectBusinessTypeScreen,
+        builder: (context, state) {
+        Get.lazyPut<BusinessTypeController>(() => BusinessTypeController());
+          return const SelectBusinessTypeScreen();
         },
       ),
     ],
