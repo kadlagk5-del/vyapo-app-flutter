@@ -10,7 +10,7 @@ class SplashController extends GetxController {
   void navigateToOnboarding(BuildContext context) {
     SchedulerBinding.instance.addPostFrameCallback((_) {
       Future.delayed(const Duration(milliseconds: 300), () {
-        context.go(AppRoutes.retailHome);
+        context.go(AppRoutes.welcomeScreen);
       });
     });
   }

@@ -28,4 +28,16 @@ class AppImages {
   static const String settingsIcon = 'assets/images/settingsIcon.svg';
   static const String bellIcon = 'assets/images/bellIcon.svg';
 
+  static const String vyapologo ="assets/images/vyapo_logo.png";
+  static const String offerImage = 'assets/images/offerImage.gif';
+  static const String shirtImage = 'assets/images/shirt.jpg';
+  static const String sareeImage = 'assets/images/saree.png';
+  static const String littleImage = 'assets/images/little.jpg';
+  static const String coolstepImage = 'assets/images/cool_step.jpg';
+  static const String bagImage = 'assets/images/bag.png';
+  static const String empireImage = 'assets/images/empire_menswear.png.png';
+  static const String storeImage = 'assets/images/store.png.png';
+  static const String blacktreeImage = 'assets/images/black_tree.png.jpg';
+  static const String cottonshirtImage = 'assets/images/cotton_shirt.png.png';
+  static const String greytreeImage = 'assets/images/grey_tree.png.png';
 }

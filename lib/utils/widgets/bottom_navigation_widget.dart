@@ -20,50 +20,77 @@ class _BottomNavigationWidgetState extends State<BottomNavigationWidget> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<BottomNavigationController>(
+       id: BottomNavigationController.navIndexKey,
       builder: (controller) {
-        return BottomNavigationBar(
-          type: BottomNavigationBarType.fixed,
-          backgroundColor: AppColors.bottomBgColor,
-          selectedItemColor: AppColors.selectedValueColor,
-          showSelectedLabels: false,
-          showUnselectedLabels: false,
-          items: [
-            BottomNavigationBarItem(
-              icon: _getIcon(AppImages.homeIcon, 0, controller),
-              label: '',
-            ),
-            BottomNavigationBarItem(
-              icon: _getIcon(AppImages.cartIcon, 1, controller),
-              label: '',
-            ),
-            BottomNavigationBarItem(
-              icon: _getIcon(AppImages.searchIcon, 2, controller),
-              label: '',
-            ),
-            BottomNavigationBarItem(
-              icon: _getIcon(AppImages.heart, 3, controller),
-              label: '',
-            ),
-            BottomNavigationBarItem(
-              icon: _getIcon(AppImages.personIcon, 4, controller),
-              label: '',
-            ),
-          ],
-          // currentIndex: controller.selectedIndex,
-          // onTap: (index) {
-          //   controller.changeIndex(index, context);
-          // },
+        return Container(
+          decoration: BoxDecoration(
+            color: AppColors.whiteColor,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 10,
+                offset: const Offset(0, -2),
+              ),
+            ],
+          ),
+          child: BottomNavigationBar(
+            type: BottomNavigationBarType.fixed,
+            backgroundColor: AppColors.whiteColor,
+            selectedItemColor: AppColors.yellowColor,
+            unselectedItemColor: Colors.grey.shade600,
+            showSelectedLabels: false,
+            showUnselectedLabels: false,
+            elevation: 0,
+            currentIndex: controller.selectedIndex,
+            onTap: (index) {
+              controller.changeIndex(index, context);
+            },
+            items: [
+              BottomNavigationBarItem(
+                icon: _getIcon(AppImages.homeIcon, 0, controller),
+                label: 'Home',
+              ),
+              BottomNavigationBarItem(
+                icon: _getIcon(AppImages.cartIcon, 1, controller),
+                label: 'Cart',
+              ),
+              BottomNavigationBarItem(
+                icon: _getIcon(AppImages.searchIcon, 2, controller),
+                label: 'Search',
+              ),
+              BottomNavigationBarItem(
+                icon: _getIcon(AppImages.heart, 3, controller),
+                label: 'Wishlist',
+              ),
+              BottomNavigationBarItem(
+                icon: _getIcon(AppImages.personIcon, 4, controller),
+                label: 'Profile',
+              ),
+            ],
+          ),
         );
       },
     );
   }
 
-  Widget _getIcon(String asset, int index, BottomNavigationController controller) {
-    return SvgPicture.asset(
-      asset,
-      height: 25,
-      width: 25,
-   color: AppColors.acceptButtonColor,
+  Widget _getIcon(
+      String asset, int index, BottomNavigationController controller) {
+    bool isSelected = controller.selectedIndex == index;
+
+    return Container(
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: isSelected
+            ? AppColors.yellowColor.withOpacity(0.2)
+            : Colors.transparent,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: SvgPicture.asset(
+        asset,
+        height: 24,
+        width: 24,
+        color: isSelected ? AppColors.yellowColor : Colors.grey.shade600,
+      ),
     );
   }
 }

@@ -51,11 +51,6 @@ class AppStrings {
   static const String  resendOtpText =  "Resend OTP";
   static const String  nextText =  "Next";
 
-
-
-
-
-  
   // Welcome Text
   static const String vyapoText = "𝓥𝔂𝓪𝓹𝓸";
   static const String letsGetStarted = "Let's get started";
@@ -70,14 +65,37 @@ class AppStrings {
   static const String ecommerceText= "Beautiful E-Commerce  for";
   static const String servicesText= "your fast services";
 
-  static const recentlyViewed = "Recently viewed";
-  static const storesNearby = "Stores NearBy";
-  static const discountSection = "Get up to 40% OFF";
-  static const seeAll = "See All";
-  static const offerBanner = "Offer Banner";
-  static const discountBanner = "Discount Banner";
-  static const product = "Product";
-  static const price = "₹299";
+  static const String recentlyViewed = "Recently viewed";
+  static const String storesNearby = "Stores NearBy";
+  static const String discountSection = "Get up to 40% OFF";
+  static const String seeAll = "See All";
+  static const String offerBanner = "Offer Banner";
+  static const String discountBanner = "Discount Banner";
+  static const String product = "Product";
+  static const String price = "₹299";
+  static const String defaultStoreName = "Empire Menswear";
+  static const String defaultCategory = "Men Wear";
+  static const String defaultProduct = "Cotton Solid Slim Fit";
+  
+  // Drawer Menu Items
+  static const String home = "Home";
+  static const String dashboard = "Dashboard";
+  static const String myStore = "My Store";
+  static const String productInquiry = "Product Inquiry";
+  static const String myOrder = "My Order";
+  static const String about = "About";
+  static const String contactUs = "Contact Us";
+  static const String appVersion = "App Version";
+  static const String termsAndConditions = "Terms And Conditions";
+  
+  // Logout Related
+  static const String logout = "Logout";
+  static const String logoutConfirmation = "Are you sure you want to logout?";
+  static const String yesText = "Yes";
+  static const String noText = "No";
+  static const String editText = "Edit";
+
+
 }
 
 

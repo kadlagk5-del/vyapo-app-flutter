@@ -1,6 +1,7 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vyapo_app/features/retail/controller/slider_controller.dart';
 import 'package:vyapo_app/features/retail/widget/get_data_first.dart';
 import 'package:vyapo_app/features/retail/widget/get_data_second.dart';
@@ -8,6 +9,7 @@ import 'package:vyapo_app/features/retail/widget/get_data_third.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
+import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
 
@@ -102,7 +104,9 @@ class GetStartScreen extends StatelessWidget {
           buttonColor: AppColors.darkOrangeColor,
           textColor: AppColors.blackColor,
           label: AppStrings.letsGetStarted,
-          onPressed: () {},
+          onPressed: () {
+             context.push(AppRoutes.loginScreen);
+          },
           borderRadius: 12,
           padding: const EdgeInsets.symmetric(vertical: 16),
           fontSize: 18,
@@ -128,7 +132,9 @@ class GetStartScreen extends StatelessWidget {
               ),
               8.width,
               GestureDetector(
-                onTap: () {},
+                onTap: () {
+                   context.push(AppRoutes.loginScreen);
+                },
                 child: Container(
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
