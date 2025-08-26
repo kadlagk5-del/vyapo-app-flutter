@@ -11,12 +11,9 @@ class AppRoutes {
   static const String loginScreen = "/login-screen";
   static const String phoneOtpLoginScreen = "/phone-otp-login-screen";
   static const String organizationScreen = "/organization-screen";
-<<<<<<< HEAD
   static const String selectBusinessTypeScreen = "/select_business_type_screen";
 
-  
-=======
+
   static const String otpScreen = "/otp-screen";
->>>>>>> 60d593fcac23d9b9982e4a2496d61c6611273bb1
 
 }

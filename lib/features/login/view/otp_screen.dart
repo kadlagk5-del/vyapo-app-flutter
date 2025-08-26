@@ -7,7 +7,9 @@ import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import '../../../utils/widgets/buttons/primary_elevated_button.dart';
 import '../controller/otp_controller.dart';
 import '../widget/custom_login_backgrout_widget.dart';
-import 'package:flutter/services.dart'; 
+import 'package:flutter/services.dart';
+
+import '../widget/custom_otp_text_field.dart'; 
 
 class OtpScreen extends StatelessWidget {
   const OtpScreen({super.key});
@@ -41,61 +43,23 @@ class OtpScreen extends StatelessWidget {
                         color: AppColors.textColor,
                       )),
                   16.height,
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: List.generate(6, (index) {
-                      return SizedBox(
-                        width: 45,
-                        height: 45,
-                        child: GetBuilder<OtpController>(
-                          id: OtpController.otpFieldKey,
-                          builder: (controller) {
-                            bool isFocused =
-                                controller.focusNodes[index].hasFocus;
-                            return Container(
-                              decoration: BoxDecoration(
-                                color: AppColors.otpInputBackgroundColor,
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                  color: controller.invalidIndexes
-                                          .contains(index)
-                                      ? AppColors.redSnackColor
-                                      : (isFocused
-                                          ? AppColors.buttonColor
-                                          : AppColors
-                                              .otpInputBackgroundColor),
-                                  width: 2,
-                                ),
-                              ),
-                              child: TextField(
-                                controller: controller.textControllers[index],
-                                focusNode: controller.focusNodes[index],
-                                textAlign: TextAlign.center,
-                                inputFormatters: [
-                                  FilteringTextInputFormatter.digitsOnly,
-                                ],
-                                keyboardType: TextInputType.number,
-                                maxLength: 1,
-                                obscureText: true,
-                                obscuringCharacter: '●',
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.buttonColor,
-                                ),
-                                decoration: const InputDecoration(
-                                  border: InputBorder.none,
-                                  counterText: '',
-                                  contentPadding: EdgeInsets.zero,
-                                ),
-                                onChanged: (value) => controller.onChanged(value, index),
-                              ),
-                            );
-                          },
-                        ),
-                      );
-                    }),
-                  ),
+                 Row(
+  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  children: List.generate(6, (index) {
+    return GetBuilder<OtpController>(
+      id: OtpController.otpFieldKey,
+      builder: (controller) {
+        return OtpTextField(
+          controller: controller.textControllers[index],
+          focusNode: controller.focusNodes[index],
+          isInvalid: controller.invalidIndexes.contains(index),
+          onChanged: (value) => controller.onChanged(value, index),
+        );
+      },
+    );
+  }),
+),
+
                   10.height,
                   GetBuilder<OtpController>(
                     id: OtpController.otpFieldKey,

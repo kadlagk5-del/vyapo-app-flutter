@@ -110,9 +110,7 @@ class AppColors {
 
 
   static const Color acceptButtonColor = Color(0xffF9C870);
-<<<<<<< HEAD
-  static const Color otpInputBackgroundColor = Color(0xFFFDE9D2);
-  static const Color resendOtpTextColor = Color(0xFFD38C00);
+
 
   static const Color manifacturerBgColor = Color(0xFFD2E5F3);
   static const Color manifacturerTextColor = Color(0xFF032741);
@@ -123,7 +121,5 @@ class AppColors {
   static const Color onlineResellerColor= Color(0xFFF9C870);
 
 
-=======
->>>>>>> 60d593fcac23d9b9982e4a2496d61c6611273bb1
 
 }
