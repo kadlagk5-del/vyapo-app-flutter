@@ -40,7 +40,7 @@ class DrawerWidget extends StatelessWidget {
             ),
           ),
           GetBuilder<BottomNavigationController>(
-             id: BottomNavigationController.drawerKey,
+            id: BottomNavigationController.drawerKey,
             builder: (controller) {
               return Expanded(
                 child: ListView(
@@ -155,7 +155,7 @@ class DrawerWidget extends StatelessWidget {
                       Text(
                         AppStrings.logout,
                         style: AppTextStyle.largeNormalText.copyWith(
-                          color:  AppColors.darkOrangeColor,
+                          color: AppColors.darkOrangeColor,
                           fontWeight: FontWeight.w600,
                           fontFamily: AppTextStyle.fontFamily,
                         ),
@@ -201,12 +201,12 @@ class DrawerWidget extends StatelessWidget {
           style: isSelected
               ? AppTextStyle.mediumHeader.copyWith(
                   color: AppColors.darkOrangeColor,
-                   fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w600,
                   fontSize: 15,
                 )
               : AppTextStyle.mediumNormalText.copyWith(
                   color: Colors.black87,
-                   fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w600,
                   fontSize: 15,
                 ),
         ),
@@ -233,34 +233,34 @@ class DrawerWidget extends StatelessWidget {
             padding: const EdgeInsets.only(left: 12, right: 12),
             child: Row(
               children: [
-                const Icon(
-                  Icons.logout,
-                  color:AppColors.darkOrangeColor,
-                  size: 24,
-                ),
-                const Spacer(flex: 2),
                 Text(
                   AppStrings.logout,
                   style: AppTextStyle.largeHeader.copyWith(
                     fontSize: 20,
-                     fontWeight: FontWeight.w600,
-                    color:AppColors.blackColor,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackColor,
                   ),
+                ),
+                const Spacer(flex: 2),
+                const Icon(
+                  Icons.logout,
+                  color: AppColors.darkOrangeColor,
+                  size: 24,
                 ),
               ],
             ),
           ),
           content: Text(
             AppStrings.logoutConfirmation,
-            
             style: AppTextStyle.largeNormalText.copyWith(
-              color:AppColors.blackColor,fontWeight: FontWeight.w400,
+              color: AppColors.blackColor,
+              fontWeight: FontWeight.w400,
               fontFamily: AppTextStyle.fontFamily,
             ),
           ),
           actions: [
             Padding(
-              padding: const EdgeInsets.only(left: 12,right: 12),
+              padding: const EdgeInsets.only(left: 12, right: 12),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
@@ -269,7 +269,7 @@ class DrawerWidget extends StatelessWidget {
                       height: 48,
                       margin: const EdgeInsets.only(right: 8),
                       decoration: BoxDecoration(
-                       color: AppColors.greyColor,
+                        color: AppColors.greyColor,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: TextButton(
@@ -292,7 +292,8 @@ class DrawerWidget extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: AppColors.alertboxColor,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.red.shade400, width: 1),
+                        border:
+                            Border.all(color: Colors.red.shade400, width: 1),
                       ),
                       child: TextButton(
                         onPressed: () {
@@ -302,7 +303,7 @@ class DrawerWidget extends StatelessWidget {
                         child: Text(
                           AppStrings.yesText,
                           style: AppTextStyle.largeNormalText.copyWith(
-                            color:AppColors.redColor,
+                            color: AppColors.redColor,
                             fontWeight: FontWeight.w600,
                           ),
                         ),

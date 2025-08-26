@@ -28,9 +28,7 @@ class CommonUIWidget extends StatelessWidget {
               child: _customSectionHeader(
                 title: AppStrings.editText,
                 icon: Icons.my_location,
-                onActionTap: () {
-                  debugPrint("See all Recently Viewed tapped");
-                },
+                onActionTap: () {},
               ),
             ),
             _buildCategories(categoryController),
@@ -133,7 +131,6 @@ class CommonUIWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                   color: AppColors.grayColor),
               child: ClipRRect(
-                // borderRadius: BorderRadius.circular(12),
                 child: Image.asset(
                   banners[i],
                   fit: BoxFit.cover,
@@ -257,7 +254,6 @@ class CommonUIWidget extends StatelessWidget {
           ),
         ),
         Container(
-          
           margin: const EdgeInsets.symmetric(horizontal: 12),
           padding: const EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(
@@ -293,19 +289,19 @@ class CommonUIWidget extends StatelessWidget {
     final discountItems = [
       {
         "image": AppImages.blacktreeImage,
-        "name": "Cotton Solid Slim Fit Casual shirt",
+        "name": AppStrings.discountText,
         "price": "₹ 499",
         "originalPrice": "₹ 799"
       },
       {
         "image": AppImages.cottonshirtImage,
-        "name": "Cotton Solid Slim Fit Casual shirt",
+        "name": AppStrings.discountText,
         "price": "₹ 350",
         "originalPrice": "₹ 599"
       },
       {
         "image": AppImages.greytreeImage,
-        "name": "Cotton Solid Slim Casual shirt",
+        "name": AppStrings.discountText,
         "price": "₹ 299",
         "originalPrice": "₹ 499"
       },
@@ -360,10 +356,10 @@ class CommonUIWidget extends StatelessWidget {
                 margin: const EdgeInsets.only(right: 12),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
-                  color: AppColors.white, // ✅ same card color as Stores Nearby
+                  color: AppColors.white, 
                   boxShadow: const [
                     BoxShadow(
-                      color: Colors.black26, // ✅ light shadow
+                      color: Colors.black26, 
                       blurRadius: 4,
                       offset: Offset(0, 2),
                     ),

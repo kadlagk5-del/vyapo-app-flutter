@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
@@ -8,8 +9,6 @@ import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import '../../../utils/widgets/buttons/primary_elevated_button.dart';
 import '../controller/otp_controller.dart';
 import '../widget/custom_login_backgrout_widget.dart';
-import 'package:flutter/services.dart';
- 
 import '../widget/custom_otp_text_field.dart';
  
 class OtpScreen extends StatelessWidget {
@@ -91,7 +90,7 @@ class OtpScreen extends StatelessWidget {
                     width: double.infinity,
                     child: PrimaryElevatedButton(
                       label: AppStrings.nextText,
-                      onPressed: () => controller.validateAndProceed(),
+                      onPressed: () => context.push(AppRoutes.retailHome),
                       buttonColor: AppColors.buttonColor,
                       textColor: AppColors.textColor,
                       borderRadius: 12,

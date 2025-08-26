@@ -79,7 +79,6 @@ class AppBarWidget extends StatelessWidget {
             ),
             12.width,
             SizedBox(
-              // height: 40,
               child: PrimaryElevatedButton(
                 label: "Switch To",
                 onPressed: () {},
