@@ -19,11 +19,11 @@ class AppImages {
   static const String bubble4Image='assets/images/bubble_4.svg';
 
   static const String manifacturerImage ='assets/images/manufacturer_image.svg';
-  static const String wholesalerImage ='assets/images/WholeDist.svg';
+  static const String wholesalerImage ='assets/images/whole_dist.svg';
   static const String distributorImage ='assets/images/people-working.svg';
-  static const String retailerImage ='assets/images/retail-store.svg';
+  static const String retailerImage ='assets/images/retail_store.svg';
   static const String onlineResellerImage ='assets/images/online_reseller.svg';
-  static const String backArrowIcon ='assets/images/backArrow.svg';
+  static const String backArrowIcon ='assets/images/back_arrow.svg';
 
 
 }

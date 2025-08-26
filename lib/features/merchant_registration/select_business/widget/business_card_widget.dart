@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
+import 'package:vyapo_app/utils/themes/app_text_style.dart';
 
 class BusinessCardWidget extends StatelessWidget {
   final Color backgroundColor;
@@ -59,20 +60,13 @@ class BusinessCardWidget extends StatelessWidget {
           children: [
             Text(
               title,
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: titleColor,
-              ),
+              style:AppTextStyle.veryLargeHeader.copyWith(color: titleColor)
             ),
-            const SizedBox(height: 12),
+            12.height,
             Text(
               description,
-              style: TextStyle(
-                fontSize: 14,
-                color: descriptionTextColor,
-                height: 1.4,
-              ),
+              style: AppTextStyle.mediumHeader.copyWith(color: descriptionTextColor,height: 1.4)
+             ,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
             ),
@@ -93,7 +87,7 @@ class BusinessCardWidget extends StatelessWidget {
         flex: 1,
         child: _buildImageContainer(),
       ),
-      const SizedBox(width: 16),
+      16.height,
       Expanded(
         flex: 2,
         child: Column(
@@ -103,21 +97,15 @@ class BusinessCardWidget extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.right, 
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: titleColor,
-              ),
+              style:AppTextStyle.veryLargeHeader.copyWith(color: titleColor) 
+            
             ),
-            const SizedBox(height: 12),
+            12.height,
             Text(
               description,
               textAlign: TextAlign.right,
-              style: TextStyle(
-                fontSize: 14,
-                color: descriptionTextColor,
-                height: 1.4,
-              ),
+              style: AppTextStyle.mediumHeader.copyWith(color: descriptionTextColor,height: 1.4)
+             ,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
             ),
