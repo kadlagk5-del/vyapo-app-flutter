@@ -15,15 +15,13 @@ import 'package:vyapo_app/features/welcomes/controller/slider_controller.dart';
 import 'package:vyapo_app/features/welcomes/view/getstarted_screen.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import '../../features/login/controller/otp_controller.dart';
-import '../../features/login/controller/otp_controller.dart';
-import '../../features/login/view/otp_screen.dart';
 import '../../features/splash/view/splash_screen.dart';
 import '../constants/app_strings/local_storage_key_strings.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
     navigatorKey: LocalStorageKeyStrings.appNavKey,
-    initialLocation: AppRoutes.splash,
+    initialLocation: AppRoutes.wholesaleWelcomeScreen,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
