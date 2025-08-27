@@ -1,0 +1,97 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:vyapo_app/utils/constants/app_colors.dart';
+import 'package:vyapo_app/utils/constants/app_images.dart';
+import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
+import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
+
+class AppBarWidget extends StatelessWidget {
+  const AppBarWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      automaticallyImplyLeading: false,
+      elevation: 0,
+      toolbarHeight: 65,
+      titleSpacing: 0,
+      title: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Row(
+          children: [
+            Builder(
+              builder: (context) {
+                return IconButton(
+                  icon: const Icon(Icons.notes, color: Colors.orange, size: 28),
+                  onPressed: () => Scaffold.of(context).openDrawer(),
+                );
+              },
+            ),
+            Image.asset(
+              AppImages.vyapologo,
+              height: 30,
+              fit: BoxFit.contain,
+            ),
+            const Spacer(),
+            GestureDetector(
+              onTap: () {},
+              child: Container(
+                height: 38,
+                width: 38,
+                decoration: BoxDecoration(
+                  color: AppColors.bottomBgColor,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Center(
+                  child: SvgPicture.asset(
+                    AppImages.settingsIcon,
+                    color: AppColors.yellowColor,
+                    height: 23,
+                    width: 23,
+                  ),
+                ),
+              ),
+            ),
+            12.width,
+            GestureDetector(
+              onTap: () {},
+              child: Badge(
+                backgroundColor: AppColors.yellowColor,
+                smallSize: 8,
+                alignment: Alignment.topRight,
+                child: Container(
+                  height: 38,
+                  width: 38,
+                  decoration: BoxDecoration(
+                    color: AppColors.bottomBgColor,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Center(
+                    child: SvgPicture.asset(
+                      AppImages.bellIcon,
+                      color: AppColors.yellowColor,
+                      height: 23,
+                      width: 23,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            12.width,
+            SizedBox(
+              child: PrimaryElevatedButton(
+                label: "Switch To",
+                onPressed: () {},
+                height: 12,
+                buttonColor: AppColors.yellowColor,
+                textColor: AppColors.whiteColor,
+                borderRadius: 25,
+                fontSize: 14,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

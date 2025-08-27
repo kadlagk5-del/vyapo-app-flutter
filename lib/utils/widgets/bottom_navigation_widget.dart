@@ -1,0 +1,96 @@
+// ignore_for_file: library_private_types_in_public_api
+
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
+import 'package:vyapo_app/features/retail_home/controller/bottom_navigation_controller.dart';
+import 'package:vyapo_app/utils/constants/app_colors.dart';
+import 'package:vyapo_app/utils/constants/app_images.dart';
+
+class BottomNavigationWidget extends StatefulWidget {
+  const BottomNavigationWidget({super.key});
+
+  @override
+  _BottomNavigationWidgetState createState() => _BottomNavigationWidgetState();
+}
+
+class _BottomNavigationWidgetState extends State<BottomNavigationWidget> {
+  final BottomNavigationController controller = Get.find();
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<BottomNavigationController>(
+       id: BottomNavigationController.navIndexKey,
+      builder: (controller) {
+        return Container(
+          decoration: BoxDecoration(
+            color: AppColors.whiteColor,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 10,
+                offset: const Offset(0, -2),
+              ),
+            ],
+          ),
+          child: BottomNavigationBar(
+            type: BottomNavigationBarType.fixed,
+            backgroundColor: AppColors.whiteColor,
+            selectedItemColor: AppColors.yellowColor,
+            unselectedItemColor: Colors.grey.shade600,
+            showSelectedLabels: false,
+            showUnselectedLabels: false,
+            elevation: 0,
+            currentIndex: controller.selectedIndex,
+            onTap: (index) {
+              controller.changeIndex(index, context);
+            },
+            items: [
+              BottomNavigationBarItem(
+                icon: _getIcon(AppImages.homeIcon, 0, controller),
+                label: 'Home',
+              ),
+              BottomNavigationBarItem(
+                icon: _getIcon(AppImages.cartIcon, 1, controller),
+                label: 'Cart',
+              ),
+              BottomNavigationBarItem(
+                icon: _getIcon(AppImages.searchIcon, 2, controller),
+                label: 'Search',
+              ),
+              BottomNavigationBarItem(
+                icon: _getIcon(AppImages.heart, 3, controller),
+                label: 'Wishlist',
+              ),
+              BottomNavigationBarItem(
+                icon: _getIcon(AppImages.personIcon, 4, controller),
+                label: 'Profile',
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _getIcon(
+      String asset, int index, BottomNavigationController controller) {
+    bool isSelected = controller.selectedIndex == index;
+
+    return Container(
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: isSelected
+            ? AppColors.yellowColor.withOpacity(0.2)
+            : Colors.transparent,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: SvgPicture.asset(
+        asset,
+        height: 24,
+        width: 24,
+        color: isSelected ? AppColors.yellowColor : Colors.grey.shade600,
+      ),
+    );
+  }
+}

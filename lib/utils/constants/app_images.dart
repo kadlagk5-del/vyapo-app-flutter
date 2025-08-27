@@ -18,6 +18,28 @@ class AppImages {
   static const String bubble3Image='assets/images/bubble_3.svg';
   static const String bubble4Image='assets/images/bubble_4.svg';
 
+  // _BottomNavigationWidget IMG
+  static const String homeIcon = 'assets/images/home.svg';
+  static const String cartIcon = 'assets/images/cart.svg';
+  static const String searchIcon = 'assets/images/search.svg';
+  static const String heart = 'assets/images/heart.svg';
+  static const String personIcon = 'assets/images/person.svg';
+  
+  static const String settingsIcon = 'assets/images/settingsIcon.svg';
+  static const String bellIcon = 'assets/images/bellIcon.svg';
+
+  static const String vyapologo ="assets/images/vyapo_logo.png";
+  static const String offerImage = 'assets/images/offerImage.gif';
+  static const String shirtImage = 'assets/images/shirt.jpg';
+  static const String sareeImage = 'assets/images/saree.png';
+  static const String littleImage = 'assets/images/little.jpg';
+  static const String coolstepImage = 'assets/images/cool_step.jpg';
+  static const String bagImage = 'assets/images/bag.png';
+  static const String empireImage = 'assets/images/empire_menswear.png.png';
+  static const String storeImage = 'assets/images/store.png.png';
+  static const String blacktreeImage = 'assets/images/black_tree.png.jpg';
+  static const String cottonshirtImage = 'assets/images/cotton_shirt.png.png';
+  static const String greytreeImage = 'assets/images/grey_tree.png.png';
   static const String manifacturerImage ='assets/images/manufacturer_image.svg';
   static const String wholesalerImage ='assets/images/whole_dist.svg';
   static const String distributorImage ='assets/images/people-working.svg';

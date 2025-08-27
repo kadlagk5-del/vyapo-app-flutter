@@ -72,4 +72,36 @@ class AppStrings {
   static const String wholesaleText = "wholesale";
   static const String orderAndInventoryText = " orders and \ninventory on the go.";
 
+  static const String recentlyViewed = "Recently viewed";
+  static const String storesNearby = "Stores NearBy";
+  static const String discountSection = "Get up to 40% OFF";
+  static const String seeAll = "See All";
+  static const String offerBanner = "Offer Banner";
+  static const String discountBanner = "Discount Banner";
+  static const String product = "Product";
+  static const String price = "₹299";
+  static const String defaultStoreName = "Empire Menswear";
+  static const String defaultCategory = "Men Wear";
+  static const String defaultProduct = "Cotton Solid Slim Fit";
+  
+  // Drawer Menu Items
+  static const String home = "Home";
+  static const String dashboard = "Dashboard";
+  static const String myStore = "My Store";
+  static const String productInquiry = "Product Inquiry";
+  static const String myOrder = "My Order";
+  static const String about = "About";
+  static const String contactUs = "Contact Us";
+  static const String appVersion = "App Version";
+  static const String termsAndConditions = "Terms And Conditions";
+  
+  // Logout Related
+  static const String logout = "Logout";
+  static const String logoutConfirmation = "Are you sure you want to logout?";
+  static const String yesText = "Yes";
+  static const String noText = "No";
+  static const String editText = "Edit";
+  static const String discountText = "Cotton Solid Slim Casual shirt";
+
+
 }
