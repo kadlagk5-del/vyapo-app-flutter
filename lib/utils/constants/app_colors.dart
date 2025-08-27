@@ -107,6 +107,7 @@ class AppColors {
   static const Color manifactureTextColor = Color(0xFF10AB9A);
   static const Color messageIcon = Color(0xFF106EB4);
   static const Color tileColor = Color(0xE5F9F9F9);
+  static const Color peachBackground = Color(0xFFFDE9D2); 
 
 
   static const Color acceptButtonColor = Color(0xffF9C870);
