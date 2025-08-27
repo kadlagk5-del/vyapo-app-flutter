@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:get/get.dart';
+import 'package:vyapo_app/features/login/controller/login_screen_controller.dart';
 import 'package:vyapo_app/features/login/view/otp_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/controller/business_type_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/view/select_business_type_screen.dart';
@@ -15,13 +16,15 @@ import 'package:vyapo_app/features/retail/view/getstarted_screen.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import '../../features/login/controller/otp_controller.dart';
 
+
+
 import '../../features/splash/view/splash_screen.dart';
 import '../constants/app_strings/local_storage_key_strings.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
     navigatorKey: LocalStorageKeyStrings.appNavKey,
-    initialLocation: AppRoutes.splash,
+    initialLocation: AppRoutes.loginScreen,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -38,9 +41,12 @@ class AppRouter {
           return const GetStartScreen();
         },
       ),
-      GoRoute(
+     GoRoute(
         path: AppRoutes.loginScreen,
-        builder: (context, state) => const LoginScreen(),
+        builder: (context, state) {
+          Get.lazyPut<LoginController>(() => LoginController());
+          return  LoginScreen();
+        },
       ),
       GoRoute(
         path: AppRoutes.otpScreen,
