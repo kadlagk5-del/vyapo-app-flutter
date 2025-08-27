@@ -1,12 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vyapo_app/utils/toast_services/toast_services.dart';
+
 class OtpController extends GetxController {
   final focusNodes = List.generate(6, (_) => FocusNode());
   final textControllers = List.generate(6, (_) => TextEditingController());
   static const otpFieldKey = "otpField";
  
   final Set<int> invalidIndexes = {};
+  final Set<int> focusedIndexes = {};
+ 
+  @override
+  void onInit() {
+    super.onInit();
+    // Add focus listeners to track which field is focused
+    for (int i = 0; i < focusNodes.length; i++) {
+      focusNodes[i].addListener(() {
+        _onFocusChange(i);
+      });
+    }
+  }
+  
+  void _onFocusChange(int index) {
+    if (focusNodes[index].hasFocus) {
+      focusedIndexes.add(index);
+    } else {
+      focusedIndexes.remove(index);
+    }
+    update([otpFieldKey]);
+  }
  
   void onChanged(String value, int index) {
     if (value.length == 1 && index < 5) {
@@ -26,6 +48,7 @@ class OtpController extends GetxController {
     for (var c in textControllers) c.clear();
     focusNodes[0].requestFocus();
     invalidIndexes.clear();
+    focusedIndexes.clear();
     update([otpFieldKey]);
   }
  
@@ -57,5 +80,3 @@ class OtpController extends GetxController {
     super.onClose();
   }
 }
- 
- 
