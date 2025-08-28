@@ -31,27 +31,66 @@ class LoginScreen extends StatelessWidget {
                 ),
                 Text(
                   AppStrings.goodToSeeYou,
-                  style: AppTextStyle.largeHeader.copyWith(fontSize: 19),
+                  style: AppTextStyle.largeHeader
+                      .copyWith(fontSize: 19, fontWeight: FontWeight.w400),
                 ),
-                100.height,
+                const Spacer(
+                  flex: 1,
+                ),
                 Text(
                   AppStrings.enterEmail,
-                  style: AppTextStyle.largeHeader.copyWith(fontSize: 19),
+                  style: AppTextStyle.largeHeader
+                      .copyWith(fontSize: 19, fontWeight: FontWeight.w400),
                 ),
                 8.height,
                 GetBuilder<LoginController>(
-                  builder: (ctrl) => CustomTextField(
+                  builder: (ctrl) => TextField(
                     controller: ctrl.emailController,
-                    hintText: 'Enter email or mobile number',
                     keyboardType: TextInputType.text,
-                    fillColor: AppColors.textFormFieldColor,
-                    borderRadius: 10,
-                    hintStyle: AppTextStyle.smallHeader.copyWith(
-                      fontSize: 14,
-                      color: AppColors.customBrown,
-                    ),
-                    errorText: ctrl.fieldError,
                     onChanged: ctrl.onChanged,
+                    decoration: InputDecoration(
+                      hintText: 'Enter email or mobile number',
+                      hintStyle: AppTextStyle.smallHeader.copyWith(
+                        fontSize: 14,
+                        color: AppColors.customBrown,
+                      ),
+                      filled: true,
+                      fillColor: AppColors.textFormFieldColor,
+                      errorText: ctrl.fieldError,
+
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: const BorderSide(
+                          color: AppColors.textFormFieldColor,
+                          width: 1.5,
+                        ),
+                      ),
+
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: const BorderSide(
+                          color: AppColors.nextBtnColor,
+                          width: 2,
+                        ),
+                      ),
+
+                      errorBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: const BorderSide(
+                          color: AppColors.redColorDark,
+                          width: 2,
+                        ),
+                      ),
+
+                      // ✅ Focused + Error border
+                      focusedErrorBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: const BorderSide(
+                          color: Colors.red,
+                          width: 2,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
                 const Spacer(flex: 2),
