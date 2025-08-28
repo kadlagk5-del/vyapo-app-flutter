@@ -1,4 +1,7 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vyapo_app/features/retail_home/controller/bottom_navigation_controller.dart';
@@ -24,21 +27,49 @@ class DrawerWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 17,vertical: 40),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             child: Row(
               children: [
                 const CircleAvatar(
-                  radius: 24,
-                  backgroundImage: AssetImage(
-                   AppImages.personIcon,
+                  radius: 20,
+                  backgroundImage: AssetImage(AppImages.profileImage),
+                ),
+                18.width,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Rohit Paithankar",
+                        style: AppTextStyle.largeHeader.copyWith(
+                          fontSize: MediaQuery.of(context).size.width * 0.045,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.blackColor,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      3.height,
+                      Text(
+                        "Software Developer",
+                        style: AppTextStyle.mediumNormalText.copyWith(
+                          fontSize: MediaQuery.of(context).size.width * 0.035,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.darkGreyColor,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
                   ),
                 ),
-                12.width,
-                Text(
-                  "User Name", 
-                  style: AppTextStyle.largeHeader.copyWith(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
+                GestureDetector(
+                  onTap: () {
+                    Navigator.pop(context);
+                  },
+                  child: SvgPicture.asset(
+                    AppImages.backArrowIcon,
+                    height: 13,
+                    width: 15,
                     color: AppColors.blackColor,
                   ),
                 ),

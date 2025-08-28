@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import '../../constants/app_colors.dart';
 
 class PrimaryElevatedButton extends StatelessWidget {
@@ -48,7 +48,7 @@ class PrimaryElevatedButton extends StatelessWidget {
         child: Text(
           label,
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: AppTextStyle.mediumNormalText.copyWith(
             color: effectiveTextColor,
             fontSize: fontSize ?? 16,
           ),

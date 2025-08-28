@@ -380,7 +380,7 @@ class _CommonUIWidgetState extends State<CommonUIWidget> {
                                 top: Radius.circular(12),
                               ),
                               child: Image.asset(
-                                item["image"]!,
+                               item["image"] ?? AppImages.coolstepImage,
                                 fit: BoxFit.cover,
                                 width: double.infinity,
                               ),
@@ -392,7 +392,7 @@ class _CommonUIWidgetState extends State<CommonUIWidget> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  item["name"]!,
+                                  item["name"] ?? AppStrings.emailText,
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: AppTextStyle.smallNormalText.copyWith(
@@ -402,7 +402,7 @@ class _CommonUIWidgetState extends State<CommonUIWidget> {
                                 ),
                                 4.height,
                                 Text(
-                                  item["price"]!,
+                                  item["price"] ?? AppStrings.price,
                                   style: AppTextStyle.mediumNormalText.copyWith(
                                     fontWeight: FontWeight.bold,
                                     color: AppColors.blackColor,
