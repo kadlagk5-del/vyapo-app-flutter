@@ -46,7 +46,7 @@ class AppImages {
   static const String retailerImage ='assets/images/retail_store.svg';
   static const String onlineResellerImage ='assets/images/online_reseller.svg';
   static const String backArrowIcon ='assets/images/back_arrow.svg';
-
+  static const String profileImage ='assets/images/profile_image.jpg';
   static const String wholesaleImage ='assets/images/wholesale.gif';
 
 

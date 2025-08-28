@@ -35,13 +35,14 @@ class OtpScreen extends StatelessWidget {
                   Text(AppStrings.goodToSeeText,
                       style: AppTextStyle.largeHeader.copyWith(
                           color: AppColors.textColor,
-                          fontWeight: FontWeight.w400,fontSize: 19)),
+                          fontWeight: FontWeight.w400,
+                          fontSize: 19)),
                   50.height,
                   Text(AppStrings.typeYourOtpText,
                       style: AppTextStyle.largeNormalText.copyWith(
-                        color: AppColors.textColor,fontWeight: FontWeight.w400,
-                        fontSize: 19
-                      )),
+                          color: AppColors.textColor,
+                          fontWeight: FontWeight.w400,
+                          fontSize: 19)),
                   14.height,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -94,7 +95,12 @@ class OtpScreen extends StatelessWidget {
                         buttonColor: AppColors.darkOrangeColor,
                         textColor: AppColors.blackColor,
                         label: AppStrings.next,
-                        onPressed: () => controller.validateAndProceed(),
+                        onPressed: () {
+                          bool isValid = controller.validateAndProceed();
+                          if (isValid) {
+                            context.push(AppRoutes.retailHome);
+                          }
+                        },
                         borderRadius: 12,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         fontSize: 18,
