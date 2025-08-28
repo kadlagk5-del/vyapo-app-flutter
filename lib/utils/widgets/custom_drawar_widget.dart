@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vyapo_app/features/retail_home/controller/bottom_navigation_controller.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
+import 'package:vyapo_app/utils/constants/app_images.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
@@ -23,20 +24,25 @@ class DrawerWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Align(
-              alignment: Alignment.topRight,
-              child: IconButton(
-                padding: EdgeInsets.zero,
-                icon: const Icon(
-                  Icons.arrow_back,
-                  color: AppColors.blackColor,
-                  size: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 17,vertical: 40),
+            child: Row(
+              children: [
+                const CircleAvatar(
+                  radius: 24,
+                  backgroundImage: AssetImage(
+                   AppImages.personIcon,
+                  ),
                 ),
-                onPressed: () {
-                  context.pop();
-                },
-              ),
+                12.width,
+                Text(
+                  "User Name", 
+                  style: AppTextStyle.largeHeader.copyWith(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackColor,
+                  ),
+                ),
+              ],
             ),
           ),
           GetBuilder<BottomNavigationController>(

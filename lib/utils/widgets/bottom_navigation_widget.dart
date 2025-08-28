@@ -20,7 +20,7 @@ class _BottomNavigationWidgetState extends State<BottomNavigationWidget> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<BottomNavigationController>(
-       id: BottomNavigationController.navIndexKey,
+      id: BottomNavigationController.navIndexKey,
       builder: (controller) {
         return Container(
           decoration: BoxDecoration(
@@ -37,7 +37,7 @@ class _BottomNavigationWidgetState extends State<BottomNavigationWidget> {
             type: BottomNavigationBarType.fixed,
             backgroundColor: AppColors.whiteColor,
             selectedItemColor: AppColors.yellowColor,
-            unselectedItemColor: Colors.grey.shade600,
+            unselectedItemColor: AppColors.darkGreyColor,
             showSelectedLabels: false,
             showUnselectedLabels: false,
             elevation: 0,
@@ -82,14 +82,14 @@ class _BottomNavigationWidgetState extends State<BottomNavigationWidget> {
       decoration: BoxDecoration(
         color: isSelected
             ? AppColors.yellowColor.withOpacity(0.2)
-            : Colors.transparent,
+            : AppColors.transparent,
         borderRadius: BorderRadius.circular(12),
       ),
       child: SvgPicture.asset(
         asset,
         height: 24,
         width: 24,
-        color: isSelected ? AppColors.yellowColor : Colors.grey.shade600,
+        color: isSelected ? AppColors.yellowColor : AppColors.darkGreyColor,
       ),
     );
   }
