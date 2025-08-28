@@ -72,7 +72,7 @@ class AppColors {
   static const Color alertboxColor = Color(0xffFFBBB2);
   static const Color iconBgColor = Color(0xffFFFFFF);
   // Dashord Screen
-  static const gridColor = Color.fromARGB(255, 219, 244, 255);
+  static const Color gridColor = Color.fromARGB(255, 219, 244, 255);
   static const Color textFormFieldColor = Color(0xffFDE9D2);
   static const Color buttonColor = Color(0xffFDA802);
   static const Color iconColor = Color(0xff707070);
