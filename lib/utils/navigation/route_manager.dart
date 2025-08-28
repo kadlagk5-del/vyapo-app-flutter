@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:get/get.dart';
 import 'package:vyapo_app/features/login/controller/login_screen_controller.dart';
 import 'package:vyapo_app/features/login/view/otp_screen.dart';
+import 'package:vyapo_app/features/merchant_registration/business_category/controller/business_category_controller.dart';
+import 'package:vyapo_app/features/merchant_registration/business_category/view/select_business_ctegory_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/controller/business_type_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/view/select_business_type_screen.dart';
 import 'package:vyapo_app/features/login/view/login_screen.dart';
@@ -15,16 +17,13 @@ import 'package:vyapo_app/features/retail/controller/slider_controller.dart';
 import 'package:vyapo_app/features/retail/view/getstarted_screen.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import '../../features/login/controller/otp_controller.dart';
-
-
-
 import '../../features/splash/view/splash_screen.dart';
 import '../constants/app_strings/local_storage_key_strings.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
     navigatorKey: LocalStorageKeyStrings.appNavKey,
-    initialLocation: AppRoutes.loginScreen,
+    initialLocation: AppRoutes.splash,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -33,7 +32,6 @@ class AppRouter {
           return const SplashScreen();
         },
       ),
-
       GoRoute(
         path: AppRoutes.welcomeScreen,
         builder: (context, state) {
@@ -41,11 +39,11 @@ class AppRouter {
           return const GetStartScreen();
         },
       ),
-     GoRoute(
+      GoRoute(
         path: AppRoutes.loginScreen,
         builder: (context, state) {
           Get.lazyPut<LoginController>(() => LoginController());
-          return  LoginScreen();
+          return LoginScreen();
         },
       ),
       GoRoute(
@@ -55,12 +53,13 @@ class AppRouter {
           return const OtpScreen();
         },
       ),
-       GoRoute(
+      GoRoute(
         path: AppRoutes.retailHome,
         builder: (context, state) {
-          Get.lazyPut<BottomNavigationController>(() => BottomNavigationController());
-           Get.lazyPut<SliderController>(() => SliderController());
-           Get.lazyPut<RetailHomeController>(() => RetailHomeController());
+          Get.lazyPut<BottomNavigationController>(
+              () => BottomNavigationController());
+          Get.lazyPut<SliderController>(() => SliderController());
+          Get.lazyPut<RetailHomeController>(() => RetailHomeController());
           return const RetailHomeScreen();
         },
       ),
@@ -71,9 +70,17 @@ class AppRouter {
           return const SelectBusinessTypeScreen();
         },
       ),
-            GoRoute(
+      GoRoute(
           path: AppRoutes.wholesaleWelcomeScreen,
           builder: (context, state) => const WholesaleWelcomeScreen()),
+      GoRoute(
+        path: AppRoutes.selectBusinessCtegoryScreen,
+        builder: (context, state) {
+          Get.lazyPut<BusinessCategoryController>(
+              () => BusinessCategoryController());
+          return const SelectBusinessCategoryScreen();
+        },
+      ),
     ],
   );
 }

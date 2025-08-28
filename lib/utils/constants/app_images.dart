@@ -1,22 +1,27 @@
 class AppImages {
-   AppImages._();
+  AppImages._();
+
   ///file extension icon paths
-  static const String pdfFileExtensionIcon = "assets/extension_icons/pdf_icon.png";
-  static const String docFileExtensionIcon = "assets/extension_icons/doc_icon.png";
-  static const String fileExtensionIcon = "assets/extension_icons/file_icon.png";
+  static const String pdfFileExtensionIcon =
+      "assets/extension_icons/pdf_icon.png";
+  static const String docFileExtensionIcon =
+      "assets/extension_icons/doc_icon.png";
+  static const String fileExtensionIcon =
+      "assets/extension_icons/file_icon.png";
   static const String statsBottomSheetIcon = "assets/images/stats.svg";
   static const String bookMarkSvgIcon = "assets/images/bookmark.svg";
-  static const String emojiHappySvgIcon ='assets/images/emoji_happy.svg';
-  static const String emojiSadSvgIcon ='assets/images/emoji_sad.svg';
-  static const String differAddSvgIcon='assets/images/diff_added.svg';
-  static const String arrowCircleLeftBackIcon='assets/images/arrow_circle_left.svg';
-  static const String threadPickIcon='assets/images/thread_pick.gif';
-  static const String onlineshopIcon='assets/images/onlineshop.gif';
-  static const String shopcartIcon='assets/images/shop_cart.gif';
-  static const String bubble1Image='assets/images/bubble_1.svg';
-  static const String bubble2Image='assets/images/bubble_2.svg';
-  static const String bubble3Image='assets/images/bubble_3.svg';
-  static const String bubble4Image='assets/images/bubble_4.svg';
+  static const String emojiHappySvgIcon = 'assets/images/emoji_happy.svg';
+  static const String emojiSadSvgIcon = 'assets/images/emoji_sad.svg';
+  static const String differAddSvgIcon = 'assets/images/diff_added.svg';
+  static const String arrowCircleLeftBackIcon =
+      'assets/images/arrow_circle_left.svg';
+  static const String threadPickIcon = 'assets/images/thread_pick.gif';
+  static const String onlineshopIcon = 'assets/images/onlineshop.gif';
+  static const String shopcartIcon = 'assets/images/shop_cart.gif';
+  static const String bubble1Image = 'assets/images/bubble_1.svg';
+  static const String bubble2Image = 'assets/images/bubble_2.svg';
+  static const String bubble3Image = 'assets/images/bubble_3.svg';
+  static const String bubble4Image = 'assets/images/bubble_4.svg';
 
   // _BottomNavigationWidget IMG
   static const String homeIcon = 'assets/images/home.svg';
@@ -24,11 +29,11 @@ class AppImages {
   static const String searchIcon = 'assets/images/search.svg';
   static const String heart = 'assets/images/heart.svg';
   static const String personIcon = 'assets/images/person.svg';
-  
+
   static const String settingsIcon = 'assets/images/settingsIcon.svg';
   static const String bellIcon = 'assets/images/bellIcon.svg';
 
-  static const String vyapologo ="assets/images/vyapo_logo.png";
+  static const String vyapologo = "assets/images/vyapo_logo.png";
   static const String offerImage = 'assets/images/offerImage.gif';
   static const String shirtImage = 'assets/images/shirt.jpg';
   static const String sareeImage = 'assets/images/saree.png';
@@ -40,16 +45,19 @@ class AppImages {
   static const String blacktreeImage = 'assets/images/black_tree.png.jpg';
   static const String cottonshirtImage = 'assets/images/cotton_shirt.png.png';
   static const String greytreeImage = 'assets/images/grey_tree.png.png';
-  static const String manifacturerImage ='assets/images/manufacturer_image.svg';
-  static const String wholesalerImage ='assets/images/whole_dist.svg';
-  static const String distributorImage ='assets/images/people-working.svg';
-  static const String retailerImage ='assets/images/retail_store.svg';
-  static const String onlineResellerImage ='assets/images/online_reseller.svg';
-  static const String backArrowIcon ='assets/images/back_arrow.svg';
+  static const String manifacturerImage =
+      'assets/images/manufacturer_image.svg';
+  static const String wholesalerImage = 'assets/images/whole_dist.svg';
+  static const String distributorImage = 'assets/images/people-working.svg';
+  static const String retailerImage = 'assets/images/retail_store.svg';
+  static const String onlineResellerImage = 'assets/images/online_reseller.svg';
+  static const String backArrowIcon = 'assets/images/back_arrow.svg';
 
-  static const String wholesaleImage ='assets/images/wholesale.gif';
+  static const String wholesaleImage = 'assets/images/wholesale.gif';
 
-
-
-
+  static const String handloomBgImage = 'assets/images/handloom_bg_image.svg';
+  static const String bagsBgImage = 'assets/images/bags_bg_image.svg';
+  static const String clothingBgImage = 'assets/images/clothing_bg_image.svg';
+  static const String fabricBgImage = 'assets/images/fabrics_bg_image.svg';
+  static const String footwearBgImage = 'assets/images/footwear_bg_image.svg';
 }
