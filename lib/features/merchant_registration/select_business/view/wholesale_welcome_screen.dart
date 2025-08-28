@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_images.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
+import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import '../../../../utils/widgets/buttons/primary_elevated_button.dart';
 
@@ -60,7 +62,9 @@ class WholesaleWelcomeScreen extends StatelessWidget {
                 buttonColor: AppColors.darkOrangeColor,
                 textColor: AppColors.blackColor,
                 label: AppStrings.letsGetStarted,
-                onPressed: () {},
+                onPressed: () {
+                  context.push(AppRoutes.selectBusinessTypeScreen);
+                },
                 borderRadius: 12,
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 fontSize: 18,

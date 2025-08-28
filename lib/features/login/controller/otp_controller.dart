@@ -6,21 +6,20 @@ class OtpController extends GetxController {
   final focusNodes = List.generate(6, (_) => FocusNode());
   final textControllers = List.generate(6, (_) => TextEditingController());
   static const otpFieldKey = "otpField";
- 
+
   final Set<int> invalidIndexes = {};
   final Set<int> focusedIndexes = {};
- 
+
   @override
   void onInit() {
     super.onInit();
-    // Add focus listeners to track which field is focused
     for (int i = 0; i < focusNodes.length; i++) {
       focusNodes[i].addListener(() {
         _onFocusChange(i);
       });
     }
   }
-  
+
   void _onFocusChange(int index) {
     if (focusNodes[index].hasFocus) {
       focusedIndexes.add(index);
@@ -29,7 +28,7 @@ class OtpController extends GetxController {
     }
     update([otpFieldKey]);
   }
- 
+
   void onChanged(String value, int index) {
     if (value.length == 1 && index < 5) {
       focusNodes[index + 1].requestFocus();
@@ -41,9 +40,9 @@ class OtpController extends GetxController {
     }
     update([otpFieldKey]);
   }
- 
+
   String getOtp() => textControllers.map((c) => c.text).join();
- 
+
   void clearOtp() {
     for (var c in textControllers) c.clear();
     focusNodes[0].requestFocus();
@@ -51,28 +50,29 @@ class OtpController extends GetxController {
     focusedIndexes.clear();
     update([otpFieldKey]);
   }
- 
+
   bool isOtpComplete() => textControllers.every((c) => c.text.isNotEmpty);
- 
-  void validateAndProceed() {
+
+  bool validateAndProceed() {
     invalidIndexes.clear();
     for (int i = 0; i < 6; i++) {
       if (textControllers[i].text.isEmpty) {
         invalidIndexes.add(i);
       }
     }
- 
+
     update([otpFieldKey]);
- 
+
     if (invalidIndexes.isNotEmpty) {
       ToastServices.error("Please fill all OTP digits");
-      return;
+      return false;
     }
- 
+
     String otp = getOtp();
     print("OTP entered: $otp");
+    return true;
   }
- 
+
   @override
   void onClose() {
     focusNodes.forEach((f) => f.dispose());

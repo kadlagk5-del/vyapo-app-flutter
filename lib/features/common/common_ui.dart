@@ -17,16 +17,9 @@ class CommonUIWidget extends StatefulWidget {
 }
 
 class _CommonUIWidgetState extends State<CommonUIWidget> {
-  late RetailHomeController categoryController;
-  late SliderController sliderController;
-
-  @override
-  void initState() {
-    super.initState();
-
-    categoryController = Get.find<RetailHomeController>();
-    sliderController = Get.find<SliderController>();
-  }
+  final RetailHomeController categoryController =
+      Get.find<RetailHomeController>();
+  final SliderController sliderController = Get.find<SliderController>();
 
   @override
   Widget build(BuildContext context) {
@@ -47,10 +40,10 @@ class _CommonUIWidgetState extends State<CommonUIWidget> {
               ),
             ),
             _buildCategories(size),
-            5.height,
             _buildBannerSlider(size),
             _buildRecentlyViewed(size),
             _buildStoresNearby(size),
+            10.height,
             _buildDiscountSection(size),
           ],
         ),
@@ -89,37 +82,43 @@ class _CommonUIWidgetState extends State<CommonUIWidget> {
     return GetBuilder<RetailHomeController>(
       id: 'categories',
       builder: (controller) {
-        return SizedBox(
-          height: size.height * 0.06,
+        return Container(
+          padding: EdgeInsets.symmetric(vertical: size.height * 0.01),
+          height: size.height * 0.07,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: EdgeInsets.symmetric(horizontal: size.width * 0.03),
             itemBuilder: (context, index) {
               final isSelected = controller.selectedCategory == index;
               return GestureDetector(
                 onTap: () => controller.changeCategory(index),
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: size.width * 0.05,
+                    vertical: size.height * 0.008,
+                  ),
                   decoration: BoxDecoration(
                     color: isSelected
                         ? AppColors.yellowColor
                         : AppColors.bottomBgColor,
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: Text(
-                    controller.categories[index],
-                    style: AppTextStyle.mediumNormalText.copyWith(
-                      color: isSelected
-                          ? AppColors.whiteColor
-                          : AppColors.blackColor,
-                      fontWeight: FontWeight.w600,
+                  child: Center(
+                    child: Text(
+                      controller.categories[index],
+                      style: AppTextStyle.mediumNormalText.copyWith(
+                        fontSize: size.width * 0.035,
+                        color: isSelected
+                            ? AppColors.whiteColor
+                            : AppColors.blackColor,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ),
               );
             },
-            separatorBuilder: (_, __) => 10.width,
+            separatorBuilder: (_, __) => SizedBox(width: size.width * 0.03),
             itemCount: controller.categories.length,
           ),
         );
@@ -136,18 +135,19 @@ class _CommonUIWidgetState extends State<CommonUIWidget> {
 
     return Column(
       children: [
-        SizedBox(
-          height: size.height * 0.28,
+        AspectRatio(
+          aspectRatio: 16 / 9,
           child: PageView.builder(
             onPageChanged: (i) => sliderController.changeIndex(i),
             itemCount: banners.length,
             itemBuilder: (_, i) => Container(
-              margin: const EdgeInsets.all(12),
+              margin: EdgeInsets.all(size.width * 0.03),
               decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: AppColors.grayColor),
+                borderRadius: BorderRadius.circular(size.width * 0.03),
+                color: AppColors.grayColor,
+              ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(size.width * 0.03),
                 child: Image.asset(
                   banners[i],
                   fit: BoxFit.cover,
@@ -165,9 +165,11 @@ class _CommonUIWidgetState extends State<CommonUIWidget> {
               banners.length,
               (i) => AnimatedContainer(
                 duration: const Duration(milliseconds: 300),
-                margin: const EdgeInsets.symmetric(horizontal: 6),
-                width: 45,
-                height: 6,
+                margin: EdgeInsets.symmetric(horizontal: size.width * 0.015),
+                width: controller.selectedIndex == i
+                    ? size.width * 0.12
+                    : size.width * 0.12,
+                height: size.height * 0.006,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30),
                   color: controller.selectedIndex == i
@@ -192,34 +194,34 @@ class _CommonUIWidgetState extends State<CommonUIWidget> {
     ];
 
     return Padding(
-      padding: const EdgeInsets.only(left: 12, right: 12, top: 10, bottom: 10),
+      padding: EdgeInsets.all(size.width * 0.03),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             AppStrings.recentlyViewed,
             style: AppTextStyle.mediumNormalText.copyWith(
-                fontWeight: FontWeight.w600,
-                fontSize: 18,
-                color: AppColors.blackColor),
+              fontWeight: FontWeight.w600,
+              fontSize: size.width * 0.045,
+              color: AppColors.blackColor,
+            ),
           ),
-          10.height,
+          SizedBox(height: size.height * 0.015),
           SizedBox(
-            height: size.height * 0.1,
+            height: size.width * 0.20,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
               itemCount: items.length,
               itemBuilder: (_, i) => Container(
-                margin: const EdgeInsets.only(right: 15),
+                margin: EdgeInsets.only(right: size.width * 0.04),
                 child: Container(
-                  width: size.width * 0.15,
-                  height: size.width * 0.15,
+                  width: size.width * 0.20,
+                  height: size.width * 0.20,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: AppColors.buttonColor,
-                      width: 2.5,
+                      width: 2,
                     ),
                   ),
                   child: ClipOval(
@@ -244,59 +246,63 @@ class _CommonUIWidgetState extends State<CommonUIWidget> {
       AppImages.sareeImage,
     ];
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                AppStrings.storesNearby,
-                style: AppTextStyle.largeHeader.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Text(
-                AppStrings.seeAll,
-                style: AppTextStyle.mediumNormalText.copyWith(
-                  color: AppColors.buttonColor,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: BoxDecoration(
+        color: AppColors.peachBackground,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: AppColors.buttonColor,
+          width: 1,
         ),
-        Container(
-          margin: const EdgeInsets.symmetric(horizontal: 12),
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          decoration: BoxDecoration(
-            color: AppColors.peachBackground,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-                color: AppColors.buttonColor.withOpacity(0.3), width: 1),
+      ),
+      height: size.height * 0.5,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 15),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  AppStrings.storesNearby,
+                  style: AppTextStyle.largeHeader.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  AppStrings.seeAll,
+                  style: AppTextStyle.mediumNormalText.copyWith(
+                    color: AppColors.buttonColor,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
           ),
-          height: size.height * 0.42,
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            itemCount: storeImages.length,
-            itemBuilder: (_, i) => Container(
-              margin: const EdgeInsets.only(right: 12),
-              width: size.width * 0.5,
-              child: CustomStoreCard(
-                storeName: "Empire Menswear $i",
-                category: AppStrings.defaultCategory,
-                imagePath: storeImages[i],
-                rating: 4.5,
-                reviews: 26,
-                onViewPressed: () {},
+          Expanded(
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              itemCount: storeImages.length,
+              itemBuilder: (_, i) => Container(
+                margin: const EdgeInsets.only(right: 12),
+                width: size.width * 0.5,
+                child: CustomStoreCard(
+                  storeName: "Empire Menswear $i",
+                  category: AppStrings.defaultCategory,
+                  imagePath: storeImages[i],
+                  rating: 4.5,
+                  reviews: 26,
+                  onViewPressed: () {},
+                ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -306,117 +312,114 @@ class _CommonUIWidgetState extends State<CommonUIWidget> {
       builder: (controller) {
         final discountItems = controller.discountItems;
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    AppStrings.discountSection,
-                    style: AppTextStyle.largeHeader.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  Text(
-                    AppStrings.seeAll,
-                    style: AppTextStyle.mediumNormalText.copyWith(
-                      color: AppColors.buttonColor,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
+        return Container(
+          margin: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          decoration: BoxDecoration(
+            color: AppColors.peachBackground,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: AppColors.buttonColor,
+              width: 1,
             ),
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 12),
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              decoration: BoxDecoration(
-                color: AppColors.peachBackground,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: AppColors.buttonColor,
-                  width: 1,
+          ),
+          height: size.height * 0.42,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      AppStrings.discountSection,
+                      style: AppTextStyle.largeHeader.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      AppStrings.seeAll,
+                      style: AppTextStyle.mediumNormalText.copyWith(
+                        color: AppColors.buttonColor,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              height: size.height * 0.38,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                itemCount: discountItems.length,
-                itemBuilder: (_, i) {
-                  final item = discountItems[i];
-                  return Container(
-                    width: size.width * 0.5,
-                    margin: const EdgeInsets.only(right: 12),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      color: AppColors.white,
-                      boxShadow: const [
-                        BoxShadow(
-                          color: Colors.black26,
-                          blurRadius: 4,
-                          offset: Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        ClipRRect(
-                          borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(12),
+              8.height,
+              Expanded(
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  itemCount: discountItems.length,
+                  itemBuilder: (_, i) {
+                    final item = discountItems[i];
+                    return Container(
+                      width: size.width * 0.5,
+                      margin: const EdgeInsets.only(right: 12),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        color: AppColors.white,
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Colors.black26,
+                            blurRadius: 4,
+                            offset: Offset(0, 2),
                           ),
-                          child: Image.asset(
-                            item["image"]!,
-                            height: size.height * 0.23,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
+                        ],
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AspectRatio(
+                            aspectRatio: 1,
+                            child: ClipRRect(
+                              borderRadius: const BorderRadius.vertical(
+                                top: Radius.circular(12),
+                              ),
+                              child: Image.asset(
+                               item["image"] ?? AppImages.coolstepImage,
+                                fit: BoxFit.cover,
+                                width: double.infinity,
+                              ),
+                            ),
                           ),
-                        ),
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
+                          Padding(
+                            padding: EdgeInsets.all(size.width * 0.025),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  item["name"]!,
+                                  item["name"] ?? AppStrings.emailText,
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: AppTextStyle.smallNormalText.copyWith(
                                     fontWeight: FontWeight.w600,
-                                    fontSize: 14,
+                                    fontSize: size.width * 0.035,
                                   ),
                                 ),
-                               4.height,
-                                Row(
-                                  children: [
-                                    Text(
-                                      item["price"]!,
-                                      style: AppTextStyle.mediumNormalText
-                                          .copyWith(
-                                        fontWeight: FontWeight.bold,
-                                        color: AppColors.blackColor,
-                                        fontSize: 18,
-                                      ),
-                                    ),
-                                  
-                                  ],
+                                4.height,
+                                Text(
+                                  item["price"] ?? AppStrings.price,
+                                  style: AppTextStyle.mediumNormalText.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.blackColor,
+                                    fontSize: size.width * 0.045,
+                                  ),
                                 ),
                               ],
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
+                        ],
+                      ),
+                    );
+                  },
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         );
       },
     );

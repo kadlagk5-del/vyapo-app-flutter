@@ -102,6 +102,7 @@ class AppStrings {
   static const String yesText = "Yes";
   static const String noText = "No";
   static const String editText = "Edit";
+  static const String switchToText = "Switch To";
   static const String discountText = "Cotton Solid Slim Casual shirt";
 
   // dialog

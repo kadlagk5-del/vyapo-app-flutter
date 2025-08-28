@@ -102,7 +102,7 @@ class GetStartScreen extends StatelessWidget {
         width: double.infinity,
         child: PrimaryElevatedButton(
           buttonColor: AppColors.darkOrangeColor,
-          textColor: AppColors.blackColor,
+          textColor: AppColors.blackTextColor,
           label: AppStrings.letsGetStarted,
           onPressed: () {
              context.push(AppRoutes.loginScreen);
