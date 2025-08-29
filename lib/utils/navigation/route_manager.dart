@@ -5,6 +5,7 @@ import 'package:vyapo_app/features/login/controller/login_screen_controller.dart
 import 'package:vyapo_app/features/login/view/otp_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/business_category/controller/business_category_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/business_category/view/select_business_ctegory_screen.dart';
+import 'package:vyapo_app/features/merchant_registration/owner_details/owner_details_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/controller/business_type_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/view/select_business_type_screen.dart';
 import 'package:vyapo_app/features/login/view/login_screen.dart';
@@ -74,6 +75,13 @@ class AppRouter {
       GoRoute(
           path: AppRoutes.wholesaleWelcomeScreen,
           builder: (context, state) => const WholesaleWelcomeScreen()),
+      GoRoute(
+        path: AppRoutes.ownerDetailsScreen,
+        builder: (context, state) {
+          Get.lazyPut<SliderController>(() => SliderController());
+          return const OwnerDetailsScreen();
+        },
+      ),
       GoRoute(
         path: AppRoutes.selectBusinessCtegoryScreen,
         builder: (context, state) {
