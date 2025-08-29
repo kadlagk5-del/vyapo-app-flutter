@@ -17,4 +17,5 @@ class AppRoutes {
   static const String wholesaleWelcomeScreen = "/wholesale_welcome_screen";
   static const String selectBusinessTypeScreen = "/select_business_type_screen";
   static const String selectStoreCategory = "/select_store_category";
+  static const String ownerDetailsScreen = "/owner-details-screen";
 }

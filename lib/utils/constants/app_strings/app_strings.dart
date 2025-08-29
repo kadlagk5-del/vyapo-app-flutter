@@ -70,7 +70,8 @@ class AppStrings {
   static const String longText =
       "We're excited to offer you a seamless \nand efficient mobile experience to\n manage your ";
   static const String wholesaleText = "wholesale";
-  static const String orderAndInventoryText = " orders and \ninventory on the go.";
+  static const String orderAndInventoryText =
+      " orders and \ninventory on the go.";
 
   static const String recentlyViewed = "Recently viewed";
   static const String storesNearby = "Stores NearBy";
@@ -83,7 +84,7 @@ class AppStrings {
   static const String defaultStoreName = "Empire Menswear";
   static const String defaultCategory = "Men Wear";
   static const String defaultProduct = "Cotton Solid Slim Fit";
-  
+
   // Drawer Menu Items
   static const String home = "Home";
   static const String dashboard = "Dashboard";
@@ -94,7 +95,7 @@ class AppStrings {
   static const String contactUs = "Contact Us";
   static const String appVersion = "App Version";
   static const String termsAndConditions = "Terms And Conditions";
-  
+
   // Logout Related
   static const String logout = "Logout";
   static const String logoutConfirmation = "Are you sure you want to logout?";
@@ -103,6 +104,21 @@ class AppStrings {
   static const String editText = "Edit";
   static const String switchToText = "Switch To";
   static const String discountText = "Cotton Solid Slim Casual shirt";
+  static const String skipText = "Skip";
+  static const String businessDetailsText = "Business Details";
+  static const String ownerDetailsText = "Owner Details";
 
+  static const String firstNameText = "First Name";
+  static const String firstNameHint = "Pratik";
+
+  static const String lastNameText = "Last Name";
+  static const String lastNameHint = "Jamdar";
+
+  static const String mobileNoText = "Mobile No";
+  static const String mobileNoHint = "Enter your Mobile No";
+
+  static const String genderText = "Gender";
+  static const String maleText = "Male";
+  static const String femaleText = "Female";
 
 }
