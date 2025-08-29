@@ -27,7 +27,7 @@ class AppStrings {
   static const String enterEmail = "Enter Email";
   static const String enterYourEmail = "Enter Your Email";
   static const String next = "Next";
-
+  static const String switchToText = "Switch To";
   // static const String  baapAccountBookText= "BAAP Account Book";
   // static const String  welcomeBackText= "Welcome Back!";
   // static const String  signInToContinueText= "Sign in to continue your journey.";
@@ -102,7 +102,6 @@ class AppStrings {
   static const String yesText = "Yes";
   static const String noText = "No";
   static const String editText = "Edit";
-  static const String switchToText = "Switch To";
   static const String discountText = "Cotton Solid Slim Casual shirt";
   static const String skipText = "Skip";
   static const String businessDetailsText = "Business Details";
@@ -120,5 +119,16 @@ class AppStrings {
   static const String genderText = "Gender";
   static const String maleText = "Male";
   static const String femaleText = "Female";
+  // dialog
+  static const String enterYourBusinessText = "Enter Your Business Category";
+  static const String businessCategoryText = "Business Category";
+  static const String saveText = "Save";
+  static const String cancelText = "Cancel";
 
+  // select business category
+  static const String addToExText = "Add to ex. business category..";
+  static const String ifNoneOfAboveText =
+      "If None Of Above Add Your Business Category Below";
+  static const String selectYourBusinessText =
+      "Select Your Business Category Here";
 }

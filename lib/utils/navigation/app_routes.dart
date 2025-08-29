@@ -11,11 +11,14 @@ class AppRoutes {
   static const String supplierScreen = "/supplier-screen";
   static const String transactionScreen = "/transaction-screen";
   static const String loginScreen = "/login-screen";
-  static const String otpScreen = "/otp-screen";
   static const String phoneOtpLoginScreen = "/phone-otp-login-screen";
   static const String organizationScreen = "/organization-screen";
-  static const String wholesaleWelcomeScreen = "/wholesale_welcome_screen";
   static const String selectBusinessTypeScreen = "/select_business_type_screen";
   static const String selectStoreCategory = "/select_store_category";
   static const String ownerDetailsScreen = "/owner-details-screen";
+  static const String wholesaleWelcomeScreen = "/wholesale_welcome_screen";
+
+  static const String otpScreen = "/otp-screen";
+  static const String selectBusinessCtegoryScreen =
+      "/select_business_ctegory_screen";
 }
