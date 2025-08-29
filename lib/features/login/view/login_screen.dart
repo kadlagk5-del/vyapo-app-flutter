@@ -8,7 +8,6 @@ import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
-import 'package:vyapo_app/utils/widgets/text_form_fields/custom_text_field.dart';
 import '../controller/login_screen_controller.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -82,7 +81,7 @@ class LoginScreen extends StatelessWidget {
                         ),
                       ),
 
-                      // ✅ Focused + Error border
+                   
                       focusedErrorBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: const BorderSide(
