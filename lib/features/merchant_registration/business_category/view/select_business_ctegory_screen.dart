@@ -33,14 +33,14 @@ class SelectBusinessCategoryScreen extends StatelessWidget {
                   children: [
                     SvgPicture.asset(AppImages.backArrowIcon),
                     20.height,
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        AppStrings.selectYourBusinessText,
-                        style: AppTextStyle.largeHeader.copyWith(fontSize: 20),
+                    Text(
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      AppStrings.selectYourBusinessText,
+                      style: AppTextStyle.largeHeader.copyWith(
+                        fontSize: 20,
                       ),
-                    )
+                    ),
                   ],
                 )
               ],

@@ -5,6 +5,7 @@ import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import '../../../../utils/widgets/buttons/primary_elevated_button.dart';
+import '../../../../utils/widgets/text_form_fields/custom_text_field.dart';
 import '../controller/business_category_controller.dart';
 
 class BusinessCategoryDialog extends StatelessWidget {
@@ -48,26 +49,25 @@ class BusinessCategoryDialog extends StatelessWidget {
                       width: 1.5,
                     ),
                   ),
-                  child: TextField(
-                    controller: controller.categoryTextController,
-                    onChanged: (value) {
-                      controller.categoryInput = value;
-                    },
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: AppColors.textFielBgColor,
-                      hintText: AppStrings.enterYourBusinessText,
-                      hintStyle: AppTextStyle.largeNormalText.copyWith(
-                        color: AppColors.grayColor,
-                        fontSize: 14,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(5),
+                    child: Container(
+                      height: 90,
+                      decoration:
+                          BoxDecoration(color: AppColors.textFielBgColor),
+                      child: CustomTextField(
+                        fillColor: AppColors.textFielBgColor,
+                        controller: controller.categoryTextController,
+                        hintText: AppStrings.enterYourBusinessText,
+                        hintStyle: AppTextStyle.largeNormalText.copyWith(
+                          color: AppColors.grayColor,
+                          fontSize: 14,
+                        ),
+                        onChanged: (value) {
+                          controller.categoryInput = value;
+                        },
+                        borderRadius: 5,
                       ),
-                      border: InputBorder.none,
-                      contentPadding: const EdgeInsets.only(
-                          top: 10, left: 15, bottom: 55, right: 15),
-                    ),
-                    style: AppTextStyle.largeNormalText.copyWith(
-                      fontSize: 14,
-                      color: AppColors.blackTextColor,
                     ),
                   ),
                 ),
@@ -78,10 +78,9 @@ class BusinessCategoryDialog extends StatelessWidget {
                       Expanded(
                         child: PrimaryElevatedButton(
                           label: AppStrings.saveText,
-                          height: 40,
+                          height: 45,
                           onPressed: () {
                             onSave(controller.categoryInput);
-                            Get.back();
                           },
                           buttonColor: AppColors.popupSaveBtnColor,
                           textColor: AppColors.black,
@@ -93,11 +92,9 @@ class BusinessCategoryDialog extends StatelessWidget {
                       15.width,
                       Expanded(
                         child: PrimaryElevatedButton(
-                          height: 40,
+                          height: 45,
                           label: AppStrings.cancelText,
-                          onPressed: () {
-                            Get.back();
-                          },
+                          onPressed: () {},
                           buttonColor: AppColors.popupCancelBtnColor,
                           textColor: AppColors.white,
                           borderRadius: 8,

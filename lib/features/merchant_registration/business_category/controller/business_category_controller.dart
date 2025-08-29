@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
@@ -46,13 +48,6 @@ class BusinessCategoryController extends GetxController {
         );
       },
     );
-  }
-
-  void selectPredefinedCategory(String categoryTitle) {
-    selectedCategory = categoryTitle;
-    update();
-
-    print('Predefined category selected: $categoryTitle');
   }
 
   @override

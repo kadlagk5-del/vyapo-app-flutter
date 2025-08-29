@@ -27,7 +27,7 @@ class AppStrings {
   static const String enterEmail = "Enter Email";
   static const String enterYourEmail = "Enter Your Email";
   static const String next = "Next";
-
+  static const String switchToText = "Switch To";
   // static const String  baapAccountBookText= "BAAP Account Book";
   // static const String  welcomeBackText= "Welcome Back!";
   // static const String  signInToContinueText= "Sign in to continue your journey.";
@@ -102,7 +102,6 @@ class AppStrings {
   static const String yesText = "Yes";
   static const String noText = "No";
   static const String editText = "Edit";
-  static const String switchToText = "Switch To";
   static const String discountText = "Cotton Solid Slim Casual shirt";
 
   // dialog

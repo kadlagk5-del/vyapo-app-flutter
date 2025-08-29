@@ -84,7 +84,7 @@ class AppBarWidget extends StatelessWidget {
             SizedBox(
               height: MediaQuery.of(context).size.height * 0.04,
               child: PrimaryElevatedButton(
-                label: AppStrings.about,
+                label: AppStrings.switchToText,
                 onPressed: () {
                   context.push(AppRoutes.wholesaleWelcomeScreen);
                 },
