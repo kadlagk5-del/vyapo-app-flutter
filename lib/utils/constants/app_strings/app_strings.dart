@@ -27,7 +27,7 @@ class AppStrings {
   static const String enterEmail = "Enter Email";
   static const String enterYourEmail = "Enter Your Email";
   static const String next = "Next";
-
+  static const String switchToText = "Switch To";
   // static const String  baapAccountBookText= "BAAP Account Book";
   // static const String  welcomeBackText= "Welcome Back!";
   // static const String  signInToContinueText= "Sign in to continue your journey.";
@@ -70,7 +70,8 @@ class AppStrings {
   static const String longText =
       "We're excited to offer you a seamless \nand efficient mobile experience to\n manage your ";
   static const String wholesaleText = "wholesale";
-  static const String orderAndInventoryText = " orders and \ninventory on the go.";
+  static const String orderAndInventoryText =
+      " orders and \ninventory on the go.";
 
   static const String recentlyViewed = "Recently viewed";
   static const String storesNearby = "Stores NearBy";
@@ -83,7 +84,7 @@ class AppStrings {
   static const String defaultStoreName = "Empire Menswear";
   static const String defaultCategory = "Men Wear";
   static const String defaultProduct = "Cotton Solid Slim Fit";
-  
+
   // Drawer Menu Items
   static const String home = "Home";
   static const String dashboard = "Dashboard";
@@ -94,15 +95,25 @@ class AppStrings {
   static const String contactUs = "Contact Us";
   static const String appVersion = "App Version";
   static const String termsAndConditions = "Terms And Conditions";
-  
+
   // Logout Related
   static const String logout = "Logout";
   static const String logoutConfirmation = "Are you sure you want to logout?";
   static const String yesText = "Yes";
   static const String noText = "No";
   static const String editText = "Edit";
-  static const String switchToText = "Switch To";
   static const String discountText = "Cotton Solid Slim Casual shirt";
 
+  // dialog
+  static const String enterYourBusinessText = "Enter Your Business Category";
+  static const String businessCategoryText = "Business Category";
+  static const String saveText = "Save";
+  static const String cancelText = "Cancel";
 
+  // select business category
+  static const String addToExText = "Add to ex. business category..";
+  static const String ifNoneOfAboveText =
+      "If None Of Above Add Your Business Category Below";
+  static const String selectYourBusinessText =
+      "Select Your Business Category Here";
 }

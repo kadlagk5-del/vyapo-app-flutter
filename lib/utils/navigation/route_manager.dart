@@ -3,11 +3,12 @@ import 'package:go_router/go_router.dart';
 import 'package:get/get.dart';
 import 'package:vyapo_app/features/login/controller/login_screen_controller.dart';
 import 'package:vyapo_app/features/login/view/otp_screen.dart';
+import 'package:vyapo_app/features/merchant_registration/business_category/controller/business_category_controller.dart';
+import 'package:vyapo_app/features/merchant_registration/business_category/view/select_business_ctegory_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/controller/business_type_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/view/select_business_type_screen.dart';
 import 'package:vyapo_app/features/login/view/login_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/view/wholesale_welcome_screen.dart';
-import 'package:vyapo_app/features/merchant_registration/select_store_category/view/select_store_category.dart';
 import 'package:vyapo_app/features/retail_home/controller/bottom_navigation_controller.dart';
 import 'package:vyapo_app/features/retail_home/controller/rating_controller.dart';
 import 'package:vyapo_app/features/retail_home/view/retail_home_screen.dart';
@@ -54,13 +55,6 @@ class AppRouter {
         },
       ),
       GoRoute(
-        path: AppRoutes.selectStoreCategory,
-        builder: (context, state) {
-          Get.lazyPut<StoreCategoryController>(() => StoreCategoryController());
-          return StoreCategoryScreen();
-        },
-      ),
-      GoRoute(
         path: AppRoutes.retailHome,
         builder: (context, state) {
           Get.lazyPut<BottomNavigationController>(
@@ -80,6 +74,14 @@ class AppRouter {
       GoRoute(
           path: AppRoutes.wholesaleWelcomeScreen,
           builder: (context, state) => const WholesaleWelcomeScreen()),
+      GoRoute(
+        path: AppRoutes.selectBusinessCtegoryScreen,
+        builder: (context, state) {
+          Get.lazyPut<BusinessCategoryController>(
+              () => BusinessCategoryController());
+          return const SelectBusinessCategoryScreen();
+        },
+      ),
     ],
   );
 }
