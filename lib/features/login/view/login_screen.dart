@@ -8,11 +8,12 @@ import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
+import '../../../utils/widgets/text_form_fields/custom_text_field.dart';
 import '../controller/login_screen_controller.dart';
 
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
-  final LoginController controller = Get.put(LoginController());
+  final LoginController controller = Get.find<LoginController>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,9 +33,7 @@ class LoginScreen extends StatelessWidget {
                 style: AppTextStyle.largeHeader
                     .copyWith(fontSize: 19, fontWeight: FontWeight.w400),
               ),
-              const Spacer(
-                flex: 1,
-              ),
+              const Spacer(flex: 1),
               Text(
                 AppStrings.enterEmail,
                 style: AppTextStyle.largeHeader
@@ -42,48 +41,19 @@ class LoginScreen extends StatelessWidget {
               ),
               8.height,
               GetBuilder<LoginController>(
-                builder: (ctrl) => TextField(
+                builder: (ctrl) => CustomTextField(
                   controller: ctrl.emailController,
+                  hintText: AppStrings.enterEmailOrMobile,
                   keyboardType: TextInputType.text,
                   onChanged: ctrl.onChanged,
-                  decoration: InputDecoration(
-                    hintText: 'Enter email or mobile number',
-                    hintStyle: AppTextStyle.smallHeader.copyWith(
-                      fontSize: 14,
-                      color: AppColors.customBrown,
-                    ),
-                    filled: true,
-                    fillColor: AppColors.textFormFieldColor,
-                    errorText: ctrl.fieldError,
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(
-                        color: AppColors.textFormFieldColor,
-                        width: 1.5,
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(
-                        color: AppColors.nextBtnColor,
-                        width: 2,
-                      ),
-                    ),
-                    errorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(
-                        color: AppColors.redColorDark,
-                        width: 2,
-                      ),
-                    ),
-                    focusedErrorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(
-                        color: Colors.red,
-                        width: 2,
-                      ),
-                    ),
+                  errorText: ctrl.fieldError,
+                  fillColor: AppColors.textFormFieldColor,
+                  borderRadius: 10,
+                  hintStyle: AppTextStyle.smallHeader.copyWith(
+                    fontSize: 14,
+                    color: AppColors.customBrown,
                   ),
+                  decoration: const InputDecoration(),
                 ),
               ),
               const Spacer(flex: 2),
