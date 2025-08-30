@@ -26,7 +26,7 @@ class CustomTextField extends StatelessWidget {
     this.hintStyle,
      this.keyboardType = TextInputType.text,
      this.onChanged,
-     this.errorText,
+     this.errorText, required InputDecoration decoration,
   });
 
   @override

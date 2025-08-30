@@ -120,4 +120,5 @@ class AppColors {
   static const Color popupCancelBtnColor = Color(0x99B38B54);
   static const Color popupBgColor = Color(0xE5FEEBD3);
   static const Color textFielBgColor = Color(0x80FEEBD3);
+  
 }
