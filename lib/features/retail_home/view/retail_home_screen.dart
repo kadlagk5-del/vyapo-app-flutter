@@ -14,15 +14,12 @@ class RetailHomeScreen extends StatefulWidget {
 class _RetailHomeScreenState extends State<RetailHomeScreen> {
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(5.0),
-      child: Scaffold(
-          appBar: const PreferredSize(
-              preferredSize: Size.fromHeight(kToolbarHeight),
-              child: AppBarWidget()),
-          drawer: DrawerWidget(),
-          bottomNavigationBar: const BottomNavigationWidget(),
-          body: const CommonUIWidget()),
-    );
+    return Scaffold(
+        appBar: const PreferredSize(
+            preferredSize: Size.fromHeight(kToolbarHeight),
+            child: AppBarWidget()),
+        drawer: DrawerWidget(),
+        bottomNavigationBar: const BottomNavigationWidget(),
+        body: const CommonUIWidget());
   }
 }

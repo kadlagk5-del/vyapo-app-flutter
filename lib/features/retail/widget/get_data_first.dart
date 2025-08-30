@@ -10,12 +10,16 @@ class GetFirstData extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        40.height,
-        _imageWidget(context),
-      ],
+    final height = MediaQuery.of(context).size.height;
+    
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SizedBox(height: height * 0.1), 
+          _imageWidget(context),
+        ],
+      ),
     );
   }
 
@@ -27,11 +31,12 @@ class GetFirstData extends StatelessWidget {
           child: Image.asset(
             AppImages.threadPickIcon,
             fit: BoxFit.contain,
+            height: MediaQuery.of(context).size.height * 0.3, 
           ),
         ),
-        35.height,
+        SizedBox(height: MediaQuery.of(context).size.height * 0.05),
         _vyapoTextWidget(context),
-        20.height,
+        SizedBox(height: MediaQuery.of(context).size.height * 0.03),
         _headerWidget(context),
       ],
     );
@@ -41,7 +46,7 @@ class GetFirstData extends StatelessWidget {
     return Text(
       AppStrings.vyapoText,
       style: AppTextStyle.regularTextStyle.copyWith(
-        fontSize: 40,
+        fontSize: MediaQuery.of(context).size.width * 0.1,
         fontWeight: FontWeight.bold,
         color: AppColors.buttonColor,
       ),
@@ -50,43 +55,38 @@ class GetFirstData extends StatelessWidget {
 
   Widget _headerWidget(BuildContext context) {
     return Column(
-      mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           AppStrings.discoverTopProducts,
           style: AppTextStyle.regularTextStyle.copyWith(
-            fontSize: 17,
+            fontSize: MediaQuery.of(context).size.width * 0.045,
             fontWeight: FontWeight.w400,
-            color: Colors.black,
+            color: AppColors.blackColor,
           ),
           textAlign: TextAlign.center,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
         ),
         10.height,
         Text(
           AppStrings.fromBestNearbySellers,
           style: AppTextStyle.regularTextStyle.copyWith(
-            fontSize: 17,
+            fontSize: MediaQuery.of(context).size.width * 0.045,
             fontWeight: FontWeight.w400,
-            color: Colors.black,
+           color: AppColors.blackColor,
           ),
           textAlign: TextAlign.center,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
         ),
         10.height,
         Text(
           AppStrings.atDiscountedPrices,
           style: AppTextStyle.regularTextStyle.copyWith(
-            fontSize: 17,
+            fontSize: MediaQuery.of(context).size.width * 0.045,
             fontWeight: FontWeight.w400,
             color: AppColors.darkGreyColor,
           ),
           textAlign: TextAlign.center,
-          overflow: TextOverflow.ellipsis,
         ),
       ],
     );
   }
+
 }

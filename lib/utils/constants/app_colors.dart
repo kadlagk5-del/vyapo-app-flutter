@@ -27,6 +27,7 @@ class AppColors {
   static const Color resendOtpTextColor = Color(0xFFD38C00);
   static const Color nextBtnColor = Color(0xFFFDA802);
   static const Color otpInputBackgroundColor = Color(0xFFFDE9D2);
+  static const Color softWhite = Color(0xFFF9F9F9);
 
   static const Color whiteColor = Color(0XffFFFFFF);
   static const Color lightWhiteColor = Color.fromARGB(255, 228, 228, 228);
