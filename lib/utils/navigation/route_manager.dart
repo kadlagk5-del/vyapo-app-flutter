@@ -56,7 +56,7 @@ class AppRouter {
         },
       ),
       GoRoute(
-        path: AppRoutes.retailHome,
+        path: AppRoutes.retailHomeScreen,
         builder: (context, state) {
           Get.lazyPut<BottomNavigationController>(
               () => BottomNavigationController());
