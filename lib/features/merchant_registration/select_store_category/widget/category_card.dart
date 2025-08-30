@@ -1,62 +1,53 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:vyapo_app/features/merchant_registration/select_store_category/Controller/store_category_controller.dart';
-import 'package:vyapo_app/features/merchant_registration/select_store_category/widget/custom_dialog_widget';
+import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
+import 'package:vyapo_app/utils/constants/app_colors.dart';
+import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
+import 'package:vyapo_app/utils/themes/app_text_style.dart';
 
-// ---- Category Model ----
 class CategoryItem {
   final String title;
   final String imagePath;
   final Color? backgroundColor;
 
-  CategoryItem({
+  const CategoryItem({
     required this.title,
     required this.imagePath,
     this.backgroundColor,
   });
 }
 
-// ---- Info Box ----
 class InfoBox extends StatelessWidget {
   const InfoBox({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.all(16),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.all(10),
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF3CD),
+        color: AppColors.lightButtonColor,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFFFE69C)),
       ),
-      child: const Row(
+      child: Row(
         children: [
-          Icon(Icons.info_outline, color: Color(0xFF856404), size: 20),
-          SizedBox(width: 8),
-          Text(
-            'You can select Max Three Options Here',
-            style: TextStyle(
-              color: Color(0xFF856404),
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
+          8.width,
+          Text(AppStrings.youCanSelectMax,
+              style: AppTextStyle.largeNormalText.copyWith(fontSize: 18)),
         ],
       ),
     );
   }
 }
 
-// ---- Category Card ----
-class CategoryCard extends StatelessWidget {
+class CategoryCardItem extends StatelessWidget {
   final CategoryItem category;
   final bool isSelected;
   final bool canSelect;
   final VoidCallback onTap;
 
-  const CategoryCard({
+  const CategoryCardItem({
     super.key,
     required this.category,
     required this.isSelected,
@@ -66,7 +57,6 @@ class CategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // ✅ फक्त Men आणि Fabrics वरच्या उजव्या कोपऱ्यात
     final bool showTopRight =
         category.title == 'Men' || category.title == 'Fabrics';
 
@@ -77,12 +67,12 @@ class CategoryCard extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? const Color(0xFFFF6B35) : Colors.transparent,
+            color: isSelected ? AppColors.black : AppColors.transparent,
             width: 3,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: AppColors.black.withOpacity(0.1),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -92,7 +82,6 @@ class CategoryCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           child: Stack(
             children: [
-              // Background Image
               Container(
                 decoration: BoxDecoration(
                   image: DecorationImage(
@@ -101,28 +90,24 @@ class CategoryCard extends StatelessWidget {
                     colorFilter: canSelect
                         ? null
                         : ColorFilter.mode(
-                            Colors.black.withOpacity(0.3),
+                            AppColors.black.withOpacity(0.3),
                             BlendMode.darken,
                           ),
                   ),
                 ),
               ),
-
-              // Gradient Overlay
               Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Colors.transparent,
-                      Colors.black.withOpacity(0.4),
+                      AppColors.transparent,
+                      AppColors.black.withOpacity(0.4),
                     ],
                   ),
                 ),
               ),
-
-              // ✅ Title Position (condition आधारित)
               Positioned(
                 top: showTopRight ? 15 : null,
                 right: showTopRight ? 15 : null,
@@ -130,22 +115,12 @@ class CategoryCard extends StatelessWidget {
                 left: showTopRight ? null : 25,
                 child: Text(
                   category.title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    shadows: [
-                      Shadow(
-                        offset: Offset(1, 1),
-                        blurRadius: 3,
-                        color: Colors.black26,
-                      ),
-                    ],
-                  ),
+                  style: AppTextStyle.largeNormalText.copyWith(
+                      color: AppColors.whiteColor,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700),
                 ),
               ),
-
-              // ✅ Selection Indicator (fixed bottom-left)
               if (isSelected)
                 Positioned(
                   bottom: 8,
@@ -153,13 +128,7 @@ class CategoryCard extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(4),
                     decoration: const BoxDecoration(
-                      color: Color(0xFFFF6B35),
                       shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.check,
-                      color: Colors.white,
-                      size: 16,
                     ),
                   ),
                 ),
@@ -171,7 +140,6 @@ class CategoryCard extends StatelessWidget {
   }
 }
 
-// ---- Custom Category Input ----
 class CustomCategoryInput extends StatelessWidget {
   final StoreCategoryController controller;
 
@@ -184,22 +152,22 @@ class CustomCategoryInput extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'If None Of Above Add Your Store Category Below',
-            style: TextStyle(color: Colors.grey, fontSize: 14),
+          Text(
+            AppStrings.ifNoneOfAbove,
+            style: AppTextStyle.largeNormalText
+                .copyWith(color: AppColors.iconColor),
           ),
-          const SizedBox(height: 12),
+          12.height,
           SizedBox(
             width: double.infinity,
             child: PrimaryElevatedButton(
-              buttonColor: const Color(0xFFFFF3CD), // background color
-              textColor: const Color(0xFF856404), // text color
-              label: 'Add to ex. business category...',
+              buttonColor: AppColors.lightBrownColor,
+              textColor: AppColors.iconColor,
+              label: AppStrings.addToExText,
               onPressed: () => _openAddCategoryDialog(context),
               borderRadius: 8,
               padding: const EdgeInsets.symmetric(vertical: 16),
               fontSize: 16,
-              // borderColor: const Color(0xFFFFE69C), // outline color
             ),
           ),
         ],
@@ -213,48 +181,110 @@ class CustomCategoryInput extends StatelessWidget {
     showDialog(
       context: context,
       builder: (ctx) {
-        return AlertDialog(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          title: const Text('Add Custom Category'),
-          content: TextField(
-            controller: textCtrl,
-            decoration: const InputDecoration(
-              hintText: 'Enter business category',
-              border: OutlineInputBorder(),
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          backgroundColor: AppColors.popupBgColor.withOpacity(0.9),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  AppStrings.storeCat,
+                  style: AppTextStyle.largeHeader.copyWith(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.black),
+                ),
+                20.height,
+                Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: AppColors.white.withOpacity(0.7),
+                    borderRadius: BorderRadius.circular(5),
+                    border: Border.all(
+                      color: AppColors.buttonColor,
+                      width: 1.5,
+                    ),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(5),
+                    child: Container(
+                      height: 90,
+                      decoration:
+                          BoxDecoration(color: AppColors.textFielBgColor),
+                      child: TextField(
+                        controller: textCtrl,
+                        decoration: InputDecoration(
+                          hintText: AppStrings.enterYourStore,
+                          hintStyle: AppTextStyle.largeNormalText.copyWith(
+                            color: AppColors.grayColor,
+                            fontSize: 14,
+                          ),
+                          border: InputBorder.none,
+                          contentPadding: const EdgeInsets.all(16),
+                          fillColor: AppColors.textFielBgColor,
+                          filled: true,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 20),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: SizedBox(
+                          height: 45,
+                          child: PrimaryElevatedButton(
+                            buttonColor: AppColors.nextBtnColor,
+                            textColor: AppColors.redColor,
+                            label: AppStrings.saveText,
+                            borderRadius: 10,
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            fontSize: 16,
+                            onPressed: () {
+                              final value = textCtrl.text.trim();
+                              if (value.isEmpty) {
+                                return;
+                              }
+                              if (!controller.canSelectMore() &&
+                                  !controller.isCategorySelected(value)) {
+                                return;
+                              }
+                              controller.toggleCategory(value);
+                              Navigator.of(ctx).pop();
+                            },
+                          ),
+                        ),
+                      ),
+                      15.width,
+                      Expanded(
+                        child: SizedBox(
+                          height: 45,
+                          child: PrimaryElevatedButton(
+                            buttonColor: AppColors.faintyellowColor,
+                            textColor: AppColors.white,
+                            label: AppStrings.cancelText,
+                            borderRadius: 10,
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            fontSize: 16,
+                            onPressed: () {
+                              Navigator.of(ctx).pop();
+                            },
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
             ),
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text('Cancel'),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                final value = textCtrl.text.trim();
-                if (value.isEmpty) {
-                  Get.snackbar(
-                    'Empty',
-                    'Please enter a category name.',
-                    snackPosition: SnackPosition.BOTTOM,
-                  );
-                  return;
-                }
-                if (!controller.canSelectMore() &&
-                    !controller.isCategorySelected(value)) {
-                  Get.snackbar(
-                    'Limit reached',
-                    'You can select up to ${controller.maxSelections} categories.',
-                    snackPosition: SnackPosition.BOTTOM,
-                  );
-                  return;
-                }
-                controller.toggleCategory(value);
-                Navigator.of(ctx).pop();
-              },
-              child: const Text('Save'),
-            ),
-          ],
         );
       },
     );

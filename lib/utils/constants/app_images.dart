@@ -60,5 +60,12 @@ class AppImages {
   static const String handloomImage = 'assets/images/handloom.jpg';
   static const String fabricImage = 'assets/images/fabric.jpg';
 
+  
 
+  static const String handloomBgImage = 'assets/images/handloom_bg_image.svg';
+  static const String bagsBgImage = 'assets/images/bags_bg_image.svg';
+  static const String clothingBgImage = 'assets/images/clothing_bg_image.svg';
+  static const String fabricBgImage = 'assets/images/fabrics_bg_image.svg';
+  static const String footwearBgImage = 'assets/images/footwear_bg_image.svg';
+  static const String profileImage = 'assets/images/profile_image.jpg';
 }

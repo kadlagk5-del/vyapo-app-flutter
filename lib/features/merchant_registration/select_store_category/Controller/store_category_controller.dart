@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 class StoreCategoryController extends GetxController {
   List<String> selectedCategories = [];
   final int maxSelections = 3;
+  String toggelkay = "toggelkay";
 
   void toggleCategory(String category) {
     final value = category.trim();
@@ -13,8 +14,7 @@ class StoreCategoryController extends GetxController {
     } else if (selectedCategories.length < maxSelections) {
       selectedCategories.add(value);
     }
-    ////// use kay for update
-    update();
+    update([toggelkay]);
   }
 
   bool isCategorySelected(String category) {

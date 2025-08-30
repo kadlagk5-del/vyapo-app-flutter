@@ -9,11 +9,12 @@ import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import '../../../utils/widgets/buttons/primary_elevated_button.dart';
 import '../controller/otp_controller.dart';
 import '../widget/custom_login_backgrout_widget.dart';
+import 'package:flutter/services.dart';
 import '../widget/custom_otp_text_field.dart';
- 
+
 class OtpScreen extends StatelessWidget {
   const OtpScreen({super.key});
- 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -23,25 +24,26 @@ class OtpScreen extends StatelessWidget {
         builder: (controller) {
           return CustomLoginBackground(
             child: Padding(
-              padding: const EdgeInsets.all(24.0),
+              padding: const EdgeInsets.symmetric(horizontal: 40),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  60.height,
                   Text(AppStrings.loginText,
                       style: AppTextStyle.veryLargeHeader
                           .copyWith(fontSize: 50, color: AppColors.textColor)),
                   Text(AppStrings.goodToSeeText,
                       style: AppTextStyle.largeHeader.copyWith(
                           color: AppColors.textColor,
-                          fontWeight: FontWeight.w400)),
-                  40.height,
+                          fontWeight: FontWeight.w400,
+                          fontSize: 19)),
+                  50.height,
                   Text(AppStrings.typeYourOtpText,
                       style: AppTextStyle.largeNormalText.copyWith(
-                        color: AppColors.textColor,
-                      )),
-                  16.height,
+                          color: AppColors.textColor,
+                          fontWeight: FontWeight.w400,
+                          fontSize: 19)),
+                  14.height,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: List.generate(6, (index) {
@@ -77,28 +79,34 @@ class OtpScreen extends StatelessWidget {
                   5.height,
                   Align(
                     alignment: Alignment.centerRight,
-                    child: TextButton(
-                      onPressed: () => controller.clearOtp(),
+                    child: InkWell(
+                      onTap: () => controller.clearOtp(),
                       child: Text(AppStrings.resendOtpText,
                           style: AppTextStyle.largeHeader.copyWith(
                               color: AppColors.resendOtpTextColor,
                               fontWeight: FontWeight.w400)),
                     ),
                   ),
-                  50.height,
-                  SizedBox(
-                    width: double.infinity,
-                    child: PrimaryElevatedButton(
-                      label: AppStrings.nextText,
-                      onPressed: () => context.push(AppRoutes.retailHome),
-                      buttonColor: AppColors.buttonColor,
-                      textColor: AppColors.textColor,
-                      borderRadius: 12,
-                      height: 61,
+                  Padding(
+                    padding: const EdgeInsets.only(top: 100),
+                    child: SizedBox(
                       width: double.infinity,
-                      fontSize: 18,
+                      child: PrimaryElevatedButton(
+                        buttonColor: AppColors.darkOrangeColor,
+                        textColor: AppColors.blackColor,
+                        label: AppStrings.next,
+                        onPressed: () {
+                          bool isValid = controller.validateAndProceed();
+                          if (isValid) {
+                            context.push(AppRoutes.retailHome);
+                          }
+                        },
+                        borderRadius: 12,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        fontSize: 18,
+                      ),
                     ),
-                  )
+                  ),
                 ],
               ),
             ),
@@ -108,5 +116,3 @@ class OtpScreen extends StatelessWidget {
     );
   }
 }
- 
- 

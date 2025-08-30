@@ -28,8 +28,6 @@ class AppColors {
   static const Color nextBtnColor = Color(0xFFFDA802);
   static const Color otpInputBackgroundColor = Color(0xFFFDE9D2);
 
-
-
   static const Color whiteColor = Color(0XffFFFFFF);
   static const Color lightWhiteColor = Color.fromARGB(255, 228, 228, 228);
   static const Color blackColor = Color.fromRGBO(0, 0, 0, 1);
@@ -54,7 +52,6 @@ class AppColors {
   static const Color redSnackColor = Colors.red;
   static const Color greenSnackColor = Color(0xff00FF00);
 
-
   //invite Screen Colors
   static const Color radioTextColor = Color(0xff777777);
   static const Color grayColor = Color(0xff676060);
@@ -72,7 +69,7 @@ class AppColors {
   static const Color alertboxColor = Color(0xffFFBBB2);
   static const Color iconBgColor = Color(0xffFFFFFF);
   // Dashord Screen
-  static const gridColor = Color.fromARGB(255, 219, 244, 255);
+  static const Color gridColor = Color.fromARGB(255, 219, 244, 255);
   static const Color textFormFieldColor = Color(0xffFDE9D2);
   static const Color buttonColor = Color(0xffFDA802);
   static const Color iconColor = Color(0xff707070);
@@ -107,20 +104,20 @@ class AppColors {
   static const Color manifactureTextColor = Color(0xFF10AB9A);
   static const Color messageIcon = Color(0xFF106EB4);
   static const Color tileColor = Color(0xE5F9F9F9);
-  static const Color peachBackground = Color(0xFFFDE9D2); 
-
+  static const Color peachBackground = Color(0xFFFDE9D2);
 
   static const Color acceptButtonColor = Color(0xffF9C870);
-
 
   static const Color manifacturerBgColor = Color(0xFFD2E5F3);
   static const Color manifacturerTextColor = Color(0xFF032741);
   static const Color distributortextColor = Color(0xFFF4A798);
-  static const Color wholesalerBgColor= Color(0xFF275248);
+  static const Color wholesalerBgColor = Color(0xFF275248);
   static const Color distributorBgColor = Color(0xFF144963);
   static const Color retailerTextColor = Color(0xFF34157C);
-  static const Color onlineResellerColor= Color(0xFFF9C870);
-
-
-
+  static const Color onlineResellerColor = Color(0xFFF9C870);
+  static const Color popupSaveBtnColor = Color(0x99FDA802);
+  static const Color popupCancelBtnColor = Color(0x99B38B54);
+  static const Color popupBgColor = Color(0xE5FEEBD3);
+  static const Color textFielBgColor = Color(0x80FEEBD3);
+  
 }

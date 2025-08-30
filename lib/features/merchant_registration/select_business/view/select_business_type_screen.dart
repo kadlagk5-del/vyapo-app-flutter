@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/controller/business_type_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/widget/business_card_widget.dart';
+import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_images.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
@@ -26,11 +27,17 @@ class SelectBusinessTypeScreen extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SvgPicture.asset(
-                      AppImages.backArrowIcon,
-                      height: 17,
-                      width: 20,
-                    ),
+                   GestureDetector(
+                  onTap: () {
+                    Navigator.pop(context);
+                  },
+                  child: SvgPicture.asset(
+                    AppImages.backArrowIcon,
+                    height: 13,
+                    width: 15,
+                    color: AppColors.blackColor,
+                  ),
+                ),
                     20.height,
                     Text(
                       AppStrings.selectyourBusinessText,

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_images.dart';
+import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
+import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
 
 class AppBarWidget extends StatelessWidget {
@@ -52,7 +55,7 @@ class AppBarWidget extends StatelessWidget {
                 ),
               ),
             ),
-            12.width,
+            2.width,
             GestureDetector(
               onTap: () {},
               child: Badge(
@@ -79,14 +82,16 @@ class AppBarWidget extends StatelessWidget {
             ),
             12.width,
             SizedBox(
+              height: MediaQuery.of(context).size.height * 0.04,
               child: PrimaryElevatedButton(
-                label: "Switch To",
-                onPressed: () {},
-                height: 12,
+                label: AppStrings.switchToText,
+                onPressed: () {
+                  context.push(AppRoutes.wholesaleWelcomeScreen);
+                },
                 buttonColor: AppColors.yellowColor,
                 textColor: AppColors.whiteColor,
                 borderRadius: 25,
-                fontSize: 14,
+                fontSize: MediaQuery.of(context).size.width * 0.030,
               ),
             ),
           ],
