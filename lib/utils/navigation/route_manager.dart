@@ -13,7 +13,6 @@ import 'package:vyapo_app/features/merchant_registration/select_business/view/wh
 import 'package:vyapo_app/features/merchant_registration/select_store_category/Controller/store_category_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/select_store_category/view/select_store_category.dart';
 
-
 import 'package:vyapo_app/features/retail_home/controller/bottom_navigation_controller.dart';
 import 'package:vyapo_app/features/retail_home/controller/rating_controller.dart';
 import 'package:vyapo_app/features/retail_home/view/retail_home_screen.dart';
@@ -29,8 +28,7 @@ import '../constants/app_strings/local_storage_key_strings.dart';
 class AppRouter {
   static final GoRouter router = GoRouter(
     navigatorKey: LocalStorageKeyStrings.appNavKey,
-    initialLocation: AppRoutes.selectStoreCategory,
-
+    initialLocation: AppRoutes.splash,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -77,7 +75,7 @@ class AppRouter {
           return const SelectBusinessTypeScreen();
         },
       ),
-         GoRoute(
+      GoRoute(
         path: AppRoutes.selectStoreCategory,
         builder: (context, state) {
           Get.lazyPut<StoreCategoryController>(() => StoreCategoryController());
