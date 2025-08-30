@@ -25,7 +25,7 @@ class DrawerWidget extends StatelessWidget {
       width: 300,
       child: Padding(
         padding: EdgeInsets.only(
-          top: MediaQuery.of(context).padding.top + 10,
+          top: MediaQuery.of(context).padding.top + 3,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,7 +35,7 @@ class DrawerWidget extends StatelessWidget {
               child: Row(
                 children: [
                   const CircleAvatar(
-                    radius: 20,
+                    radius: 23,
                     backgroundImage: AssetImage(AppImages.profileImage),
                   ),
                   18.width,

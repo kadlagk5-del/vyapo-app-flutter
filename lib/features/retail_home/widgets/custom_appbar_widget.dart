@@ -55,7 +55,7 @@ class AppBarWidget extends StatelessWidget {
                 ),
               ),
             ),
-            2.width,
+            10.width,
             GestureDetector(
               onTap: () {},
               child: Badge(
