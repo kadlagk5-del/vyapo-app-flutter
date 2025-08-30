@@ -5,6 +5,8 @@ import 'package:vyapo_app/features/login/controller/login_screen_controller.dart
 import 'package:vyapo_app/features/login/view/otp_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/business_category/controller/business_category_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/business_category/view/select_business_ctegory_screen.dart';
+import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/controller/bank_details_controller.dart';
+import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/view/bank_details_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/controller/business_type_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/view/select_business_type_screen.dart';
 import 'package:vyapo_app/features/login/view/login_screen.dart';
@@ -80,6 +82,13 @@ class AppRouter {
           Get.lazyPut<BusinessCategoryController>(
               () => BusinessCategoryController());
           return const SelectBusinessCategoryScreen();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.bankDetailsScreen,
+        builder: (context, state) {
+          Get.lazyPut<BankDetailsController>(() => BankDetailsController());
+          return const BankDetailsScreen();
         },
       ),
     ],
