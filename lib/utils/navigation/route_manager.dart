@@ -6,6 +6,8 @@ import 'package:vyapo_app/features/login/controller/login_screen_controller.dart
 import 'package:vyapo_app/features/login/view/otp_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/business_category/controller/business_category_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/business_category/view/select_business_ctegory_screen.dart';
+import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/controller/business_details_controller.dart';
+import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/view/business_details_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/owner_details/owner_details_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/controller/business_type_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/view/select_business_type_screen.dart';
@@ -22,14 +24,13 @@ import 'package:vyapo_app/features/retail/controller/slider_controller.dart';
 import 'package:vyapo_app/features/retail/view/getstarted_screen.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import '../../features/login/controller/otp_controller.dart';
-
 import '../../features/splash/view/splash_screen.dart';
 import '../constants/app_strings/local_storage_key_strings.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
     navigatorKey: LocalStorageKeyStrings.appNavKey,
-    initialLocation: AppRoutes.bankDetails,
+    initialLocation: AppRoutes.splash,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -87,15 +88,9 @@ class AppRouter {
           path: AppRoutes.wholesaleWelcomeScreen,
           builder: (context, state) => const WholesaleWelcomeScreen()),
 
-
- GoRoute(
-          path: AppRoutes.bankDetails,
-          builder: (context, state) =>  BusinessDetailsScreen()),
-
-
-
-
-
+//  GoRoute(
+//           path: AppRoutes.bankDetails,
+//           builder: (context, state) =>  BusinessDetailsScreen()),
 
       GoRoute(
         path: AppRoutes.ownerDetailsScreen,
@@ -110,6 +105,14 @@ class AppRouter {
           Get.lazyPut<BusinessCategoryController>(
               () => BusinessCategoryController());
           return const SelectBusinessCategoryScreen();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.bankDetailsScreen,
+        builder: (context, state) {
+          Get.lazyPut<BusinessDetailsController>(
+              () => BusinessDetailsController());
+          return BusinessDetailsPage();
         },
       ),
     ],

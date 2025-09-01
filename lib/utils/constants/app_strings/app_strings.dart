@@ -132,6 +132,13 @@ class AppStrings {
   static const String selectYourBusinessText =
       "Select Your Business Category Here";
 
+  // Business details
+
+  static const String registrationDetailsText = "Registration details";
+  static const String enterGSTPANNumberText = "Enter Your GST/ PAN Number";
+  static const String uploadText = "Upload";
+  static const String formatText = "Format:";
+  static const String maxText = "Max:";
   static const String men = "Men";
   static const String kids = "Kids";
   static const String women = "Women";
@@ -145,4 +152,14 @@ class AppStrings {
   static const String storeCat = "Store Category ";
   static const String enterYourStore = "Enter Your Store Category  ";
   static const String enterEmailOrMobile = "Enter email or mobile number";
+  static const String bankDetails = 'Bank details';
+   static const String accountType ='Account Type';
+   static const String selectaccountType =  'Select Account Type';
+    static const String accountNumber =  'Account Number';
+    static const String enterYouraccountNumber =  'Enter Your Bank Account Number';
+    static const String accountName =  'Account Name';
+    static const String enterYouraccountName =  'Enter Your Bank Account Name';
+     static const String ifscCode =  'IFSC Code';
+      static const String enterifscCode =  'Enter Your IFSC Code';
+
 }
