@@ -139,4 +139,17 @@ class AppStrings {
   static const String uploadText = "Upload";
   static const String formatText = "Format:";
   static const String maxText = "Max:";
+  static const String men = "Men";
+  static const String kids = "Kids";
+  static const String women = "Women";
+  static const String fabrics = "Fabrics";
+  static const String handloom = "Handloom";
+
+  static const String selectYourStore = 'Select Your Store Category Here';
+  static const String youCanSelectMax = 'You can select Max Three Options Here';
+  static const String ifNoneOfAbove =
+      "If None Of Above Add Your Store Category Below";
+  static const String storeCat = "Store Category ";
+  static const String enterYourStore = "Enter Your Store Category  ";
+  static const String enterEmailOrMobile = "Enter email or mobile number";
 }

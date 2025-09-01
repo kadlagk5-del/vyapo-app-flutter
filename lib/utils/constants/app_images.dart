@@ -54,6 +54,13 @@ class AppImages {
   static const String backArrowIcon = 'assets/images/back_arrow.svg';
 
   static const String wholesaleImage = 'assets/images/wholesale.gif';
+  static const String manImage = 'assets/images/men.jpg';
+  static const String kidsImage = 'assets/images/kids.jpg';
+  static const String womenImage =  'assets/images/women.jpg';
+  static const String handloomImage = 'assets/images/handloom.jpg';
+  static const String fabricImage = 'assets/images/fabric.jpg';
+
+  
 
   static const String handloomBgImage = 'assets/images/handloom_bg_image.svg';
   static const String bagsBgImage = 'assets/images/bags_bg_image.svg';

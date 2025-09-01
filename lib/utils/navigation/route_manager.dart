@@ -12,6 +12,9 @@ import 'package:vyapo_app/features/merchant_registration/select_business/control
 import 'package:vyapo_app/features/merchant_registration/select_business/view/select_business_type_screen.dart';
 import 'package:vyapo_app/features/login/view/login_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/view/wholesale_welcome_screen.dart';
+import 'package:vyapo_app/features/merchant_registration/select_store_category/Controller/store_category_controller.dart';
+import 'package:vyapo_app/features/merchant_registration/select_store_category/view/select_store_category.dart';
+
 import 'package:vyapo_app/features/retail_home/controller/bottom_navigation_controller.dart';
 import 'package:vyapo_app/features/retail_home/controller/rating_controller.dart';
 import 'package:vyapo_app/features/retail_home/view/retail_home_screen.dart';
@@ -71,6 +74,13 @@ class AppRouter {
         builder: (context, state) {
           Get.lazyPut<BusinessTypeController>(() => BusinessTypeController());
           return const SelectBusinessTypeScreen();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.selectStoreCategory,
+        builder: (context, state) {
+          Get.lazyPut<StoreCategoryController>(() => StoreCategoryController());
+          return StoreCategoryScreen();
         },
       ),
       GoRoute(

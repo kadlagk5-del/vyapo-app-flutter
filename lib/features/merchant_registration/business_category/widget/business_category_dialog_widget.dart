@@ -66,7 +66,7 @@ class BusinessCategoryDialog extends StatelessWidget {
                         onChanged: (value) {
                           controller.categoryInput = value;
                         },
-                        borderRadius: 5,
+                        borderRadius: 5, decoration: InputDecoration(),
                       ),
                     ),
                   ),
