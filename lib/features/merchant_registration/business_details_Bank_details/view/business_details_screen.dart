@@ -77,7 +77,7 @@ class BusinessDetailsPage extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: controller.currentPage == index
                                     ? AppColors.nextBtnColor
-                                    : AppColors.grayColor,
+                                    : AppColors.lightGreyColor,
                                 shape: BoxShape.circle,
                               ),
                             );
@@ -90,7 +90,7 @@ class BusinessDetailsPage extends StatelessWidget {
                       child: PrimaryElevatedButton(
                         buttonColor: AppColors.nextBtnColor,
                         width: double.infinity,
-                        textColor: AppColors.lightGreyColor,
+                        textColor: AppColors.blackTextColor,
                         fontSize: 20,
                         borderRadius: 12,
                         height: 50,
