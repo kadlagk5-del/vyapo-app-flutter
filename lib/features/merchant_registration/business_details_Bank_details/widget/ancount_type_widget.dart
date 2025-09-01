@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/controller/business_details_controller.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
+import 'package:vyapo_app/utils/constants/app_images.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
@@ -58,11 +60,7 @@ class AncountTypeWidget extends StatelessWidget {
                     style: AppTextStyle.mediumHeader
                         .copyWith(color: Colors.black54),
                   ),
-                  icon: const Icon(
-                    Icons.keyboard_arrow_down,
-                    color: Colors.orange,
-                    size: 20,
-                  ),
+                  icon: SvgPicture.asset(AppImages.dropDownIcon),
                   style:
                       AppTextStyle.mediumHeader.copyWith(color: Colors.black),
                   dropdownColor: AppColors.peachBackground,
