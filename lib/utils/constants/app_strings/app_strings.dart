@@ -144,5 +144,5 @@ class AppStrings {
       "If None Of Above Add Your Store Category Below";
   static const String storeCat = "Store Category ";
   static const String enterYourStore = "Enter Your Store Category  ";
-  static const String enterEmailOrMobile = "Enter email or mobile number";
+  static const String enterEmailOrMobile = "Enter Email or Mobile Number";
 }

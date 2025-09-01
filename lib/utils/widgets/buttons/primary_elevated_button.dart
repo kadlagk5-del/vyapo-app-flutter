@@ -12,6 +12,7 @@ class PrimaryElevatedButton extends StatelessWidget {
   final double? height;
   final double? width;
   final double? fontSize;
+  final TextStyle? textStyle; 
 
   const PrimaryElevatedButton({
     super.key,
@@ -24,11 +25,12 @@ class PrimaryElevatedButton extends StatelessWidget {
     this.height,
     this.width,
     this.fontSize,
+    this.textStyle, 
   });
 
   @override
   Widget build(BuildContext context) {
-    final effectiveTextColor = textColor ?? AppColors.white;
+    final effectiveTextColor = textColor ?? AppColors.whiteColor;
 
     return SizedBox(
       height: height,
@@ -48,7 +50,7 @@ class PrimaryElevatedButton extends StatelessWidget {
         child: Text(
           label,
           textAlign: TextAlign.center,
-          style: AppTextStyle.mediumNormalText.copyWith(
+          style: textStyle ?? AppTextStyle.mediumNormalText.copyWith( 
             color: effectiveTextColor,
             fontSize: fontSize ?? 16,
           ),

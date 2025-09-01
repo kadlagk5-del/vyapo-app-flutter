@@ -25,7 +25,7 @@ class DrawerWidget extends StatelessWidget {
       width: 300,
       child: Padding(
         padding: EdgeInsets.only(
-          top: MediaQuery.of(context).padding.top + 3,
+          top: MediaQuery.of(context).padding.top + 10,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

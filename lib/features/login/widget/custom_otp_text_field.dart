@@ -10,27 +10,33 @@ class OtpTextField extends StatelessWidget {
   final Function(String) onChanged;
 
   const OtpTextField({
-    Key? key,
+    super.key,
     required this.controller,
     required this.focusNode,
     required this.isInvalid,
     required this.onChanged,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     bool isFocused = focusNode.hasFocus;
 
+    final screenWidth = MediaQuery.of(context).size.width;
+    final size = screenWidth * 0.12;
+
     return Container(
-      width: 45,
-      height: 45,
+      width: size,
+      height: size,
+      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: AppColors.otpInputBackgroundColor,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(5),
         border: Border.all(
           color: isInvalid
               ? AppColors.redSnackColor
-              : (isFocused ? AppColors.buttonColor : AppColors.otpInputBackgroundColor),
+              : (isFocused
+                  ? AppColors.buttonColor
+                  : AppColors.otpInputBackgroundColor),
           width: 2,
         ),
       ),
@@ -38,6 +44,7 @@ class OtpTextField extends StatelessWidget {
         controller: controller,
         focusNode: focusNode,
         textAlign: TextAlign.center,
+        textAlignVertical: TextAlignVertical.center,
         inputFormatters: [
           FilteringTextInputFormatter.digitsOnly,
         ],
@@ -45,12 +52,15 @@ class OtpTextField extends StatelessWidget {
         maxLength: 1,
         obscureText: true,
         obscuringCharacter: '●',
-        style: AppTextStyle.mediumNormalText.copyWith(          color: AppColors.buttonColor,
-),
-       
+        style: AppTextStyle.mediumNormalText.copyWith(
+          color: AppColors.buttonColor,
+          fontSize: screenWidth * 0.055, 
+          fontWeight: FontWeight.w400,
+        ),
         decoration: const InputDecoration(
           border: InputBorder.none,
           counterText: '',
+          isCollapsed: true,
           contentPadding: EdgeInsets.zero,
         ),
         onChanged: onChanged,

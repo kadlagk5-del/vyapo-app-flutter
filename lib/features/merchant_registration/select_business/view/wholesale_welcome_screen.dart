@@ -62,6 +62,10 @@ class WholesaleWelcomeScreen extends StatelessWidget {
                 buttonColor: AppColors.darkOrangeColor,
                 textColor: AppColors.blackColor,
                 label: AppStrings.letsGetStarted,
+                textStyle: AppTextStyle.regularTextStyle.copyWith(
+                  fontSize: MediaQuery.of(context).size.width * 0.04,
+                  color: AppColors.blackColor,
+                ),
                 onPressed: () {
                   context.push(AppRoutes.selectBusinessTypeScreen);
                 },
