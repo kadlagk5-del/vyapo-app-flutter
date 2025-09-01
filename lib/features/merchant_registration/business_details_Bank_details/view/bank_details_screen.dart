@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_images.dart';
+import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
@@ -56,14 +57,15 @@ class BankDetailsScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("Registration details",
+                      Text(AppStrings.registrationDetailsText,
                           style: AppTextStyle.largeHeader),
                       15.height,
                       CustomTextField(
                         fillColor: AppColors.peachBackground,
                         controller: TextEditingController(),
-                        hintText: "Enter Your GST/ PAN Number",
+                        hintText: AppStrings.enterGSTPANNumberText,
                         hintStyle: AppTextStyle.mediumHeader,
+                        decoration: InputDecoration(),
                       ),
                       15.height,
                       Expanded(
