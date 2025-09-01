@@ -68,4 +68,5 @@ class AppImages {
   static const String fabricBgImage = 'assets/images/fabrics_bg_image.svg';
   static const String footwearBgImage = 'assets/images/footwear_bg_image.svg';
   static const String profileImage = 'assets/images/profile_image.jpg';
+   static const String vector = 'assets/images/Vector.svg';
 }

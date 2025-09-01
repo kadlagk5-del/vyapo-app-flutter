@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:get/get.dart';
+import 'package:vyapo_app/features/Bank%20Detailes/view/bank_details_screen.dart';
 import 'package:vyapo_app/features/login/controller/login_screen_controller.dart';
 import 'package:vyapo_app/features/login/view/otp_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/business_category/controller/business_category_controller.dart';
@@ -28,7 +29,7 @@ import '../constants/app_strings/local_storage_key_strings.dart';
 class AppRouter {
   static final GoRouter router = GoRouter(
     navigatorKey: LocalStorageKeyStrings.appNavKey,
-    initialLocation: AppRoutes.splash,
+    initialLocation: AppRoutes.bankDetails,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -85,6 +86,17 @@ class AppRouter {
       GoRoute(
           path: AppRoutes.wholesaleWelcomeScreen,
           builder: (context, state) => const WholesaleWelcomeScreen()),
+
+
+ GoRoute(
+          path: AppRoutes.bankDetails,
+          builder: (context, state) =>  BusinessDetailsScreen()),
+
+
+
+
+
+
       GoRoute(
         path: AppRoutes.ownerDetailsScreen,
         builder: (context, state) {
