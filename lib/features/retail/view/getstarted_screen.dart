@@ -97,15 +97,19 @@ class GetStartScreen extends StatelessWidget {
 
   Widget _buttonWidget(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 25),
       child: SizedBox(
         width: double.infinity,
         child: PrimaryElevatedButton(
           buttonColor: AppColors.darkOrangeColor,
           textColor: AppColors.blackTextColor,
           label: AppStrings.letsGetStarted,
+          textStyle: AppTextStyle.regularTextStyle.copyWith(
+            fontSize: MediaQuery.of(context).size.width * 0.04,
+            color: AppColors.blackColor,
+          ),
           onPressed: () {
-             context.push(AppRoutes.loginScreen);
+            context.push(AppRoutes.loginScreen);
           },
           borderRadius: 12,
           padding: const EdgeInsets.symmetric(vertical: 16),
@@ -124,7 +128,7 @@ class GetStartScreen extends StatelessWidget {
             children: [
               Text(
                 AppStrings.alreadyHaveAccount,
-                style: AppTextStyle.mediumNormalText.copyWith(
+                style: AppTextStyle.regularTextStyle.copyWith(
                   color: AppColors.alreadyaccount,
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
@@ -133,7 +137,7 @@ class GetStartScreen extends StatelessWidget {
               8.width,
               GestureDetector(
                 onTap: () {
-                   context.push(AppRoutes.loginScreen);
+                  context.push(AppRoutes.loginScreen);
                 },
                 child: Container(
                   padding: const EdgeInsets.all(6),

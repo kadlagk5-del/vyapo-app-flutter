@@ -5,8 +5,8 @@ import '../constants/app_colors.dart';
 
 class AppTextStyle {
   ///Font family
-  static const String fontFamily = "AfacadFlux";
-  static TextStyle regularTextStyle = const TextStyle(fontFamily: 'AfacadFlux');
+  static const String fontFamily = "baloo2";
+  static TextStyle regularTextStyle = const TextStyle(fontFamily: 'baloo2');
 
   static TextStyle veryLargeHeader = const TextStyle(color: AppColors.black, fontSize: 24.0, fontWeight: FontWeight.w700, fontFamily: fontFamily);
 

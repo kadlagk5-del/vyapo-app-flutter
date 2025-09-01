@@ -3,7 +3,7 @@ import 'package:vyapo_app/utils/constants/app_images.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 
 class RetailHomeController extends GetxController {
-  List<String> categories = ["All", "Clothing", "Bags", "Fashion Accessories"];
+  List<String> categories = ["All", "Clothing", "Bags", "Fashion Accessories","Electronics","Footwear"];
   final bannerList = ["Banner 1", "Banner 2", "Banner 3"];
   int selectedCategory = 0;
   final Set<String> favoriteStores = {};

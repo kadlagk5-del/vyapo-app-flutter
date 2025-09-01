@@ -31,13 +31,13 @@ class LoginScreen extends StatelessWidget {
               Text(
                 AppStrings.goodToSeeYou,
                 style: AppTextStyle.largeHeader
-                    .copyWith(fontSize: 19, fontWeight: FontWeight.w400),
+                    .copyWith(fontSize: 17, fontWeight: FontWeight.w400),
               ),
               const Spacer(flex: 1),
               Text(
                 AppStrings.enterEmail,
-                style: AppTextStyle.largeHeader
-                    .copyWith(fontSize: 19, fontWeight: FontWeight.w400),
+                style: AppTextStyle.regularTextStyle
+                    .copyWith(fontSize: 17, fontWeight: FontWeight.w400),
               ),
               8.height,
               GetBuilder<LoginController>(
@@ -49,7 +49,7 @@ class LoginScreen extends StatelessWidget {
                   errorText: ctrl.fieldError,
                   fillColor: AppColors.textFormFieldColor,
                   borderRadius: 10,
-                  hintStyle: AppTextStyle.smallHeader.copyWith(
+                  hintStyle: AppTextStyle.mediumHeader.copyWith(
                     fontSize: 14,
                     color: AppColors.customBrown,
                   ),
@@ -63,6 +63,10 @@ class LoginScreen extends StatelessWidget {
                   buttonColor: AppColors.darkOrangeColor,
                   textColor: AppColors.blackColor,
                   label: AppStrings.next,
+                  textStyle: AppTextStyle.regularTextStyle.copyWith(
+                    fontSize: MediaQuery.of(context).size.width * 0.04,
+                    color: AppColors.blackColor,
+                  ),
                   onPressed: () {
                     if (controller.validateAndProceed()) {
                       context.push(AppRoutes.otpScreen);
