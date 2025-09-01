@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/widget/ancount_type_widget.dart';
 import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/widget/bank_details_widget.dart';
+import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/widget/business_name_address_widget.dart';
 
 class BusinessDetailsController extends GetxController {
   final PageController pageController = PageController();
@@ -9,6 +10,7 @@ class BusinessDetailsController extends GetxController {
   final List<Widget> pages = [
     const BankDetailsWidget(),
     const AncountTypeWidget(),
+    BusinessNameAddressWidget()
   ];
 
   String pageIndicatorId = "pageIndicator";

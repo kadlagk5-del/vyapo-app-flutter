@@ -28,11 +28,16 @@ class BankDetailsWidget extends StatelessWidget {
                     Text(AppStrings.registrationDetailsText,
                         style: AppTextStyle.largeHeader),
                     15.height,
-                    CustomTextField(
-                      fillColor: AppColors.peachBackground,
-                      controller: TextEditingController(),
-                      hintText: AppStrings.enterGSTPANNumberText,
-                      hintStyle: AppTextStyle.mediumHeader, decoration: InputDecoration(),
+                    SizedBox(
+                      height: 40,
+                      child: CustomTextField(
+                        fillColor: AppColors.peachBackground,
+                        controller: TextEditingController(),
+                        borderRadius: 5,
+                        hintText: AppStrings.enterGSTPANNumberText,
+                        hintStyle: AppTextStyle.mediumHeader,
+                        decoration: const InputDecoration(),
+                      ),
                     ),
                     15.height,
                     Expanded(

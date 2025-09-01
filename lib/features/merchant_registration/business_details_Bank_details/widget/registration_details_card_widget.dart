@@ -39,7 +39,7 @@ class DocumentUploadCard extends StatelessWidget {
       elevation: 5,
       color: cardColor ?? AppColors.peachBackground,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -62,7 +62,8 @@ class DocumentUploadCard extends StatelessWidget {
                       )),
                   8.height,
                   Text(
-                    "${AppStrings.formatText} $supportedFormats, ${AppStrings.maxText} $maxSize",
+                    "${AppStrings.formatText} $supportedFormats, ${AppStrings.maxText} $maxSize" ??
+                        "",
                     style: AppTextStyle.mediumNormalText.copyWith(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
