@@ -132,6 +132,13 @@ class AppStrings {
   static const String selectYourBusinessText =
       "Select Your Business Category Here";
 
+  // Business details
+
+  static const String registrationDetailsText = "Registration details";
+  static const String enterGSTPANNumberText = "Enter Your GST/ PAN Number";
+  static const String uploadText = "Upload";
+  static const String formatText = "Format:";
+  static const String maxText = "Max:";
   static const String men = "Men";
   static const String kids = "Kids";
   static const String women = "Women";
