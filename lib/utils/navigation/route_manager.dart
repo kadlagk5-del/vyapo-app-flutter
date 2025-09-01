@@ -86,11 +86,6 @@ class AppRouter {
       GoRoute(
           path: AppRoutes.wholesaleWelcomeScreen,
           builder: (context, state) => const WholesaleWelcomeScreen()),
-
-//  GoRoute(
-//           path: AppRoutes.bankDetails,
-//           builder: (context, state) =>  BusinessDetailsScreen()),
-
       GoRoute(
         path: AppRoutes.ownerDetailsScreen,
         builder: (context, state) {
