@@ -103,7 +103,22 @@ class AppStrings {
   static const String noText = "No";
   static const String editText = "Edit";
   static const String discountText = "Cotton Solid Slim Casual shirt";
+  static const String skipText = "Skip";
+  static const String businessDetailsText = "Business Details";
+  static const String ownerDetailsText = "Owner Details";
 
+  static const String firstNameText = "First Name";
+  static const String firstNameHint = "Pratik";
+
+  static const String lastNameText = "Last Name";
+  static const String lastNameHint = "Jamdar";
+
+  static const String mobileNoText = "Mobile No";
+  static const String mobileNoHint = "Enter your Mobile No";
+
+  static const String genderText = "Gender";
+  static const String maleText = "Male";
+  static const String femaleText = "Female";
   // dialog
   static const String enterYourBusinessText = "Enter Your Business Category";
   static const String businessCategoryText = "Business Category";
@@ -116,4 +131,12 @@ class AppStrings {
       "If None Of Above Add Your Business Category Below";
   static const String selectYourBusinessText =
       "Select Your Business Category Here";
+
+  // Business details
+
+  static const String registrationDetailsText = "Registration details";
+  static const String enterGSTPANNumberText = "Enter Your GST/ PAN Number";
+  static const String uploadText = "Upload";
+  static const String formatText = "Format:";
+  static const String maxText = "Max:";
 }

@@ -82,6 +82,7 @@ class DocumentUploadCard extends StatelessWidget {
                           )),
                       child: PrimaryElevatedButton(
                         label: AppStrings.uploadText,
+                        borderRadius: 5,
                         buttonColor: AppColors.nextBtnColor,
                         fontSize: 12,
                         onPressed: () => onUpload,

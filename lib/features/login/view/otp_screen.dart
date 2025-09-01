@@ -9,7 +9,6 @@ import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import '../../../utils/widgets/buttons/primary_elevated_button.dart';
 import '../controller/otp_controller.dart';
 import '../widget/custom_login_backgrout_widget.dart';
-import 'package:flutter/services.dart';
 import '../widget/custom_otp_text_field.dart';
 
 class OtpScreen extends StatelessWidget {
@@ -98,7 +97,7 @@ class OtpScreen extends StatelessWidget {
                         onPressed: () {
                           bool isValid = controller.validateAndProceed();
                           if (isValid) {
-                            context.push(AppRoutes.retailHome);
+                            context.push(AppRoutes.retailHomeScreen);
                           }
                         },
                         borderRadius: 12,

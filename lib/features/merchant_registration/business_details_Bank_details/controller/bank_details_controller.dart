@@ -1,7 +1,6 @@
 import 'package:get/get.dart';
 
 class BankDetailsController extends GetxController {
-  /// List of documents that user needs to upload
   List<Map<String, dynamic>> documents = [
     {
       "title": "Cancelled Cheque",
@@ -29,14 +28,12 @@ class BankDetailsController extends GetxController {
     },
   ];
 
-  /// Method to update when user uploads a document
   void markDocumentUploaded(int index, String path) {
     documents[index]["isUploaded"] = true;
     documents[index]["uploadedPath"] = path;
-    update(); // 🔄 refresh UI
+    update();
   }
 
-  /// Method to reset/remove uploaded document
   void removeDocument(int index) {
     documents[index]["isUploaded"] = false;
     documents[index]["uploadedPath"] = null;
