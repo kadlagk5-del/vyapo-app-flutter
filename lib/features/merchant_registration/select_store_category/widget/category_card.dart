@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vyapo_app/features/merchant_registration/select_store_category/Controller/store_category_controller.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
+import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
@@ -252,6 +254,7 @@ class CustomCategoryInput extends StatelessWidget {
                               if (value.isEmpty) {
                                 return;
                               }
+                               context.push(AppRoutes.ownerDetailsScreen);
                               if (!controller.canSelectMore() &&
                                   !controller.isCategorySelected(value)) {
                                 return;

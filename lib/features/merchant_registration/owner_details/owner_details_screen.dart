@@ -25,14 +25,13 @@ class OwnerDetailsScreen extends StatelessWidget {
       backgroundColor: AppColors.whiteColor,
       resizeToAvoidBottomInset: true,
       body: SafeArea(
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding:
-              const EdgeInsets.only(left: 20, right: 20, top: 15, bottom: 10),
+        child: Padding(
+          padding: const EdgeInsets.only(left: 20, right: 20, top: 15, bottom: 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildHeader(context),
+              13.height,
               Text(
                 AppStrings.businessDetailsText,
                 style: AppTextStyle.mediumNormalText.copyWith(
@@ -50,7 +49,7 @@ class OwnerDetailsScreen extends StatelessWidget {
               ),
               20.height,
               _buildSliderIndicator(controller),
-              20.height,
+              30.height,
               _buildButton(context),
             ],
           ),
@@ -92,7 +91,7 @@ class OwnerDetailsScreen extends StatelessWidget {
     SliderController controller,
   ) {
     return Container(
-      height: 585,
+      height: 525,
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -152,7 +151,7 @@ class OwnerDetailsScreen extends StatelessWidget {
             ),
             
           ),
-          30.height,
+          15.height,
           _buildGenderButtons(controller),
         ],
       ),

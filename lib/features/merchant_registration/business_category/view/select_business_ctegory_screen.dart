@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_images.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
-import 'package:vyapo_app/utils/themes/app_text_style.dart';
+import 'package:vyapo_app/utils/themes/app_text_style.dart'; 
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
 
 import '../controller/business_category_controller.dart';
@@ -26,19 +27,21 @@ class SelectBusinessCategoryScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             Row(
-              children: [
+              children: [ 
                 8.width,
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SvgPicture.asset(AppImages.backArrowIcon),
+                    GestureDetector(onDoubleTap: () {
+                      context.pop();
+                    }, child: SvgPicture.asset(AppImages.backArrowIcon)),
                     20.height,
                     Text(
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       AppStrings.selectYourBusinessText,
                       style: AppTextStyle.largeHeader.copyWith(
-                        fontSize: 20,
+                        fontSize: 18,
                       ),
                     ),
                   ],

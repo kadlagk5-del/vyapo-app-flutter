@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
+import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import '../../../../utils/widgets/buttons/primary_elevated_button.dart';
 import '../../../../utils/widgets/text_form_fields/custom_text_field.dart';
@@ -54,7 +56,7 @@ class BusinessCategoryDialog extends StatelessWidget {
                     child: Container(
                       height: 90,
                       decoration:
-                          BoxDecoration(color: AppColors.textFielBgColor),
+                          const BoxDecoration(color: AppColors.textFielBgColor),
                       child: CustomTextField(
                         fillColor: AppColors.textFielBgColor,
                         controller: controller.categoryTextController,
@@ -66,7 +68,8 @@ class BusinessCategoryDialog extends StatelessWidget {
                         onChanged: (value) {
                           controller.categoryInput = value;
                         },
-                        borderRadius: 5, decoration: InputDecoration(),
+                        borderRadius: 5,
+                        decoration: const InputDecoration(),
                       ),
                     ),
                   ),
@@ -81,6 +84,7 @@ class BusinessCategoryDialog extends StatelessWidget {
                           height: 45,
                           onPressed: () {
                             onSave(controller.categoryInput);
+                             context.push(AppRoutes.selectStoreCategory);
                           },
                           buttonColor: AppColors.popupSaveBtnColor,
                           textColor: AppColors.black,
@@ -94,7 +98,9 @@ class BusinessCategoryDialog extends StatelessWidget {
                         child: PrimaryElevatedButton(
                           height: 45,
                           label: AppStrings.cancelText,
-                          onPressed: () {},
+                          onPressed: () {
+                             context.pop();
+                          },
                           buttonColor: AppColors.popupCancelBtnColor,
                           textColor: AppColors.white,
                           borderRadius: 8,

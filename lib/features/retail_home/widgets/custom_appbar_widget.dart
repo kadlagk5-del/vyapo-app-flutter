@@ -20,7 +20,7 @@ class AppBarWidget extends StatelessWidget {
       toolbarHeight: 65,
       titleSpacing: 0,
       title: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: const EdgeInsets.only(left: 3,right: 10,top: 4,bottom: 4),
         child: Row(
           children: [
             Builder(

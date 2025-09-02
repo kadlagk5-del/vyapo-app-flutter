@@ -106,11 +106,30 @@ class AppRouter {
         },
       ),
       GoRoute(
+        path: AppRoutes.selectStoreCategory,
+        builder: (context, state) {
+          Get.lazyPut<StoreCategoryController>(() => StoreCategoryController());
+          return StoreCategoryScreen();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.ownerDetailsScreen,
+        builder: (context, state) {
+          Get.lazyPut<SliderController>(() => SliderController());
+          return const OwnerDetailsScreen();
+        },
+      ),
+      GoRoute(
+          path: AppRoutes.wholesaleWelcomeScreen,
+          builder: (context, state) {
+            return const WholesaleWelcomeScreen();
+          }),
+      GoRoute(
         path: AppRoutes.bankDetailsScreen,
         builder: (context, state) {
           Get.lazyPut<BusinessDetailsController>(
               () => BusinessDetailsController());
-          return BusinessDetailsPage();
+          return const BusinessDetailsPage();
         },
       ),
     ],
