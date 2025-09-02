@@ -72,7 +72,7 @@ class SelectBusinessTypeScreen extends StatelessWidget {
                           isImageOnRight: index % 2 == 0,
                           onTap: () {
                             controller.selectBusinessType(index);
-                            context.push(AppRoutes.ownerDetailsScreen);
+                            context.push(AppRoutes.selectBusinessCtegoryScreen);
                           },
                         ),
                       );
