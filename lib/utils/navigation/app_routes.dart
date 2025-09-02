@@ -23,5 +23,7 @@ class AppRoutes {
   static const String otpScreen = "/otp-screen";
   static const String selectBusinessCtegoryScreen =
       "/select_business_ctegory_screen";
+      static const String bankDetails = "/bank_details";
+      
   static const String bankDetailsScreen = "/bank_details_screen";
 }

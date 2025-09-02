@@ -28,22 +28,7 @@ class AppStrings {
   static const String enterYourEmail = "Enter Your Email";
   static const String next = "Next";
   static const String switchToText = "Switch To";
-  // static const String  baapAccountBookText= "BAAP Account Book";
-  // static const String  welcomeBackText= "Welcome Back!";
-  // static const String  signInToContinueText= "Sign in to continue your journey.";
-  // static const String  recentOtpText=  "Resend OTP";
-  // static const String  enterPhoneNumberText=  "Enter Phone Number";
-  // static const String  dontHaveAnAccountText=  "Don’t have an account? ";
-  // static const String  signUpText=  "Sign Up";
-  // static const String  verifyOtpText=  "Verify OTP";
-  // static const String  forgetPasswordText=  "Forgotten Password?";
-  // static const String  signText=  "Sign In";
-  // static const String  dontHaveAnEmailText=  "Don’t have an email? ";
-  // static const String  emailText=  "Email";
-  // static const String  passwordText=  "Password";
-  // static const String  organizationText=  "Organizations";
-  // static const String  selectOrganizationText=  "Select your organization to continue";
-
+ 
   // Login
   static const String loginText = "Login";
   static const String goodToSeeText = "Good to see you";
@@ -159,5 +144,15 @@ class AppStrings {
       "If None Of Above Add Your Store Category Below";
   static const String storeCat = "Store Category ";
   static const String enterYourStore = "Enter Your Store Category  ";
-  static const String enterEmailOrMobile = "Enter Email or Mobile Number";
+  static const String enterEmailOrMobile = "Enter email or mobile number";
+  static const String bankDetails = 'Bank details';
+   static const String accountType ='Account Type';
+   static const String selectaccountType =  'Select Account Type';
+    static const String accountNumber =  'Account Number';
+    static const String enterYouraccountNumber =  'Enter Your Bank Account Number';
+    static const String accountName =  'Account Name';
+    static const String enterYouraccountName =  'Enter Your Bank Account Name';
+     static const String ifscCode =  'IFSC Code';
+      static const String enterifscCode =  'Enter Your IFSC Code';
+
 }
