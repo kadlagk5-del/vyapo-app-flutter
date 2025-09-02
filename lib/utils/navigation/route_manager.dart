@@ -21,6 +21,7 @@ import 'package:vyapo_app/features/retail_home/view/retail_home_screen.dart';
 import 'package:vyapo_app/features/splash/controller/splash_controller.dart';
 import 'package:vyapo_app/features/retail/controller/slider_controller.dart';
 import 'package:vyapo_app/features/retail/view/getstarted_screen.dart';
+import 'package:vyapo_app/features/thank%20you/view/thank_you_screen.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import '../../features/login/controller/otp_controller.dart';
 import '../../features/splash/view/splash_screen.dart';
@@ -29,7 +30,7 @@ import '../constants/app_strings/local_storage_key_strings.dart';
 class AppRouter {
   static final GoRouter router = GoRouter(
     navigatorKey: LocalStorageKeyStrings.appNavKey,
-    initialLocation: AppRoutes.bankDetailsScreen,
+    initialLocation: AppRoutes.splash,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -86,6 +87,9 @@ class AppRouter {
       GoRoute(
           path: AppRoutes.wholesaleWelcomeScreen,
           builder: (context, state) => const WholesaleWelcomeScreen()),
+      GoRoute(
+          path: AppRoutes.thankyouscreen,
+          builder: (context, state) => const ThankYouScreen()),
       GoRoute(
         path: AppRoutes.ownerDetailsScreen,
         builder: (context, state) {
