@@ -84,8 +84,8 @@ class _CommonUIWidgetState extends State<CommonUIWidget> {
       id: 'categories',
       builder: (controller) {
         return Container(
-          padding: EdgeInsets.symmetric(vertical: size.height * 0.003),
-          height: size.height * 0.042,
+          padding: const EdgeInsets.only(left: 8,right: 8,top: 3,bottom: 3),
+          height: size.height * 0.043,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.symmetric(horizontal: size.width * 0.020),
@@ -354,7 +354,7 @@ class _CommonUIWidgetState extends State<CommonUIWidget> {
               ),
               8.height,
               SizedBox(
-                height: size.height * 0.32,
+                height: size.height * 0.35,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 15)

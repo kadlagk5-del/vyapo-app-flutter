@@ -29,7 +29,7 @@ import '../constants/app_strings/local_storage_key_strings.dart';
 class AppRouter {
   static final GoRouter router = GoRouter(
     navigatorKey: LocalStorageKeyStrings.appNavKey,
-    initialLocation: AppRoutes.bankDetailsScreen,
+    initialLocation: AppRoutes.splash,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -77,23 +77,6 @@ class AppRouter {
         },
       ),
       GoRoute(
-        path: AppRoutes.selectStoreCategory,
-        builder: (context, state) {
-          Get.lazyPut<StoreCategoryController>(() => StoreCategoryController());
-          return StoreCategoryScreen();
-        },
-      ),
-      GoRoute(
-          path: AppRoutes.wholesaleWelcomeScreen,
-          builder: (context, state) => const WholesaleWelcomeScreen()),
-      GoRoute(
-        path: AppRoutes.ownerDetailsScreen,
-        builder: (context, state) {
-          Get.lazyPut<SliderController>(() => SliderController());
-          return const OwnerDetailsScreen();
-        },
-      ),
-      GoRoute(
         path: AppRoutes.selectBusinessCtegoryScreen,
         builder: (context, state) {
           Get.lazyPut<BusinessCategoryController>(
@@ -102,11 +85,30 @@ class AppRouter {
         },
       ),
       GoRoute(
+        path: AppRoutes.selectStoreCategory,
+        builder: (context, state) {
+          Get.lazyPut<StoreCategoryController>(() => StoreCategoryController());
+          return StoreCategoryScreen();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.ownerDetailsScreen,
+        builder: (context, state) {
+          Get.lazyPut<SliderController>(() => SliderController());
+          return const OwnerDetailsScreen();
+        },
+      ),
+      GoRoute(
+          path: AppRoutes.wholesaleWelcomeScreen,
+          builder: (context, state) {
+            return const WholesaleWelcomeScreen();
+          }),
+      GoRoute(
         path: AppRoutes.bankDetailsScreen,
         builder: (context, state) {
           Get.lazyPut<BusinessDetailsController>(
               () => BusinessDetailsController());
-          return BusinessDetailsPage();
+          return const BusinessDetailsPage();
         },
       ),
     ],
