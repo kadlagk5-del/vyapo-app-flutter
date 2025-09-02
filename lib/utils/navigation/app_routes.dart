@@ -26,4 +26,6 @@ class AppRoutes {
       static const String bankDetails = "/bank_details";
       
   static const String bankDetailsScreen = "/bank_details_screen";
+
+    static const String thankyouscreen = "/thank-you";
 }

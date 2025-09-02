@@ -21,6 +21,7 @@ import 'package:vyapo_app/features/retail_home/view/retail_home_screen.dart';
 import 'package:vyapo_app/features/splash/controller/splash_controller.dart';
 import 'package:vyapo_app/features/retail/controller/slider_controller.dart';
 import 'package:vyapo_app/features/retail/view/getstarted_screen.dart';
+import 'package:vyapo_app/features/thank%20you/view/thank_you_screen.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import '../../features/login/controller/otp_controller.dart';
 import '../../features/splash/view/splash_screen.dart';
@@ -74,6 +75,26 @@ class AppRouter {
         builder: (context, state) {
           Get.lazyPut<BusinessTypeController>(() => BusinessTypeController());
           return const SelectBusinessTypeScreen();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.selectStoreCategory,
+        builder: (context, state) {
+          Get.lazyPut<StoreCategoryController>(() => StoreCategoryController());
+          return StoreCategoryScreen();
+        },
+      ),
+      GoRoute(
+          path: AppRoutes.wholesaleWelcomeScreen,
+          builder: (context, state) => const WholesaleWelcomeScreen()),
+      GoRoute(
+          path: AppRoutes.thankyouscreen,
+          builder: (context, state) => const ThankYouScreen()),
+      GoRoute(
+        path: AppRoutes.ownerDetailsScreen,
+        builder: (context, state) {
+          Get.lazyPut<SliderController>(() => SliderController());
+          return const OwnerDetailsScreen();
         },
       ),
       GoRoute(

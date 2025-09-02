@@ -154,5 +154,9 @@ class AppStrings {
     static const String enterYouraccountName =  'Enter Your Bank Account Name';
      static const String ifscCode =  'IFSC Code';
       static const String enterifscCode =  'Enter Your IFSC Code';
-
+            static const String thankyoubig =  'Your Application Is Under Review \n It May Takes Couple Of Day \n Please Check Your Mail Or Text \n Message On Registered Number\n  OR \n Call Us For Assistance...';
+      static const String contactus =  'Contact Us';
+       static const String done = "Done";
+        static const String thankyou = "THANK YOU";
 }
+
