@@ -29,7 +29,7 @@ import '../constants/app_strings/local_storage_key_strings.dart';
 class AppRouter {
   static final GoRouter router = GoRouter(
     navigatorKey: LocalStorageKeyStrings.appNavKey,
-    initialLocation: AppRoutes.splash,
+    initialLocation: AppRoutes.bankDetailsScreen,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
