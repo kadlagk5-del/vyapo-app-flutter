@@ -77,7 +77,10 @@ flutter:
     - assets/
 
   fonts:
-    - family: AfacadFlux
+    - family: baloo2
       fonts:
-        - asset: fonts/AfacadFlux-Regular.ttf
-        - asset: fonts/AfacadFlux-Bold.ttf
+        - asset: fonts/Baloo2-Bold.ttf
+        - asset: fonts/Baloo2-ExtraBold.ttf
+        - asset: fonts/Baloo2-Medium.ttf
+        - asset: fonts/Baloo2-Regular.ttf
+        - asset: fonts/Baloo2-SemiBold.ttf

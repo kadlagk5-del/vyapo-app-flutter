@@ -16,33 +16,46 @@ class OtpScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.whiteColor,
       body: GetBuilder<OtpController>(
         init: OtpController(),
         builder: (controller) {
           return CustomLoginBackground(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 40),
+              padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.1),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(AppStrings.loginText,
-                      style: AppTextStyle.veryLargeHeader
-                          .copyWith(fontSize: 50, color: AppColors.textColor)),
-                  Text(AppStrings.goodToSeeText,
-                      style: AppTextStyle.largeHeader.copyWith(
-                          color: AppColors.textColor,
-                          fontWeight: FontWeight.w400,
-                          fontSize: 19)),
-                  50.height,
-                  Text(AppStrings.typeYourOtpText,
-                      style: AppTextStyle.largeNormalText.copyWith(
-                          color: AppColors.textColor,
-                          fontWeight: FontWeight.w400,
-                          fontSize: 19)),
-                  14.height,
+                  Text(
+                    AppStrings.loginText,
+                    style: AppTextStyle.veryLargeHeader.copyWith(
+                      fontSize: screenWidth * 0.12,
+                      color: AppColors.textColor,
+                    ),
+                  ),
+                  Text(
+                    AppStrings.goodToSeeText,
+                    style: AppTextStyle.largeHeader.copyWith(
+                      color: AppColors.textColor,
+                      fontWeight: FontWeight.w400,
+                      fontSize: screenWidth * 0.048,
+                    ),
+                  ),
+                  (screenHeight * 0.06).height,
+                  Text(
+                    AppStrings.typeYourOtpText,
+                    style: AppTextStyle.regularTextStyle.copyWith(
+                      color: AppColors.textColor,
+                      fontWeight: FontWeight.w400,
+                      fontSize: screenWidth * 0.043,
+                    ),
+                  ),
+                  (screenHeight * 0.014).height,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: List.generate(6, (index) {
@@ -61,39 +74,50 @@ class OtpScreen extends StatelessWidget {
                       );
                     }),
                   ),
-                  10.height,
+                  (screenHeight * 0.012).height,
                   GetBuilder<OtpController>(
                     id: OtpController.otpFieldKey,
                     builder: (controller) {
                       if (controller.invalidIndexes.isNotEmpty) {
-                        return Text(AppStrings.errorMassageText,
-                            style: AppTextStyle.mediumNormalText.copyWith(
-                              color: AppColors.redSnackColor,
-                            ));
+                        return Text(
+                          AppStrings.errorMassageText,
+                          style: AppTextStyle.mediumNormalText.copyWith(
+                            color: AppColors.redSnackColor,
+                            fontSize: screenWidth * 0.038,
+                          ),
+                        );
                       } else {
                         return const SizedBox.shrink();
                       }
                     },
                   ),
-                  5.height,
+                  (screenHeight * 0.003).height,
                   Align(
                     alignment: Alignment.centerRight,
                     child: InkWell(
                       onTap: () => controller.clearOtp(),
-                      child: Text(AppStrings.resendOtpText,
-                          style: AppTextStyle.largeHeader.copyWith(
-                              color: AppColors.resendOtpTextColor,
-                              fontWeight: FontWeight.w400)),
+                      child: Text(
+                        AppStrings.resendOtpText,
+                        style: AppTextStyle.regularTextStyle.copyWith(
+                          fontSize: screenWidth * 0.04,
+                          color: AppColors.resendOtpTextColor,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(top: 100),
+                    padding: EdgeInsets.only(top: screenHeight * 0.12),
                     child: SizedBox(
                       width: double.infinity,
                       child: PrimaryElevatedButton(
                         buttonColor: AppColors.darkOrangeColor,
                         textColor: AppColors.blackColor,
                         label: AppStrings.next,
+                        textStyle: AppTextStyle.regularTextStyle.copyWith(
+                          fontSize: MediaQuery.of(context).size.width * 0.04,
+                          color: AppColors.blackColor,
+                        ),
                         onPressed: () {
                           bool isValid = controller.validateAndProceed();
                           if (isValid) {
@@ -101,8 +125,10 @@ class OtpScreen extends StatelessWidget {
                           }
                         },
                         borderRadius: 12,
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        fontSize: 18,
+                        padding: EdgeInsets.symmetric(
+                          vertical: screenHeight * 0.02,
+                        ),
+                        fontSize: screenWidth * 0.046,
                       ),
                     ),
                   ),

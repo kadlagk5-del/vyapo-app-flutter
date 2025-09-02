@@ -6,6 +6,7 @@ import 'package:vyapo_app/utils/constants/app_images.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
+import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
 
 class AppBarWidget extends StatelessWidget {
@@ -92,6 +93,10 @@ class AppBarWidget extends StatelessWidget {
                 textColor: AppColors.whiteColor,
                 borderRadius: 25,
                 fontSize: MediaQuery.of(context).size.width * 0.030,
+                textStyle: AppTextStyle.veryLargeHeader.copyWith(
+                  fontSize: MediaQuery.of(context).size.width * 0.030,
+                  color: AppColors.whiteColor,
+                ),
               ),
             ),
           ],
