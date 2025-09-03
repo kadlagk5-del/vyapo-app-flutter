@@ -3,14 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/widget/ancount_type_widget.dart';
 import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/widget/bank_details_widget.dart';
 import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/widget/business_name_address_widget.dart';
+import 'package:vyapo_app/features/merchant_registration/owner_details/owner_details_screen.dart';
 
 class BusinessDetailsController extends GetxController {
   final PageController pageController = PageController();
   int currentPage = 0;
   final List<Widget> pages = [
+    const OwnerDetailsScreen(),
     const BankDetailsWidget(),
     const AncountTypeWidget(),
-    BusinessNameAddressWidget()
+    const BusinessNameAddressWidget(),
   ];
 
   String pageIndicatorId = "pageIndicator";

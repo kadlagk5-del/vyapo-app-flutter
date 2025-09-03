@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/controller/business_details_controller.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_images.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
+import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
 
@@ -94,7 +96,9 @@ class BusinessDetailsPage extends StatelessWidget {
                         fontSize: 20,
                         borderRadius: 12,
                         height: 50,
-                        onPressed: controller.nextPage,
+                        onPressed: () {
+                          context.push(AppRoutes.thankyouscreen);
+                        },
                         label: AppStrings.nextText,
                       ),
                     ),

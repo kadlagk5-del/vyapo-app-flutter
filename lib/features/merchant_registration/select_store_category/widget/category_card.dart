@@ -254,7 +254,7 @@ class CustomCategoryInput extends StatelessWidget {
                               if (value.isEmpty) {
                                 return;
                               }
-                               context.push(AppRoutes.ownerDetailsScreen);
+                              context.push(AppRoutes.bankDetailsScreen);
                               if (!controller.canSelectMore() &&
                                   !controller.isCategorySelected(value)) {
                                 return;
