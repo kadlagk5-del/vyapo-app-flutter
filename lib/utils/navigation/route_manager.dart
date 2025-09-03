@@ -32,7 +32,7 @@ class AppRouter {
     navigatorKey: LocalStorageKeyStrings.appNavKey,
     initialLocation: AppRoutes.splash,
     routes: [
-      GoRoute(
+      GoRoute(  
         path: AppRoutes.splash,
         builder: (context, state) {
           Get.lazyPut<SplashController>(() => SplashController());
