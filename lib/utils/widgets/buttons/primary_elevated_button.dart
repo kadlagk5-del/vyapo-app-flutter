@@ -3,7 +3,7 @@ import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import '../../constants/app_colors.dart';
 
 class PrimaryElevatedButton extends StatelessWidget {
-  final String label;
+  final dynamic label;
   final VoidCallback? onPressed;
   final Color? buttonColor;
   final Color? textColor;
@@ -12,7 +12,8 @@ class PrimaryElevatedButton extends StatelessWidget {
   final double? height;
   final double? width;
   final double? fontSize;
-  final TextStyle? textStyle; 
+  final TextStyle? textStyle;
+  final BorderSide? borderSide;
 
   const PrimaryElevatedButton({
     super.key,
@@ -25,12 +26,38 @@ class PrimaryElevatedButton extends StatelessWidget {
     this.height,
     this.width,
     this.fontSize,
-    this.textStyle, 
+    this.textStyle,
+    this.borderSide,
   });
 
   @override
   Widget build(BuildContext context) {
     final effectiveTextColor = textColor ?? AppColors.whiteColor;
+
+    Widget childWidget;
+
+    if (label is String) {
+      childWidget = Text(
+        label,
+        textAlign: TextAlign.center,
+        style: textStyle ??
+            AppTextStyle.mediumNormalText.copyWith(
+              color: effectiveTextColor,
+              fontSize: fontSize ?? 16,
+            ),
+      );
+    } else if (label is Widget) {
+      childWidget = DefaultTextStyle(
+        style: textStyle ??
+            AppTextStyle.mediumNormalText.copyWith(
+              color: effectiveTextColor,
+              fontSize: fontSize ?? 16,
+            ),
+        child: label,
+      );
+    } else {
+      throw ArgumentError('label must be either a String or a Widget');
+    }
 
     return SizedBox(
       height: height,
@@ -43,18 +70,12 @@ class PrimaryElevatedButton extends StatelessWidget {
           disabledForegroundColor: effectiveTextColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius ?? 4.0),
+            side: borderSide ?? BorderSide.none,
           ),
           padding: padding ?? const EdgeInsets.symmetric(horizontal: 16),
         ),
         onPressed: onPressed,
-        child: Text(
-          label,
-          textAlign: TextAlign.center,
-          style: textStyle ?? AppTextStyle.mediumNormalText.copyWith( 
-            color: effectiveTextColor,
-            fontSize: fontSize ?? 16,
-          ),
-        ),
+        child: childWidget,
       ),
     );
   }

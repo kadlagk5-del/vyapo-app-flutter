@@ -3,9 +3,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:vyapo_app/features/retail_home/Cards/view/cart_screen.dart';
 import 'package:vyapo_app/features/retail_home/controller/bottom_navigation_controller.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_images.dart';
+import 'package:vyapo_app/utils/navigation/app_routes.dart';
+
+// 👉 Import your CartScreen
 
 class BottomNavigationWidget extends StatefulWidget {
   const BottomNavigationWidget({super.key});
@@ -43,7 +48,18 @@ class _BottomNavigationWidgetState extends State<BottomNavigationWidget> {
             elevation: 0,
             currentIndex: controller.selectedIndex,
             onTap: (index) {
-              controller.changeIndex(index, context);
+              if (index == 1) {
+                // 👉 Cart icon tapped
+                controller.changeIndex(index, context);
+                context.push(AppRoutes.cartscreen);
+              } else if (index == 0) {
+                controller.changeIndex(index, context);
+                context.go(AppRoutes
+                    .retailHomeScreen); 
+              } else {
+              
+                controller.changeIndex(index, context);
+              }
             },
             items: [
               BottomNavigationBarItem(

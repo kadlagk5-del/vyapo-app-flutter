@@ -15,11 +15,12 @@ class _RetailHomeScreenState extends State<RetailHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const PreferredSize(
-            preferredSize: Size.fromHeight(kToolbarHeight),
-            child: AppBarWidget()),
-        drawer: DrawerWidget(),
-        bottomNavigationBar: const BottomNavigationWidget(),
-        body: const CommonUIWidget());
+      appBar: const PreferredSize(
+          preferredSize: Size.fromHeight(kToolbarHeight),
+          child: AppBarWidget()),
+      drawer: DrawerWidget(),
+      bottomNavigationBar: const BottomNavigationWidget(),
+      body: const CommonUIWidget());
+    
   }
 }
