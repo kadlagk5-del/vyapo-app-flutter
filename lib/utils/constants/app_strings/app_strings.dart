@@ -28,7 +28,7 @@ class AppStrings {
   static const String enterYourEmail = "Enter Your Email";
   static const String next = "Next";
   static const String switchToText = "Switch To";
- 
+
   // Login
   static const String loginText = "Login";
   static const String goodToSeeText = "Good to see you";
@@ -146,17 +146,27 @@ class AppStrings {
   static const String enterYourStore = "Enter Your Store Category  ";
   static const String enterEmailOrMobile = "Enter email or mobile number";
   static const String bankDetails = 'Bank details';
-   static const String accountType ='Account Type';
-   static const String selectaccountType =  'Select Account Type';
-    static const String accountNumber =  'Account Number';
-    static const String enterYouraccountNumber =  'Enter Your Bank Account Number';
-    static const String accountName =  'Account Name';
-    static const String enterYouraccountName =  'Enter Your Bank Account Name';
-     static const String ifscCode =  'IFSC Code';
-      static const String enterifscCode =  'Enter Your IFSC Code';
-            static const String thankyoubig =  'Your Application Is Under Review \n It May Takes Couple Of Day \n Please Check Your Mail Or Text \n Message On Registered Number\n  OR \n Call Us For Assistance...';
-      static const String contactus =  'Contact Us';
-       static const String done = "Done";
-        static const String thankyou = "THANK YOU";
+  static const String accountType = 'Account Type';
+  static const String selectaccountType = 'Select Account Type';
+  static const String accountNumber = 'Account Number';
+  static const String enterYouraccountNumber = 'Enter Your Bank Account Number';
+  static const String accountName = 'Account Name';
+  static const String enterYouraccountName = 'Enter Your Bank Account Name';
+  static const String ifscCode = 'IFSC Code';
+  static const String enterifscCode = 'Enter Your IFSC Code';
+  static const String thankyoubig =
+      'Your Application Is Under Review \n It May Takes Couple Of Day \n Please Check Your Mail Or Text \n Message On Registered Number\n  OR \n Call Us For Assistance...';
+  static const String contactus = 'Contact Us';
+  static const String done = "Done";
+  static const String thankyou = "THANK YOU";
+  static const String colortext = "Colour : ";
+  static const String sizetext = "Size";
+  static const String fullsettext = "Full set";
+  static const String delivertext = "Deliver to: Nashik, 422012";
+  static const String olatext = "Old Agra Rd, Lahoti Nagar, Savarkar...";
+  static const String mycarttext = 'MY Cart';
+  static const String changetext = 'change';
+  static const String removetext = 'Remove';
+  static const String savelatertext = 'Save for later';
+  static const String buynowtext = 'Buy this now';
 }
-

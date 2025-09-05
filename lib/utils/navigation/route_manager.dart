@@ -14,6 +14,7 @@ import 'package:vyapo_app/features/login/view/login_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/view/wholesale_welcome_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/select_store_category/Controller/store_category_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/select_store_category/view/select_store_category.dart';
+import 'package:vyapo_app/features/retail_home/Cards/view/cart_screen.dart';
 
 import 'package:vyapo_app/features/retail_home/controller/bottom_navigation_controller.dart';
 import 'package:vyapo_app/features/retail_home/controller/rating_controller.dart';
@@ -87,6 +88,12 @@ class AppRouter {
       GoRoute(
           path: AppRoutes.wholesaleWelcomeScreen,
           builder: (context, state) => const WholesaleWelcomeScreen()),
+
+
+  GoRoute(
+          path: AppRoutes.cartscreen,
+          builder: (context, state) => const CartScreen()),
+
       GoRoute(
           path: AppRoutes.thankyouscreen,
           builder: (context, state) => const ThankYouScreen()),
