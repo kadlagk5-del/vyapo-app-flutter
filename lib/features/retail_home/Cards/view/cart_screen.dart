@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:vyapo_app/features/retail_home/Cards/controller/cart_controller.dart';
 import 'package:vyapo_app/features/retail_home/widgets/custom_appbar_widget.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';

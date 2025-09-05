@@ -66,7 +66,7 @@ class ProductCard extends StatelessWidget {
                         children: [
                           Text(
                             productName,
-                            style: const TextStyle(
+                            style: AppTextStyle.mediumHeader.copyWith(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
                               color: AppColors.blackTextColor,
@@ -118,14 +118,14 @@ class ProductCard extends StatelessWidget {
                               4.width,
                               Text(
                                 rating.toString(),
-                                style: const TextStyle(
+                                style: AppTextStyle.mediumHeader.copyWith(
                                   fontSize: 12,
                                   color: AppColors.black,
                                 ),
                               ),
                               Text(
                                 ' ($reviewCount)',
-                                style: const TextStyle(
+                                style: AppTextStyle.mediumHeader.copyWith(
                                   fontSize: 12,
                                   color: AppColors.black,
                                 ),
@@ -222,9 +222,9 @@ class ProductCard extends StatelessWidget {
                           width: 16,
                         ),
                         6.width,
-                        const Text(
+                        Text(
                           AppStrings.removetext,
-                          style: TextStyle(
+                          style: AppTextStyle.mediumHeader.copyWith(
                             fontSize: 14,
                             color: AppColors.black,
                             fontWeight: FontWeight.w500,
