@@ -1,16 +1,11 @@
-// ignore_for_file: library_private_types_in_public_api
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vyapo_app/features/retail_home/Cards/view/cart_screen.dart';
 import 'package:vyapo_app/features/retail_home/controller/bottom_navigation_controller.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_images.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
-
-// 👉 Import your CartScreen
 
 class BottomNavigationWidget extends StatefulWidget {
   const BottomNavigationWidget({super.key});
@@ -20,7 +15,13 @@ class BottomNavigationWidget extends StatefulWidget {
 }
 
 class _BottomNavigationWidgetState extends State<BottomNavigationWidget> {
-  final BottomNavigationController controller = Get.find();
+  late BottomNavigationController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = Get.find<BottomNavigationController>();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,15 +50,15 @@ class _BottomNavigationWidgetState extends State<BottomNavigationWidget> {
             currentIndex: controller.selectedIndex,
             onTap: (index) {
               if (index == 1) {
-                // 👉 Cart icon tapped
                 controller.changeIndex(index, context);
                 context.push(AppRoutes.cartscreen);
               } else if (index == 0) {
                 controller.changeIndex(index, context);
-                context.go(AppRoutes
-                    .retailHomeScreen); 
+                context.go(AppRoutes.retailHomeScreen);
+              } else if (index == 3) {
+                controller.changeIndex(index, context);
+                context.push(AppRoutes.productGridScreen);
               } else {
-              
                 controller.changeIndex(index, context);
               }
             },
