@@ -169,4 +169,5 @@ class AppStrings {
   static const String removetext = 'Remove';
   static const String savelatertext = 'Save for later';
   static const String buynowtext = 'Buy this now';
+   static const String buytext =  "BUY NOW";
 }

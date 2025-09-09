@@ -56,11 +56,9 @@ class AppImages {
   static const String wholesaleImage = 'assets/images/wholesale.gif';
   static const String manImage = 'assets/images/men.jpg';
   static const String kidsImage = 'assets/images/kids.jpg';
-  static const String womenImage =  'assets/images/women.jpg';
+  static const String womenImage = 'assets/images/women.jpg';
   static const String handloomImage = 'assets/images/handloom.jpg';
   static const String fabricImage = 'assets/images/fabric.jpg';
-
-  
 
   static const String handloomBgImage = 'assets/images/handloom_bg_image.svg';
   static const String bagsBgImage = 'assets/images/bags_bg_image.svg';
@@ -68,15 +66,21 @@ class AppImages {
   static const String fabricBgImage = 'assets/images/fabrics_bg_image.svg';
   static const String footwearBgImage = 'assets/images/footwear_bg_image.svg';
   static const String profileImage = 'assets/images/profile_image.jpg';
-   static const String dropDownIcon = 'assets/images/vector.svg';
+  static const String dropDownIcon = 'assets/images/vector.svg';
 
   static const String cameraIcon = 'assets/images/camera_icon.svg';
   static const String userIcon = 'assets/images/person_icon.svg';
   static const String checkIcon = 'assets/images/check.svg';
-    static const String check1Icon = 'assets/images/check1.gif';
-     static const String removeIcon = 'assets/images/remove.svg';
-      static const String savekIcon = 'assets/images/save.svg';
-       static const String boxIcon = 'assets/images/box.svg';
-        static const String downIcon = 'assets/images/down.svg';
-       
+  static const String check1Icon = 'assets/images/check1.gif';
+  static const String removeIcon = 'assets/images/remove.svg';
+  static const String savekIcon = 'assets/images/save.svg';
+  static const String boxIcon = 'assets/images/box.svg';
+  static const String downIcon = 'assets/images/down.svg';
+  static const String wash1 = 'assets/images/wash1.png';
+  static const String wash2 = 'assets/images/wash2.png';
+  static const String wash3 = 'assets/images/wash3.png';
+  static const String wash4 = 'assets/images/wash4.png';
+  static const String wash5 = 'assets/images/wash5.png';
+  static const String wash6 = 'assets/images/wash6.png';
+  static const String star = 'assets/images/star7.svg';
 }
