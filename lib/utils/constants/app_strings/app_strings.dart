@@ -83,7 +83,7 @@ class AppStrings {
 
   // Logout Related
   static const String logout = "Logout";
-  static const String logoutConfirmation = "Are you sure you want to logout?";
+  static const String logoutConfirmation = "Are you sure you want to log out of your account?";
   static const String yesText = "Yes";
   static const String noText = "No";
   static const String editText = "Edit";
