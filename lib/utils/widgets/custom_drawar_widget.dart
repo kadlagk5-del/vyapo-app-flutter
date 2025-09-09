@@ -3,14 +3,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:vyapo_app/features/retail_home/controller/bottom_navigation_controller.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_images.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
-import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
+import 'package:vyapo_app/utils/widgets/logout_dialog/logout_dialog_box_widget.dart';
 
 class DrawerWidget extends StatelessWidget {
   final BottomNavigationController controller =
@@ -272,102 +271,7 @@ class DrawerWidget extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: AppColors.popUpColor,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          title: Padding(
-            padding: const EdgeInsets.only(left: 7, right: 7),
-            child: Row(
-              children: [
-                Text(
-                  AppStrings.logout,
-                  style: AppTextStyle.largeHeader.copyWith(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.blackColor,
-                  ),
-                ),
-                const Spacer(flex: 2),
-                const Icon(
-                  Icons.logout,
-                  color: AppColors.darkOrangeColor,
-                  size: 24,
-                ),
-              ],
-            ),
-          ),
-          content: Padding(
-            padding: const EdgeInsets.only(left: 5.0),
-            child: Text(
-              AppStrings.logoutConfirmation,
-              style: AppTextStyle.largeNormalText.copyWith(
-                color: AppColors.blackColor,
-                fontWeight: FontWeight.w400,
-                fontFamily: AppTextStyle.fontFamily,
-              ),
-            ),
-          ),
-          actions: [
-            Padding(
-              padding: const EdgeInsets.only(left: 4, right: 4),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Expanded(
-                    child: Container(
-                      height: 42,
-                      margin: const EdgeInsets.only(right: 8),
-                      decoration: BoxDecoration(
-                         border:
-                            Border.all(color: AppColors.blackColor, width: 1),
-                        color: AppColors.greyColor,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: TextButton(
-                        onPressed: () => context.pop(),
-                        child: Text(
-                          AppStrings.noText,
-                          style: AppTextStyle.largeNormalText.copyWith(
-                            color: AppColors.blackColor,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  20.width,
-                  Expanded(
-                    child: Container(
-                      height: 42,
-                      margin: const EdgeInsets.only(left: 8),
-                      decoration: BoxDecoration(
-                        color: AppColors.alertboxColor,
-                        borderRadius: BorderRadius.circular(8),
-                        border:
-                            Border.all(color: AppColors.redColorDark, width: 1),
-                      ),
-                      child: TextButton(
-                        onPressed: () {
-                          context.pop();
-                          context.push(AppRoutes.welcomeScreen);
-                        },
-                        child: Text(
-                          AppStrings.yesText,
-                          style: AppTextStyle.largeNormalText.copyWith(
-                            color: AppColors.redColor,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        );
+        return const LogoutDialogBoxWidget();
       },
     );
   }

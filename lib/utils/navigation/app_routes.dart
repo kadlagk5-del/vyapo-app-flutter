@@ -17,17 +17,14 @@ class AppRoutes {
   static const String selectStoreCategory = "/select_store_category";
   static const String ownerDetailsScreen = "/owner-details-screen";
   static const String wholesaleWelcomeScreen = "/wholesale_welcome_screen";
-
-
-
   static const String otpScreen = "/otp-screen";
   static const String selectBusinessCtegoryScreen =
       "/select_business_ctegory_screen";
-      static const String bankDetails = "/bank_details";
-      
+  static const String bankDetails = "/bank_details";
   static const String bankDetailsScreen = "/bank_details_screen";
 
     static const String thankyouscreen = "/thank-you";
     static const String cartscreen = "/cart-screen";
      static const String productGridScreen = "/product-grid-screen";
+
 }
