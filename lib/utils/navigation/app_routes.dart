@@ -26,5 +26,6 @@ class AppRoutes {
     static const String thankyouscreen = "/thank-you";
     static const String cartscreen = "/cart-screen";
      static const String productGridScreen = "/product-grid-screen";
+      static const String orderHistoryScreen = "/order-screen";
 
 }
