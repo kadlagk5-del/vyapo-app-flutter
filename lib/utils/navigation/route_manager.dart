@@ -14,6 +14,9 @@ import 'package:vyapo_app/features/login/view/login_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/select_business/view/wholesale_welcome_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/select_store_category/Controller/store_category_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/select_store_category/view/select_store_category.dart';
+import 'package:vyapo_app/features/order/controller/order_bottom_controller.dart';
+import 'package:vyapo_app/features/order/order.dart';
+import 'package:vyapo_app/features/order/view/oreder_screen.dart';
 import 'package:vyapo_app/features/retail_home/Cards/view/cart_screen.dart';
 import 'package:vyapo_app/features/retail_home/Wishlisted%20Produts/view/product_grid_screen.dart';
 
@@ -32,9 +35,9 @@ import '../constants/app_strings/local_storage_key_strings.dart';
 class AppRouter {
   static final GoRouter router = GoRouter(
     navigatorKey: LocalStorageKeyStrings.appNavKey,
-    initialLocation: AppRoutes.productGridScreen,
+    initialLocation: AppRoutes.orderHistoryScreen,
     routes: [
-      GoRoute(  
+      GoRoute(
         path: AppRoutes.splash,
         builder: (context, state) {
           Get.lazyPut<SplashController>(() => SplashController());
@@ -89,23 +92,25 @@ class AppRouter {
       GoRoute(
           path: AppRoutes.wholesaleWelcomeScreen,
           builder: (context, state) => const WholesaleWelcomeScreen()),
-
-
-  GoRoute(
+      GoRoute(
+        path: AppRoutes.orderHistoryScreen,
+        builder: (context, state) {
+          Get.lazyPut<OrderHistoryController>(() => OrderHistoryController());
+          return const OrderHistoryScreen();
+        },
+      ),
+      GoRoute(
           path: AppRoutes.cartscreen,
           builder: (context, state) => const CartScreen()),
-
-  GoRoute(
+      GoRoute(
           path: AppRoutes.productGridScreen,
           builder: (context, state) {
             if (!Get.isRegistered<BottomNavigationController>()) {
-              Get.lazyPut<BottomNavigationController>(() => BottomNavigationController());
+              Get.lazyPut<BottomNavigationController>(
+                  () => BottomNavigationController());
             }
             return const ProductGridScreen();
           }),
-
-
-
       GoRoute(
           path: AppRoutes.thankyouscreen,
           builder: (context, state) => const ThankYouScreen()),
