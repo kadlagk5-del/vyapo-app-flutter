@@ -33,30 +33,36 @@ class StoreCategoryScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            Row(
-              children: [
-                8.width,
-                Padding(
-                  padding: const EdgeInsets.only(left: 10, top: 15),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SvgPicture.asset(AppImages.backArrowIcon),
-                      20.height,
-                      Text(
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        AppStrings.selectYourBusinessText,
-                        style: AppTextStyle.largeHeader.copyWith(
-                          fontSize: 20,
+        
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Row(
+                children: [
+                  8.width,
+                  Padding(
+                    padding: const EdgeInsets.only(left: 10, top: 15),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SvgPicture.asset(AppImages.backArrowIcon),
+                        20.height,
+                        Text(
+                          AppStrings.selectYourBusinessText,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyle.largeHeader.copyWith(
+                            fontSize: 20,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                )
-              ],
+                      ],
+                    ),
+                  )
+                ],
+              ),
             ),
+
             const InfoBox(),
+
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -92,6 +98,7 @@ class StoreCategoryScreen extends StatelessWidget {
                 ),
               ),
             ),
+
             CustomCategoryInput(controller: controller),
           ],
         ),

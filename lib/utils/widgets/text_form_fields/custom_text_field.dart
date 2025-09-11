@@ -13,7 +13,6 @@ class CustomTextField extends StatelessWidget {
   final TextInputType keyboardType;
   final ValueChanged<String>? onChanged;
   final String? errorText;
-  final InputDecoration? decoration;
 
   const CustomTextField({
     super.key,
@@ -27,7 +26,7 @@ class CustomTextField extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.onChanged,
     this.errorText,
-    this.decoration,
+    required InputDecoration decoration,
   });
 
   @override
@@ -35,9 +34,8 @@ class CustomTextField extends StatelessWidget {
     return TextField(
       controller: controller,
       obscureText: obscureText,
-      keyboardType: keyboardType,
       onChanged: onChanged,
-      decoration: (decoration ?? const InputDecoration()).copyWith(
+      decoration: InputDecoration(
         hintText: hintText,
         hintStyle: hintStyle ??
             AppTextStyle.mediumNormalText.copyWith(
@@ -47,6 +45,10 @@ class CustomTextField extends StatelessWidget {
         fillColor: fillColor,
         suffixIcon: suffixIcon,
         errorText: errorText,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(borderRadius),
+          borderSide: BorderSide.none,
+        ),
       ),
     );
   }

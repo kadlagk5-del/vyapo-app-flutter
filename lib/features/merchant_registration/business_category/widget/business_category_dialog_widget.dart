@@ -24,7 +24,7 @@ class BusinessCategoryDialog extends StatelessWidget {
       builder: (controller) {
         return Dialog(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(2),
+            borderRadius: BorderRadius.circular(10), // 👈 इथे बदल केला
           ),
           backgroundColor: AppColors.popupBgColor.withOpacity(0.9),
           child: Padding(
@@ -45,14 +45,15 @@ class BusinessCategoryDialog extends StatelessWidget {
                   width: double.infinity,
                   decoration: BoxDecoration(
                     color: AppColors.white.withOpacity(0.7),
-                    borderRadius: BorderRadius.circular(5),
+                    borderRadius: BorderRadius.circular(10), // 👈 इथेही बदल कर
                     border: Border.all(
                       color: AppColors.buttonColor,
                       width: 1.5,
                     ),
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(5),
+                    borderRadius:
+                        BorderRadius.circular(10), // 👈 consistency साठी
                     child: Container(
                       height: 90,
                       decoration:
@@ -68,7 +69,7 @@ class BusinessCategoryDialog extends StatelessWidget {
                         onChanged: (value) {
                           controller.categoryInput = value;
                         },
-                        borderRadius: 5,
+                        borderRadius: 10,
                         decoration: const InputDecoration(),
                       ),
                     ),
@@ -84,11 +85,12 @@ class BusinessCategoryDialog extends StatelessWidget {
                           height: 45,
                           onPressed: () {
                             onSave(controller.categoryInput);
-                             context.push(AppRoutes.selectStoreCategory);
+                            context.push(AppRoutes.selectStoreCategory);
                           },
                           buttonColor: AppColors.popupSaveBtnColor,
                           textColor: AppColors.black,
-                          borderRadius: 5,
+                          borderRadius:
+                              10, // 👈 buttons ला पण match radius देऊ शकतोस
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           fontSize: 16,
                         ),
@@ -99,11 +101,11 @@ class BusinessCategoryDialog extends StatelessWidget {
                           height: 45,
                           label: AppStrings.cancelText,
                           onPressed: () {
-                             context.pop();
+                            context.pop();
                           },
                           buttonColor: AppColors.popupCancelBtnColor,
                           textColor: AppColors.white,
-                          borderRadius: 8,
+                          borderRadius: 10,
                           padding: const EdgeInsets.symmetric(vertical: 12),
                           fontSize: 16,
                         ),

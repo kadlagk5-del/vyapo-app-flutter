@@ -44,14 +44,6 @@ class ProductGridScreen extends StatelessWidget {
             ),
             child: Row(
               children: [
-                GestureDetector(
-                  onTap: () => Navigator.of(context).pop(),
-                  child: SvgPicture.asset(
-                    AppImages.backArrowIcon,
-                    color: AppColors.black,
-                  ),
-                ),
-                16.width,
                 Text(
                   AppStrings.wishlistext,
                   style: AppTextStyle.largeHeader.copyWith(

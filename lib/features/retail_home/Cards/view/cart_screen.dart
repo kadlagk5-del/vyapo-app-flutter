@@ -11,22 +11,57 @@ import 'package:vyapo_app/utils/widgets/bottom_navigation_widget.dart';
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
 import 'package:vyapo_app/utils/widgets/custom_drawar_widget.dart';
 
-class CartScreen extends StatelessWidget {
+class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
+
+  @override
+  State<CartScreen> createState() => _CartScreenState();
+}
+
+class _CartScreenState extends State<CartScreen> {
+  final ScrollController _scrollController = ScrollController();
+  bool _isScrolled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
+  }
+
+  void _onScroll() {
+    final bool scrolled =
+        _scrollController.hasClients && _scrollController.offset > 4;
+    if (scrolled != _isScrolled) {
+      setState(() {
+        _isScrolled = scrolled;
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final controller = CartController();
 
     return Scaffold(
-      appBar: const PreferredSize(
-        preferredSize: Size.fromHeight(kToolbarHeight),
-        child: AppBarWidget(),
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(kToolbarHeight),
+        child: AppBarWidget(
+          backgroundColor: _isScrolled ? AppColors.whiteColor : null,
+          elevation: _isScrolled ? 2 : 0,
+        ),
       ),
       drawer: DrawerWidget(),
       bottomNavigationBar: const BottomNavigationWidget(),
       backgroundColor: AppColors.white,
       body: ListView(
+        controller: _scrollController,
         children: [
           Container(
             color: AppColors.bottomBgColor,
@@ -38,13 +73,6 @@ class CartScreen extends StatelessWidget {
             ),
             child: Row(
               children: [
-                GestureDetector(
-                  onTap: () => Navigator.of(context).pop(),
-                  child: SvgPicture.asset(
-                    AppImages.backArrowIcon,
-                    color: AppColors.black,
-                  ),
-                ),
                 16.width,
                 Text(
                   AppStrings.mycarttext,

@@ -5,7 +5,6 @@ import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
 import 'package:vyapo_app/utils/widgets/text_form_fields/custom_text_field.dart';
-import 'package:vyapo_app/utils/widgets/text_form_fields/title_text_form_field.dart';
 
 class OwnerDetailsScreen extends StatelessWidget {
   const OwnerDetailsScreen({super.key});
@@ -22,7 +21,7 @@ class OwnerDetailsScreen extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,6 +42,7 @@ class OwnerDetailsScreen extends StatelessWidget {
             hintStyle:
                 AppTextStyle.mediumHeader.copyWith(color: AppColors.black),
             fillColor: AppColors.peachBackground,
+            borderRadius: 5,
             decoration: const InputDecoration(),
           ),
           20.height,
@@ -52,6 +52,7 @@ class OwnerDetailsScreen extends StatelessWidget {
             hintStyle:
                 AppTextStyle.mediumHeader.copyWith(color: AppColors.black),
             fillColor: AppColors.peachBackground,
+            borderRadius: 5,
             decoration: const InputDecoration(),
           ),
           20.height,
@@ -62,6 +63,7 @@ class OwnerDetailsScreen extends StatelessWidget {
             hintStyle:
                 AppTextStyle.mediumHeader.copyWith(color: AppColors.black),
             fillColor: AppColors.peachBackground,
+            borderRadius: 5,
             decoration: const InputDecoration(),
           ),
           20.height,
@@ -72,6 +74,7 @@ class OwnerDetailsScreen extends StatelessWidget {
             hintStyle:
                 AppTextStyle.mediumHeader.copyWith(color: AppColors.black),
             fillColor: AppColors.peachBackground,
+            borderRadius: 5,
             decoration: const InputDecoration(),
           ),
           40.height,
@@ -104,7 +107,7 @@ class OwnerDetailsScreen extends StatelessWidget {
                   onPressed: () {},
                   buttonColor: AppColors.otpInputBackgroundColor,
                   textColor: AppColors.black,
-                  borderRadius: 8,
+                  borderRadius: 5,
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   fontSize: 16,
                 ),
