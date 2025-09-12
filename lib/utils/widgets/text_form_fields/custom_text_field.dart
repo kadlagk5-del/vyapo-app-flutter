@@ -13,6 +13,7 @@ class CustomTextField extends StatelessWidget {
   final TextInputType keyboardType;
   final ValueChanged<String>? onChanged;
   final String? errorText;
+  final Color? cursorColor;
 
   const CustomTextField({
     super.key,
@@ -26,6 +27,7 @@ class CustomTextField extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.onChanged,
     this.errorText,
+    this.cursorColor,
     required InputDecoration decoration,
   });
 
@@ -35,6 +37,7 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       obscureText: obscureText,
       onChanged: onChanged,
+      cursorColor: cursorColor,
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: hintStyle ??

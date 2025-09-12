@@ -49,6 +49,7 @@ class LoginScreen extends StatelessWidget {
                   errorText: ctrl.fieldError,
                   fillColor: AppColors.textFormFieldColor,
                   borderRadius: 10,
+                  cursorColor: AppColors.customBrown,
                   hintStyle: AppTextStyle.mediumHeader.copyWith(
                     fontSize: 14,
                     color: AppColors.customBrown,
