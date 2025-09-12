@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/controller/business_details_controller.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_images.dart';
@@ -11,18 +12,17 @@ import 'package:vyapo_app/utils/widgets/text_form_fields/custom_text_field.dart'
 
 class AncountTypeWidget extends StatelessWidget {
   const AncountTypeWidget({super.key});
-  
- @override
+
+  @override
   Widget build(BuildContext context) {
     return GetBuilder<BusinessDetailsController>(
       builder: (controller) {
         return Card(
-          elevation: 5,
           child: Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: AppColors.white,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(5),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,27 +43,34 @@ class AncountTypeWidget extends StatelessWidget {
                   ),
                 ),
                 8.height,
-                DropdownButtonFormField<String>(
+                DropdownButtonFormField2<String>(
                   isExpanded: true,
                   decoration: InputDecoration(
                     contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 16),
+                      horizontal: 16,
+                      vertical: 16,
+                    ),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(5),
                       borderSide: BorderSide.none,
                     ),
                     filled: true,
                     fillColor: AppColors.peachBackground,
+                    suffixIcon: Padding(
+                      padding: const EdgeInsets.only(right: 12),
+                      child: SvgPicture.asset(
+                        AppImages.dropDownIcon,
+                        height: 18,
+                        width: 18,
+                        fit: BoxFit.scaleDown,
+                      ),
+                    ),
                   ),
                   hint: Text(
                     AppStrings.selectaccountType,
                     style: AppTextStyle.mediumHeader
                         .copyWith(color: Colors.black54),
                   ),
-                  icon: SvgPicture.asset(AppImages.dropDownIcon),
-                  style:
-                      AppTextStyle.mediumHeader.copyWith(color: Colors.black),
-                  dropdownColor: AppColors.peachBackground,
                   items: controller.accountTypes.map((accountType) {
                     return DropdownMenuItem<String>(
                       value: accountType,
@@ -79,6 +86,21 @@ class AncountTypeWidget extends StatelessWidget {
                   onChanged: (String? newValue) {
                     controller.setSelectedAccountType(newValue);
                   },
+                  style: AppTextStyle.mediumHeader.copyWith(
+                    color: Colors.black,
+                  ),
+                  dropdownStyleData: DropdownStyleData(
+                    decoration: BoxDecoration(
+                      color: AppColors.peachBackground,
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                  ),
+                  iconStyleData: const IconStyleData(
+                    icon: SizedBox.shrink(),
+                  ),
+                  menuItemStyleData: const MenuItemStyleData(
+                    padding: EdgeInsets.symmetric(horizontal: 12),
+                  ),
                 ),
                 20.height,
                 Text(AppStrings.accountNumber,
@@ -92,6 +114,7 @@ class AncountTypeWidget extends StatelessWidget {
                   hintStyle: AppTextStyle.mediumHeader
                       .copyWith(color: AppColors.black),
                   fillColor: AppColors.peachBackground,
+                  borderRadius: 5,
                   decoration: const InputDecoration(),
                 ),
                 20.height,
@@ -105,6 +128,7 @@ class AncountTypeWidget extends StatelessWidget {
                   hintStyle: AppTextStyle.mediumHeader
                       .copyWith(color: AppColors.black),
                   fillColor: AppColors.peachBackground,
+                  borderRadius: 5,
                   decoration: const InputDecoration(),
                 ),
                 20.height,
@@ -118,7 +142,7 @@ class AncountTypeWidget extends StatelessWidget {
                   hintStyle: AppTextStyle.mediumHeader
                       .copyWith(color: AppColors.black),
                   fillColor: AppColors.peachBackground,
-                  borderRadius: 12,
+                  borderRadius: 5,
                   decoration: const InputDecoration(),
                 ),
               ],

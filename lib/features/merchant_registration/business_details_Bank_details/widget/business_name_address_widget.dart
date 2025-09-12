@@ -13,7 +13,7 @@ class BusinessNameAddressWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
         color: AppColors.white,
-        elevation: 4,
+   
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         child: Padding(
           padding: const EdgeInsets.all(20),

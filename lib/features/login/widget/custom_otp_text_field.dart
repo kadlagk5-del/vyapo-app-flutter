@@ -43,6 +43,7 @@ class OtpTextField extends StatelessWidget {
       child: TextField(
         controller: controller,
         focusNode: focusNode,
+        cursorColor: AppColors.buttonColor,
         textAlign: TextAlign.center,
         textAlignVertical: TextAlignVertical.center,
         inputFormatters: [
@@ -54,7 +55,7 @@ class OtpTextField extends StatelessWidget {
         obscuringCharacter: '●',
         style: AppTextStyle.mediumNormalText.copyWith(
           color: AppColors.buttonColor,
-          fontSize: screenWidth * 0.055, 
+          fontSize: screenWidth * 0.055,
           fontWeight: FontWeight.w400,
         ),
         decoration: const InputDecoration(

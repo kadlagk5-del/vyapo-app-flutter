@@ -18,7 +18,7 @@ class BankDetailsWidget extends StatelessWidget {
         children: [
           Expanded(
             child: Card(
-              elevation: 5,
+
               color: AppColors.whiteColor,
               child: Padding(
                 padding: const EdgeInsets.all(16),

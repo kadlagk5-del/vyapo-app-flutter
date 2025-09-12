@@ -10,10 +10,8 @@ import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
-
 class BusinessDetailsPage extends StatelessWidget {
   const BusinessDetailsPage({super.key});
-
   @override
   Widget build(BuildContext context) {
     return GetBuilder<BusinessDetailsController>(
