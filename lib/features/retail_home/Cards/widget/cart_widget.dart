@@ -68,7 +68,7 @@ class ProductCard extends StatelessWidget {
                             productName,
                             style: AppTextStyle.mediumHeader.copyWith(
                               fontSize: 16,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.blackTextColor,
                             ),
                           ),
@@ -76,12 +76,14 @@ class ProductCard extends StatelessWidget {
                           Row(
                             children: [
                               Text(AppStrings.colortext,
-                                  style: AppTextStyle.smallHeader
-                                      .copyWith(color: AppColors.sizetext)),
+                                  style: AppTextStyle.smallHeader.copyWith(
+                                      color: AppColors.sizetext,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600)),
                               ...availableColors.map((color) => Container(
                                     margin: const EdgeInsets.only(right: 4),
-                                    width: 16,
-                                    height: 16,
+                                    width: 15,
+                                    height: 15,
                                     decoration: BoxDecoration(
                                       color: color,
                                       shape: BoxShape.circle,
@@ -141,52 +143,68 @@ class ProductCard extends StatelessWidget {
                 Row(
                   children: [
                     Container(
+                      height: 32,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
                         border: Border.all(
-                            color: AppColors.grayColor.withOpacity(0.3)),
+                            color: AppColors.grayColor.withOpacity(1)),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text('Qty: ',
-                              style: AppTextStyle.mediumNormalText
-                                  .copyWith(fontSize: 12)),
-                          Text(quantity.toString(),
-                              style: AppTextStyle.mediumNormalText
-                                  .copyWith(fontSize: 12)),
-                          SvgPicture.asset(
-                            AppImages.downIcon,
-                            color: AppColors.black,
-                            height: 5,
-                            width: 5,
+                          Text(
+                            'Qty: ',
+                            style: AppTextStyle.mediumNormalText
+                                .copyWith(fontSize: 12),
+                          ),
+                          DropdownButton<int>(
+                            value: quantity,
+                            items: List.generate(totalPieces, (index) {
+                              final val = index + 1;
+                              return DropdownMenuItem<int>(
+                                value: val,
+                                child: Text(
+                                  val.toString(),
+                                  style: AppTextStyle.mediumNormalText
+                                      .copyWith(fontSize: 12),
+                                ),
+                              );
+                            }),
+                            onChanged: (val) {},
+                            underline: const SizedBox.shrink(),
+                            icon: SvgPicture.asset(
+                              AppImages.downIcon,
+                              color: AppColors.black,
+                              height: 6,
+                              width: 6,
+                            ),
                           ),
                         ],
                       ),
                     ),
                     30.width,
-                    Column(
+                    Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(AppStrings.fullsettext,
                             style: AppTextStyle.smallNormalText.copyWith(
-                              color: AppColors.black,
-                            )),
+                                color: AppColors.radioText, fontSize: 14)),
+                        10.width,
                         Text(
                           '₹$price',
                           style: AppTextStyle.mediumNormalText.copyWith(
-                            fontSize: 16,
+                            fontSize: 14,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.primaryColor,
+                            color: AppColors.greenColor,
                           ),
                         ),
                       ],
                     ),
                   ],
                 ),
-                8.height,
+                5.height,
                 Text(
                   'Pieces: $totalPieces',
                   style: AppTextStyle.mediumNormalText.copyWith(
@@ -200,7 +218,7 @@ class ProductCard extends StatelessWidget {
           Container(
             decoration: const BoxDecoration(
               border: Border(
-                top: BorderSide(color: AppColors.grayColor, width: 1),
+                top: BorderSide(color: AppColors.radioText, width: 0.3),
               ),
             ),
             child: Row(
@@ -234,7 +252,7 @@ class ProductCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Container(width: 1, height: 48, color: AppColors.greyColor),
+                Container(width: 0.3, height: 48, color: AppColors.radioText),
                 Expanded(
                   child: PrimaryElevatedButton(
                     buttonColor: AppColors.bottomBgColor,
@@ -264,7 +282,7 @@ class ProductCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                Container(width: 1, height: 48, color: AppColors.greyColor),
+                Container(width: 0.3, height: 48, color: AppColors.radioText),
                 Expanded(
                   child: PrimaryElevatedButton(
                     buttonColor: AppColors.bottomBgColor,

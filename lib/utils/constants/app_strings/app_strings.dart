@@ -83,7 +83,8 @@ class AppStrings {
 
   // Logout Related
   static const String logout = "Logout";
-  static const String logoutConfirmation = "Are you sure you want to log out of your account?";
+  static const String logoutConfirmation =
+      "Are you sure you want to log out of your account?";
   static const String yesText = "Yes";
   static const String noText = "No";
   static const String editText = "Edit";
@@ -160,7 +161,7 @@ class AppStrings {
   static const String done = "Done";
   static const String thankyou = "THANK YOU";
   static const String colortext = "Colour : ";
-  static const String sizetext = "Size";
+  static const String sizetext = "Size : ";
   static const String fullsettext = "Full set";
   static const String delivertext = "Deliver to: Nashik, 422012";
   static const String olatext = "Old Agra Rd, Lahoti Nagar, Savarkar...";
@@ -169,6 +170,7 @@ class AppStrings {
   static const String removetext = 'Remove';
   static const String savelatertext = 'Save for later';
   static const String buynowtext = 'Buy this now';
-   static const String buytext =  "BUY NOW";
-   static const String wishlistext =  "Your Wishlisted Products";
+  static const String buytext = "BUY NOW";
+  static const String wishlistext = "Your Wishlisted Products";
+  static const String cottontext = "Cotton Summer T-Shirt";
 }
