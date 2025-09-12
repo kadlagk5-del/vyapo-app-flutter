@@ -10,17 +10,21 @@ import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
 
 class AppBarWidget extends StatelessWidget {
-  const AppBarWidget({super.key});
+  final Color? backgroundColor;
+  final double? elevation;
+
+  const AppBarWidget({super.key, this.backgroundColor, this.elevation});
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
       automaticallyImplyLeading: false,
-      elevation: 0,
+      elevation: elevation ?? 0,
+      backgroundColor: backgroundColor,
       toolbarHeight: 65,
       titleSpacing: 0,
       title: Padding(
-        padding: const EdgeInsets.only(left: 3,right: 10,top: 4,bottom: 4),
+        padding: const EdgeInsets.only(left: 3, right: 10, top: 4, bottom: 4),
         child: Row(
           children: [
             Builder(

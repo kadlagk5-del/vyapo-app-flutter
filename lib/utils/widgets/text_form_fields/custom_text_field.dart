@@ -14,7 +14,6 @@ class CustomTextField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final String? errorText;
 
-
   const CustomTextField({
     super.key,
     required this.controller,
@@ -24,9 +23,10 @@ class CustomTextField extends StatelessWidget {
     this.borderRadius = 12,
     this.fillColor = AppColors.white,
     this.hintStyle,
-     this.keyboardType = TextInputType.text,
-     this.onChanged,
-     this.errorText, required InputDecoration decoration,
+    this.keyboardType = TextInputType.text,
+    this.onChanged,
+    this.errorText,
+    required InputDecoration decoration,
   });
 
   @override

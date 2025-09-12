@@ -19,82 +19,106 @@ class OrderHistoryScreen extends StatelessWidget {
     final controller = Get.find<OrderHistoryController>();
 
     return Scaffold(
-      body: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          Container(
-            color: AppColors.bottomBgColor,
-            padding: const EdgeInsets.only(
-              top: 14,
-              left: 16,
-              right: 16,
-              bottom: 16,
+      body: Padding(
+        padding: const EdgeInsets.only(top: 25),
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            Container(
+              color: AppColors.bottomBgColor,
+              padding: const EdgeInsets.only(
+                top: 14,
+                left: 16,
+                right: 16,
+                bottom: 16,
+              ),
+              child: Row(
+                children: [
+                  GestureDetector(
+                    onTap: () => Navigator.of(context).pop(),
+                    child: SvgPicture.asset(
+                      AppImages.backArrowIcon,
+                      color: AppColors.black,
+                    ),
+                  ),
+                  16.width,
+                  Text(
+                    AppStrings.wishlistext,
+                    style: AppTextStyle.largeHeader.copyWith(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.black,
+                    ),
+                  ),
+                ],
+              ),
             ),
-            child: Row(
-              children: [
-                GestureDetector(
-                  onTap: () => Navigator.of(context).pop(),
-                  child: SvgPicture.asset(
-                    AppImages.backArrowIcon,
-                    color: AppColors.black,
+            10.height,
+            Center(
+              child: SizedBox(
+                height: 36,
+                width: MediaQuery.of(context).size.width * 0.85,
+                child: CustomTextField(
+                  controller: TextEditingController(),
+                  hintText: 'Search your products',
+                  keyboardType: TextInputType.text,
+                  onChanged: controller.setSearchText,
+                  errorText: null,
+                  fillColor: AppColors.white,
+                  borderRadius: 12,
+                  hintStyle: AppTextStyle.largeHeader.copyWith(
+                    color: AppColors.greyColor,
+                    fontSize: 14,
+                  ),
+                  decoration: InputDecoration(
+                    prefixIcon: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: SvgPicture.asset(
+                        AppImages.searchbar,
+                        height: 22,
+                        width: 24,
+                        color: AppColors.resendOtpTextColor,
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide(
+                          color: AppColors.resendOtpTextColor, width: 1.5),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(
+                          color: AppColors.resendOtpTextColor, width: 1.5),
+                    ),
+                    errorBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(
+                          color: AppColors.resendOtpTextColor, width: 1.5),
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(
+                          color: AppColors.resendOtpTextColor, width: 1.5),
+                    ),
+                    contentPadding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                   ),
                 ),
-                16.width,
-                Text(
-                  AppStrings.wishlistext,
-                  style: AppTextStyle.largeHeader.copyWith(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.black,
-                  ),
-                ),
-              ],
+              ),
             ),
-          ),
-          5.height,
-      Center(
-  child: SizedBox(
-    width: MediaQuery.of(context).size.width * 0.85,
-    child: CustomTextField(
-      controller: TextEditingController(),
-      hintText: 'Search your products',
-      keyboardType: TextInputType.text,
-      onChanged: controller.setSearchText,
-      errorText: null,
-      fillColor: AppColors.white,
-      borderRadius: 25,
-      hintStyle: AppTextStyle.largeHeader.copyWith(
-        color: AppColors.greyColor,
-        fontSize: 14,
-      ),
-      decoration: InputDecoration(
-        prefixIcon: Padding(
-          padding: const EdgeInsets.all(12),
-          child: SvgPicture.asset(
-            AppImages.searchbar,
-            height: 24,
-            width: 24,
-            color: AppColors.black,
-          ),
+            5.height,
+            ...List.generate(controller.products.length, (index) {
+              final product = controller.products[index];
+              return ProductCard(
+                deliveryDate: product["deliveryDate"],
+                productName: product["productName"],
+                rating: product["rating"],
+                hasReview: product["hasReview"],
+                productImage: product["img"],
+              );
+            }),
+          ],
         ),
-        border: InputBorder.none,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-      ),
-    ),
-  ),
-),
-
-          ...List.generate(controller.products.length, (index) {
-            final product = controller.products[index];
-            return ProductCard(
-              deliveryDate: product["deliveryDate"],
-              productName: product["productName"],
-              rating: product["rating"],
-              hasReview: product["hasReview"],
-              productImage: product["img"],
-            );
-          }),
-        ],
       ),
     );
   }

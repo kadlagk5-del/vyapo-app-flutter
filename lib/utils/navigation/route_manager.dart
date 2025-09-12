@@ -17,6 +17,7 @@ import 'package:vyapo_app/features/merchant_registration/select_store_category/v
 import 'package:vyapo_app/features/order/controller/order_bottom_controller.dart';
 import 'package:vyapo_app/features/order/order.dart';
 import 'package:vyapo_app/features/order/view/oreder_screen.dart';
+import 'package:vyapo_app/features/retail_home/Cards/controller/cart_controller.dart';
 import 'package:vyapo_app/features/retail_home/Cards/view/cart_screen.dart';
 import 'package:vyapo_app/features/retail_home/Wishlisted%20Produts/view/product_grid_screen.dart';
 
@@ -35,7 +36,7 @@ import '../constants/app_strings/local_storage_key_strings.dart';
 class AppRouter {
   static final GoRouter router = GoRouter(
     navigatorKey: LocalStorageKeyStrings.appNavKey,
-    initialLocation: AppRoutes.orderHistoryScreen,
+    initialLocation: AppRoutes.splash,
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -100,8 +101,16 @@ class AppRouter {
         },
       ),
       GoRoute(
-          path: AppRoutes.cartscreen,
-          builder: (context, state) => const CartScreen()),
+        path: AppRoutes.cartscreen,
+        builder: (context, state) {
+          if (!Get.isRegistered<BottomNavigationController>()) {
+            Get.lazyPut<BottomNavigationController>(
+                () => BottomNavigationController());
+          }
+          Get.lazyPut<CartController>(() => CartController());
+          return const CartScreen();
+        },
+      ),
       GoRoute(
           path: AppRoutes.productGridScreen,
           builder: (context, state) {
