@@ -66,10 +66,10 @@ class _CartScreenState extends State<CartScreen> {
           Container(
             color: AppColors.bottomBgColor,
             padding: const EdgeInsets.only(
-              top: 14,
+              top: 12,
               left: 16,
               right: 16,
-              bottom: 16,
+              bottom: 12,
             ),
             child: Row(
               children: [
@@ -77,7 +77,7 @@ class _CartScreenState extends State<CartScreen> {
                 Text(
                   AppStrings.mycarttext,
                   style: AppTextStyle.largeHeader.copyWith(
-                    fontSize: 20,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: AppColors.black,
                   ),
@@ -91,7 +91,7 @@ class _CartScreenState extends State<CartScreen> {
               color: AppColors.white,
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.black.withOpacity(0.3),
+                  color: AppColors.black.withOpacity(0.2),
                   blurRadius: 4,
                   spreadRadius: 0,
                   offset: const Offset(0, 4),
@@ -180,6 +180,7 @@ class _CartScreenState extends State<CartScreen> {
               ],
             ),
           ),
+          15.height,
           ...controller.products,
         ],
       ),

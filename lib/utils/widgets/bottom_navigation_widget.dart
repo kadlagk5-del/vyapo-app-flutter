@@ -29,6 +29,7 @@ class _BottomNavigationWidgetState extends State<BottomNavigationWidget> {
       id: BottomNavigationController.navIndexKey,
       builder: (controller) {
         return Container(
+          height: 60,
           decoration: BoxDecoration(
             color: AppColors.whiteColor,
             boxShadow: [
@@ -95,7 +96,7 @@ class _BottomNavigationWidgetState extends State<BottomNavigationWidget> {
     bool isSelected = controller.selectedIndex == index;
 
     return Container(
-      padding: const EdgeInsets.all(8),
+      padding: const EdgeInsets.all(0),
       decoration: BoxDecoration(
         color: isSelected
             ? AppColors.yellowColor.withOpacity(0.2)
