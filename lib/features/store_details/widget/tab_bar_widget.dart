@@ -55,6 +55,7 @@ class TabBarWidget extends StatelessWidget {
                   const Center(
                     child: Text(
                       AppStrings.productCommingSoonText,
+                      
                       style: TextStyle(fontSize: 18),
                     ),
                   ),
