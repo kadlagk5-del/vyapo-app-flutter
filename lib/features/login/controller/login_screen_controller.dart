@@ -1,12 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:vyapo_app/features/login/repository/login_repository.dart';
+import 'package:vyapo_app/utils/auth_storage_helper.dart';
+import 'package:vyapo_app/utils/constants/app_strings/local_storage_key_strings.dart';
 import 'package:vyapo_app/utils/constants/app_strings/regex_strings.dart';
+import 'package:vyapo_app/utils/navigation/app_routes.dart';
+import 'package:vyapo_app/utils/toast_services/toast_services.dart';
+import 'package:vyapo_app/utils/widgets/loader/show_loading_dialog.dart';
 
 class LoginController extends GetxController {
+  static const String uiKey = 'login_ui_key';
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
   bool isPasswordObscured = true;
+  bool isLoading = false;
 
   String? fieldError;
 
@@ -50,7 +59,7 @@ class LoginController extends GetxController {
       emailController.selection =
           TextSelection.fromPosition(TextPosition(offset: lower.length));
       fieldError = _getValidationMessage(lower);
-      update();
+      update([uiKey]);
       return;
     }
 
@@ -60,17 +69,17 @@ class LoginController extends GetxController {
       emailController.selection =
           TextSelection.fromPosition(TextPosition(offset: trimmed.length));
       fieldError = _getValidationMessage(trimmed);
-      update();
+      update([uiKey]);
       return;
     }
 
     fieldError = _getValidationMessage(lower);
-    update();
+    update([uiKey]);
   }
 
   void togglePasswordVisibility() {
     isPasswordObscured = !isPasswordObscured;
-    update();
+    update([uiKey]);
   }
 
   bool get isValidEmailEntered {
@@ -81,7 +90,57 @@ class LoginController extends GetxController {
   bool validateAndProceed() {
     final String? msg = _getValidationMessage(emailController.text);
     fieldError = msg;
-    update();
+    update([uiKey]);
     return msg == null;
+  }
+
+  Future<void> login() async {
+    if (!validateAndProceed()) return;
+    final String identifier = emailController.text.trim();
+
+    // Phone OTP flow
+    if (RegexStrings.onlyDigits.hasMatch(identifier) &&
+        identifier.length == 10) {
+      isLoading = true;
+      update([uiKey]);
+      showLoadingDialog();
+      try {
+        final repo = LoginRepository();
+        await repo.requestOtp(phone: identifier);
+        final navContext = LocalStorageKeyStrings.appNavKey.currentContext;
+        navContext?.push(AppRoutes.otpScreen, extra: {'phone': identifier});
+      } catch (e) {
+        ToastServices.error('OTP request failed');
+      } finally {
+        isLoading = false;
+        update([uiKey]);
+        hideLoadingDialog();
+      }
+      return;
+    }
+
+    // Email/password flow
+    final String password = passwordController.text.trim();
+    if (password.isEmpty) {
+      ToastServices.warning('Password is required');
+      return;
+    }
+
+    isLoading = true;
+    update([uiKey]);
+    showLoadingDialog();
+    try {
+      final repo = LoginRepository();
+      final resp = await repo.login(email: identifier, password: password);
+      await AuthStorageHelper.saveLoginResponse(resp);
+      final navContext = LocalStorageKeyStrings.appNavKey.currentContext;
+      navContext?.push(AppRoutes.retailHomeScreen);
+    } catch (e) {
+      ToastServices.error('Login failed');
+    } finally {
+      isLoading = false;
+      update([uiKey]);
+      hideLoadingDialog();
+    }
   }
 }

@@ -77,8 +77,9 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.otpScreen,
         builder: (context, state) {
-          Get.lazyPut<OtpController>(() => OtpController());
-          return const OtpScreen();
+          final extra = state.extra as Map<String, dynamic>?;
+          final String? phone = extra != null ? extra['phone'] as String? : null;
+          return OtpScreen(phone: phone);
         },
       ),
       GoRoute(
