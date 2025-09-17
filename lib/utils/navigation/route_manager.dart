@@ -27,6 +27,8 @@ import 'package:vyapo_app/features/retail_home/view/retail_home_screen.dart';
 import 'package:vyapo_app/features/splash/controller/splash_controller.dart';
 import 'package:vyapo_app/features/retail/controller/slider_controller.dart';
 import 'package:vyapo_app/features/retail/view/getstarted_screen.dart';
+import 'package:vyapo_app/features/store_details/controller/store_details_controller.dart';
+import 'package:vyapo_app/features/store_details/view/store_details_screen.dart';
 import 'package:vyapo_app/features/thank%20you/view/thank_you_screen.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import '../../features/login/controller/otp_controller.dart';
@@ -58,6 +60,17 @@ class AppRouter {
         builder: (context, state) {
           Get.lazyPut<LoginController>(() => LoginController());
           return LoginScreen();
+        },
+      ),
+      
+      GoRoute(
+        path: AppRoutes.storeDetailsScreen,
+        builder: (context, state) {
+          Get.lazyPut<BottomNavigationController>(
+              () => BottomNavigationController());
+               Get.lazyPut<StoreDetailsController>(
+              () => StoreDetailsController());
+          return const StoreDetailsScreen();
         },
       ),
       GoRoute(

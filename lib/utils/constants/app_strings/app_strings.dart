@@ -46,7 +46,7 @@ class AppStrings {
   static const String fromBestNearbySellers = "From Best Nearby Sellers";
   static const String atDiscountedPrices = "At Discounted Prices";
 
-  static const String connectText = "Connect, Grow, and Succeed in ";
+  static const String connectGrowText = "Connect, Grow, and Succeed in ";
   static const String smartText = "Smart Wholesale Effortlessly.";
 
   static const String ecommerceText = "Beautiful E-Commerce  for";
@@ -173,4 +173,17 @@ class AppStrings {
   static const String buytext = "BUY NOW";
   static const String wishlistext = "Your Wishlisted Products";
   static const String cottontext = "Cotton Summer T-Shirt";
+  //store details Strings
+  static const String connectText = "Connect";
+  static const String connectionsText = "678 Connections";
+  static const String contactUsText = "Contact Us";
+  static const String companyNameText = "Ambarish Textiles";
+  static const String locationText = "Paratwada";
+  static const String manufacturerText = 'Manufacturer';
+  static const String reviewsText = "Reviews";
+  static const String productCommingSoonText = "Products Coming Soon";
+  static const String addressText = "Address";
+  static const String locationDetailText = "Main Road Paratwada";
+  static const String contactDetailsText = "Contact Details";
+  static const String emailIdText = " Vikasbhatkule@gmail.com";
 }

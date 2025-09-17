@@ -28,5 +28,6 @@ class AppRoutes {
      static const String productGridScreen = "/product-grid-screen";
       static const String orderHistoryScreen = "/order-screen";
        static const String storelistScreen = "/store-listing-page";
+      static const String storeDetailsScreen='/store-details-screen';
 
 }
