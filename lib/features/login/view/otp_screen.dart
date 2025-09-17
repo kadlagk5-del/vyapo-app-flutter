@@ -12,7 +12,8 @@ import '../widget/custom_login_backgrout_widget.dart';
 import '../widget/custom_otp_text_field.dart';
 
 class OtpScreen extends StatelessWidget {
-  const OtpScreen({super.key});
+  const OtpScreen({super.key, this.phone});
+  final String? phone;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +23,7 @@ class OtpScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.whiteColor,
       body: GetBuilder<OtpController>(
-        init: OtpController(),
+        init: OtpController()..phone = phone,
         builder: (controller) {
           return CustomLoginBackground(
             child: Padding(
@@ -119,10 +120,7 @@ class OtpScreen extends StatelessWidget {
                           color: AppColors.blackColor,
                         ),
                         onPressed: () {
-                          bool isValid = controller.validateAndProceed();
-                          if (isValid) {
-                            context.push(AppRoutes.retailHomeScreen);
-                          }
+                          controller.validateAndProceed();
                         },
                         borderRadius: 12,
                         padding: EdgeInsets.symmetric(

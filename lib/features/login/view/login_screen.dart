@@ -41,6 +41,7 @@ class LoginScreen extends StatelessWidget {
               ),
               8.height,
               GetBuilder<LoginController>(
+                id: LoginController.uiKey,
                 builder: (ctrl) => CustomTextField(
                   controller: ctrl.emailController,
                   hintText: AppStrings.enterEmailOrMobile,
@@ -59,6 +60,7 @@ class LoginScreen extends StatelessWidget {
               ),
               12.height,
               GetBuilder<LoginController>(
+                id: LoginController.uiKey,
                 builder: (ctrl) {
                   if (!ctrl.isValidEmailEntered) return const SizedBox.shrink();
                   return CustomTextField(
@@ -97,11 +99,7 @@ class LoginScreen extends StatelessWidget {
                     fontSize: MediaQuery.of(context).size.width * 0.04,
                     color: AppColors.blackColor,
                   ),
-                  onPressed: () {
-                    if (controller.validateAndProceed()) {
-                      context.push(AppRoutes.otpScreen);
-                    }
-                  },
+                  onPressed: controller.login,
                   borderRadius: 12,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   fontSize: 18,

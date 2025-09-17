@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:vyapo_app/features/login/repository/login_repository.dart';
+import 'package:vyapo_app/utils/auth_storage_helper.dart';
+import 'package:vyapo_app/utils/constants/app_strings/local_storage_key_strings.dart';
+import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import 'package:vyapo_app/utils/toast_services/toast_services.dart';
+import 'package:vyapo_app/utils/widgets/loader/show_loading_dialog.dart';
 
 class OtpController extends GetxController {
   final focusNodes = List.generate(6, (_) => FocusNode());
   final textControllers = List.generate(6, (_) => TextEditingController());
   static const otpFieldKey = "otpField";
+  String? phone;
 
   final Set<int> invalidIndexes = {};
   final Set<int> focusedIndexes = {};
@@ -69,8 +76,28 @@ class OtpController extends GetxController {
     }
 
     String otp = getOtp();
-    print("OTP entered: $otp");
+    _verifyOtp(otp);
     return true;
+  }
+
+  Future<void> _verifyOtp(String otp) async {
+    if (phone == null || phone!.isEmpty) {
+      ToastServices.error('Phone number missing');
+      return;
+    }
+    try {
+      showLoadingDialog();
+      final repo = LoginRepository();
+      final resp = await repo.verifyOtp(phone: phone!, otp: otp);
+      await AuthStorageHelper.saveLoginResponse(resp);
+      final navContext = LocalStorageKeyStrings.appNavKey.currentContext;
+      navContext?.push(AppRoutes.retailHomeScreen);
+    } catch (e) {
+      ToastServices.error('OTP verification failed');
+    }
+    finally {
+      hideLoadingDialog();
+    }
   }
 
   @override
