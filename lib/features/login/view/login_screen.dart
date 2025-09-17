@@ -97,11 +97,7 @@ class LoginScreen extends StatelessWidget {
                     fontSize: MediaQuery.of(context).size.width * 0.04,
                     color: AppColors.blackColor,
                   ),
-                  onPressed: () {
-                    if (controller.validateAndProceed()) {
-                      context.push(AppRoutes.otpScreen);
-                    }
-                  },
+                  onPressed: controller.login,
                   borderRadius: 12,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   fontSize: 18,

@@ -1,12 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:vyapo_app/features/login/repository/login_repository.dart';
+import 'package:vyapo_app/utils/auth_storage_helper.dart';
+import 'package:vyapo_app/utils/constants/app_strings/local_storage_key_strings.dart';
 import 'package:vyapo_app/utils/constants/app_strings/regex_strings.dart';
+import 'package:vyapo_app/utils/dependency_locator.dart';
+import 'package:vyapo_app/utils/navigation/app_routes.dart';
+import 'package:vyapo_app/utils/networks/end_point.dart';
+import 'package:vyapo_app/utils/networks/network_service.dart';
 
 class LoginController extends GetxController {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
   bool isPasswordObscured = true;
+  bool isLoading = false;
 
   String? fieldError;
 
@@ -83,5 +92,54 @@ class LoginController extends GetxController {
     fieldError = msg;
     update();
     return msg == null;
+  }
+
+  Future<void> login() async {
+    if (!validateAndProceed()) return;
+    final String identifier = emailController.text.trim();
+
+    // Phone OTP flow
+    if (RegexStrings.onlyDigits.hasMatch(identifier) && identifier.length == 10) {
+      isLoading = true;
+      update();
+      try {
+        final repo = LoginRepository();
+        await repo.requestOtp(phone: identifier);
+        final context = LocalStorageKeyStrings.appNavKey.currentContext;
+        if (context != null) {
+          context.push(AppRoutes.otpScreen, extra: {'phone': identifier});
+        }
+      } catch (e) {
+        Get.snackbar('OTP Request Failed', e.toString());
+      } finally {
+        isLoading = false;
+        update();
+      }
+      return;
+    }
+
+    // Email/password flow
+    final String password = passwordController.text.trim();
+    if (password.isEmpty) {
+      Get.snackbar('Validation', 'Password is required');
+      return;
+    }
+
+    isLoading = true;
+    update();
+    try {
+      final repo = LoginRepository();
+      final resp = await repo.login(email: identifier, password: password);
+      await AuthStorageHelper.saveLoginResponse(resp);
+      final context = LocalStorageKeyStrings.appNavKey.currentContext;
+      if (context != null) {
+        context.go(AppRoutes.retailHomeScreen);
+      }
+    } catch (e) {
+      Get.snackbar('Login failed', e.toString());
+    } finally {
+      isLoading = false;
+      update();
+    }
   }
 }
