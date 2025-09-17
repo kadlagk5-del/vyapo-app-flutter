@@ -61,6 +61,7 @@ class _BottomNavigationWidgetState extends State<BottomNavigationWidget> {
                 context.push(AppRoutes.productGridScreen);
               } else {
                 controller.changeIndex(index, context);
+                context.push(AppRoutes.profileScreen);
               }
             },
             items: [

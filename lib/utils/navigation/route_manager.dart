@@ -27,10 +27,13 @@ import 'package:vyapo_app/features/retail_home/view/retail_home_screen.dart';
 import 'package:vyapo_app/features/splash/controller/splash_controller.dart';
 import 'package:vyapo_app/features/retail/controller/slider_controller.dart';
 import 'package:vyapo_app/features/retail/view/getstarted_screen.dart';
+import 'package:vyapo_app/features/store__list/controller/store_controller.dart';
 import 'package:vyapo_app/features/store_details/controller/store_details_controller.dart';
 import 'package:vyapo_app/features/store_details/view/store_details_screen.dart';
 import 'package:vyapo_app/features/thank%20you/view/thank_you_screen.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
+import '../../features/Profile/controller/profile_controller.dart';
+import '../../features/Profile/view/profile_screen.dart';
 import '../../features/login/controller/otp_controller.dart';
 import '../../features/splash/view/splash_screen.dart';
 import '../../features/store__list/view/store_listing_page.dart';
@@ -62,14 +65,12 @@ class AppRouter {
           return LoginScreen();
         },
       ),
-      
       GoRoute(
         path: AppRoutes.storeDetailsScreen,
         builder: (context, state) {
           Get.lazyPut<BottomNavigationController>(
               () => BottomNavigationController());
-               Get.lazyPut<StoreDetailsController>(
-              () => StoreDetailsController());
+          Get.lazyPut<StoreDetailsController>(() => StoreDetailsController());
           return const StoreDetailsScreen();
         },
       ),
@@ -180,6 +181,20 @@ class AppRouter {
           Get.lazyPut<BusinessDetailsController>(
               () => BusinessDetailsController());
           return const BusinessDetailsPage();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.storeDetailsScreen,
+        builder: (context, state) {
+          Get.lazyPut<StoreController>(() => StoreController());
+          return const StoreDetailsScreen();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.profileScreen,
+        builder: (context, state) {
+          Get.lazyPut<ProfileController>(() => ProfileController());
+          return ProfileScreen();
         },
       ),
     ],
