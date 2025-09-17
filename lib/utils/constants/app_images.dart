@@ -84,5 +84,6 @@ class AppImages {
   static const String wash6 = 'assets/images/wash6.png';
   static const String star = 'assets/images/star7.svg';
   static const String searchbar = 'assets/images/searchbar.svg';
-   static const String rightarrow = 'assets/images/right_arrow.svg';
+  static const String rightarrow = 'assets/images/right_arrow.svg';
+  static const String shirt = 'assets/images/shirt.png';
 }

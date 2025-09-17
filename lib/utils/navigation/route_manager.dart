@@ -31,6 +31,7 @@ import 'package:vyapo_app/features/thank%20you/view/thank_you_screen.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import '../../features/login/controller/otp_controller.dart';
 import '../../features/splash/view/splash_screen.dart';
+import '../../features/store__list/view/store_listing_page.dart';
 import '../constants/app_strings/local_storage_key_strings.dart';
 
 class AppRouter {
@@ -93,6 +94,9 @@ class AppRouter {
       GoRoute(
           path: AppRoutes.wholesaleWelcomeScreen,
           builder: (context, state) => const WholesaleWelcomeScreen()),
+      GoRoute(
+          path: AppRoutes.storelistScreen,
+          builder: (context, state) => const StoreListingPage()),
       GoRoute(
         path: AppRoutes.orderHistoryScreen,
         builder: (context, state) {

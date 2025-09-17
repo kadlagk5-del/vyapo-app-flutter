@@ -7,8 +7,7 @@ class CartController {
   final List<ProductCard> products = const [
     ProductCard(
       productName: "Barbos Men's Linen Shirt",
-      imageUrl:
-          "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400",
+      imageUrl: "assets/images/shirt.png",
       availableColors: [
         AppColors.white,
         AppColors.black,
@@ -26,9 +25,8 @@ class CartController {
       totalPieces: 24,
     ),
     ProductCard(
-      productName:  AppStrings.cottontext,
-      imageUrl:
-          "https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?w=400",
+      productName: AppStrings.cottontext,
+      imageUrl: "assets/images/shirt.png",
       availableColors: [
         AppColors.white,
         AppColors.black,
@@ -47,8 +45,7 @@ class CartController {
     ),
     ProductCard(
       productName: "Casual Jeans",
-      imageUrl:
-          "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400",
+      imageUrl: "assets/images/shirt.png",
       availableColors: [
         AppColors.white,
         AppColors.black,
@@ -66,9 +63,8 @@ class CartController {
       totalPieces: 15,
     ),
     ProductCard(
-      productName: "Sneakers",
-      imageUrl:
-          "https://images.unsplash.com/photo-1528701800489-20be3c0e49c9?w=400",
+      productName: "Casual Jeans",
+      imageUrl: "assets/images/shirt.png",
       availableColors: [
         AppColors.white,
         AppColors.black,
@@ -79,11 +75,49 @@ class CartController {
         AppColors.avatarColor,
       ],
       availableSizes: ['M', 'L', 'XL', 'XXL'],
-      rating: 4.8,
-      reviewCount: 3050,
-      price: 4500,
+      rating: 4.2,
+      reviewCount: 1021,
+      price: 2200,
       quantity: 1,
-      totalPieces: 8,
+      totalPieces: 15,
+    ),
+    ProductCard(
+      productName: "Casual Jeans",
+      imageUrl: "assets/images/shirt.png",
+      availableColors: [
+        AppColors.white,
+        AppColors.black,
+        AppColors.greyColor,
+        AppColors.alreadyaccount,
+        AppColors.redColor,
+        AppColors.greenColor,
+        AppColors.avatarColor,
+      ],
+      availableSizes: ['M', 'L', 'XL', 'XXL'],
+      rating: 4.2,
+      reviewCount: 1021,
+      price: 2200,
+      quantity: 1,
+      totalPieces: 15,
+    ),
+    ProductCard(
+      productName: "Casual Jeans",
+      imageUrl: "assets/images/shirt.png",
+      availableColors: [
+        AppColors.white,
+        AppColors.black,
+        AppColors.greyColor,
+        AppColors.alreadyaccount,
+        AppColors.redColor,
+        AppColors.greenColor,
+        AppColors.avatarColor,
+      ],
+      availableSizes: ['M', 'L', 'XL', 'XXL'],
+      rating: 4.2,
+      reviewCount: 1021,
+      price: 2200,
+      quantity: 1,
+      totalPieces: 15,
     ),
   ];
 }
