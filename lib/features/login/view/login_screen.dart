@@ -57,6 +57,35 @@ class LoginScreen extends StatelessWidget {
                   decoration: const InputDecoration(),
                 ),
               ),
+              12.height,
+              GetBuilder<LoginController>(
+                builder: (ctrl) {
+                  if (!ctrl.isValidEmailEntered) return const SizedBox.shrink();
+                  return CustomTextField(
+                    controller: ctrl.passwordController,
+                    hintText: AppStrings.passwordText,
+                    obscureText: ctrl.isPasswordObscured,
+                    onChanged: (_) {},
+                    fillColor: AppColors.textFormFieldColor,
+                    borderRadius: 10,
+                    cursorColor: AppColors.customBrown,
+                    hintStyle: AppTextStyle.mediumHeader.copyWith(
+                      fontSize: 14,
+                      color: AppColors.customBrown,
+                    ),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        ctrl.isPasswordObscured
+                            ? Icons.visibility_off
+                            : Icons.visibility,
+                        color: AppColors.customBrown,
+                      ),
+                      onPressed: ctrl.togglePasswordVisibility,
+                    ),
+                    decoration: const InputDecoration(),
+                  );
+                },
+              ),
               const Spacer(flex: 2),
               SizedBox(
                 width: double.infinity,

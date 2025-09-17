@@ -4,6 +4,9 @@ import 'package:vyapo_app/utils/constants/app_strings/regex_strings.dart';
 
 class LoginController extends GetxController {
   final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+
+  bool isPasswordObscured = true;
 
   String? fieldError;
 
@@ -63,6 +66,16 @@ class LoginController extends GetxController {
 
     fieldError = _getValidationMessage(lower);
     update();
+  }
+
+  void togglePasswordVisibility() {
+    isPasswordObscured = !isPasswordObscured;
+    update();
+  }
+
+  bool get isValidEmailEntered {
+    final String input = emailController.text.trim();
+    return input.contains('@') && _getValidationMessage(input) == null;
   }
 
   bool validateAndProceed() {
