@@ -6,6 +6,7 @@ import 'package:vyapo_app/utils/auth_storage_helper.dart';
 import 'package:vyapo_app/utils/constants/app_strings/local_storage_key_strings.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import 'package:vyapo_app/utils/toast_services/toast_services.dart';
+import 'package:vyapo_app/utils/widgets/loader/show_loading_dialog.dart';
 
 class OtpController extends GetxController {
   final focusNodes = List.generate(6, (_) => FocusNode());
@@ -85,15 +86,17 @@ class OtpController extends GetxController {
       return;
     }
     try {
+      showLoadingDialog();
       final repo = LoginRepository();
       final resp = await repo.verifyOtp(phone: phone!, otp: otp);
       await AuthStorageHelper.saveLoginResponse(resp);
-      final context = LocalStorageKeyStrings.appNavKey.currentContext;
-      if (context != null) {
-        context.go(AppRoutes.retailHomeScreen);
-      }
+      final navContext = LocalStorageKeyStrings.appNavKey.currentContext;
+      navContext?.push(AppRoutes.retailHomeScreen);
     } catch (e) {
       ToastServices.error('OTP verification failed');
+    }
+    finally {
+      hideLoadingDialog();
     }
   }
 

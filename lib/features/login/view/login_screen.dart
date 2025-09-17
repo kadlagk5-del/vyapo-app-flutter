@@ -41,6 +41,7 @@ class LoginScreen extends StatelessWidget {
               ),
               8.height,
               GetBuilder<LoginController>(
+                id: LoginController.uiKey,
                 builder: (ctrl) => CustomTextField(
                   controller: ctrl.emailController,
                   hintText: AppStrings.enterEmailOrMobile,
@@ -59,6 +60,7 @@ class LoginScreen extends StatelessWidget {
               ),
               12.height,
               GetBuilder<LoginController>(
+                id: LoginController.uiKey,
                 builder: (ctrl) {
                   if (!ctrl.isValidEmailEntered) return const SizedBox.shrink();
                   return CustomTextField(

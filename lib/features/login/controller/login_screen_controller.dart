@@ -5,12 +5,12 @@ import 'package:vyapo_app/features/login/repository/login_repository.dart';
 import 'package:vyapo_app/utils/auth_storage_helper.dart';
 import 'package:vyapo_app/utils/constants/app_strings/local_storage_key_strings.dart';
 import 'package:vyapo_app/utils/constants/app_strings/regex_strings.dart';
-import 'package:vyapo_app/utils/dependency_locator.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
-import 'package:vyapo_app/utils/networks/end_point.dart';
-import 'package:vyapo_app/utils/networks/network_service.dart';
+import 'package:vyapo_app/utils/toast_services/toast_services.dart';
+import 'package:vyapo_app/utils/widgets/loader/show_loading_dialog.dart';
 
 class LoginController extends GetxController {
+  static const String uiKey = 'login_ui_key';
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
@@ -59,7 +59,7 @@ class LoginController extends GetxController {
       emailController.selection =
           TextSelection.fromPosition(TextPosition(offset: lower.length));
       fieldError = _getValidationMessage(lower);
-      update();
+      update([uiKey]);
       return;
     }
 
@@ -69,17 +69,17 @@ class LoginController extends GetxController {
       emailController.selection =
           TextSelection.fromPosition(TextPosition(offset: trimmed.length));
       fieldError = _getValidationMessage(trimmed);
-      update();
+      update([uiKey]);
       return;
     }
 
     fieldError = _getValidationMessage(lower);
-    update();
+    update([uiKey]);
   }
 
   void togglePasswordVisibility() {
     isPasswordObscured = !isPasswordObscured;
-    update();
+    update([uiKey]);
   }
 
   bool get isValidEmailEntered {
@@ -90,7 +90,7 @@ class LoginController extends GetxController {
   bool validateAndProceed() {
     final String? msg = _getValidationMessage(emailController.text);
     fieldError = msg;
-    update();
+    update([uiKey]);
     return msg == null;
   }
 
@@ -99,21 +99,22 @@ class LoginController extends GetxController {
     final String identifier = emailController.text.trim();
 
     // Phone OTP flow
-    if (RegexStrings.onlyDigits.hasMatch(identifier) && identifier.length == 10) {
+    if (RegexStrings.onlyDigits.hasMatch(identifier) &&
+        identifier.length == 10) {
       isLoading = true;
-      update();
+      update([uiKey]);
+      showLoadingDialog();
       try {
         final repo = LoginRepository();
         await repo.requestOtp(phone: identifier);
-        final context = LocalStorageKeyStrings.appNavKey.currentContext;
-        if (context != null) {
-          context.push(AppRoutes.otpScreen, extra: {'phone': identifier});
-        }
+        final navContext = LocalStorageKeyStrings.appNavKey.currentContext;
+        navContext?.push(AppRoutes.otpScreen, extra: {'phone': identifier});
       } catch (e) {
-        Get.snackbar('OTP Request Failed', e.toString());
+        ToastServices.error('OTP request failed');
       } finally {
         isLoading = false;
-        update();
+        update([uiKey]);
+        hideLoadingDialog();
       }
       return;
     }
@@ -121,25 +122,25 @@ class LoginController extends GetxController {
     // Email/password flow
     final String password = passwordController.text.trim();
     if (password.isEmpty) {
-      Get.snackbar('Validation', 'Password is required');
+      ToastServices.warning('Password is required');
       return;
     }
 
     isLoading = true;
-    update();
+    update([uiKey]);
+    showLoadingDialog();
     try {
       final repo = LoginRepository();
       final resp = await repo.login(email: identifier, password: password);
       await AuthStorageHelper.saveLoginResponse(resp);
-      final context = LocalStorageKeyStrings.appNavKey.currentContext;
-      if (context != null) {
-        context.go(AppRoutes.retailHomeScreen);
-      }
+      final navContext = LocalStorageKeyStrings.appNavKey.currentContext;
+      navContext?.push(AppRoutes.retailHomeScreen);
     } catch (e) {
-      Get.snackbar('Login failed', e.toString());
+      ToastServices.error('Login failed');
     } finally {
       isLoading = false;
-      update();
+      update([uiKey]);
+      hideLoadingDialog();
     }
   }
 }
