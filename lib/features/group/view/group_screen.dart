@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vyapo_app/features/group/controller/group_controller.dart';
-import 'package:vyapo_app/features/group/widget/group_screen_widget.dart';
+
 import '../../../utils/constants/app_colors.dart';
+import '../../../utils/extension/sized_box_extension.dart';
+import '../widget/group_screen_header_widget.dart';
+import '../widget/organization_lists_widget.dart';
 
 class GroupScreen extends StatelessWidget {
   GroupScreen({super.key});
@@ -10,11 +13,20 @@ class GroupScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    controller.fetchGroupModel(); 
+    controller.fetchGroupModel();
 
     return Scaffold(
-      backgroundColor: AppColors.white,
-      body: GroupScreenWidget(),
+      backgroundColor: const Color.fromARGB(58, 219, 219, 219),
+      body: Column(
+        children: [
+          30.height,
+          GroupScreenHeader(controller: controller),
+          20.height,
+          Expanded(
+            child: OrganizationList(controller: controller),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -24,13 +24,18 @@ class GroupController extends GetxController {
       isLoading = true;
       errorMessage = "";
       update([organizationListId]);
+
       final box = GetStorage();
       final clientId = box.read(LocalStorageKeyStrings.clientId) ?? "";
-      final response = await _repo.groupModelRepo(
-        clientId: clientId,
-      );
 
-      if (response != null) {
+      final response = await _repo.groupModelRepo(clientId: clientId);
+
+      if (response == null || response.clients.isEmpty) {
+        groupModelResponse = null;
+        tags.clear();
+        tagAndId.clear();
+        errorMessage = "No organizations found";
+      } else {
         groupModelResponse = response;
 
         tags.clear();
@@ -44,10 +49,12 @@ class GroupController extends GetxController {
             }
           }
         }
-      } else {
-        errorMessage = "No data found";
+        errorMessage = "";
       }
     } catch (e) {
+      groupModelResponse = null;
+      tags.clear();
+      tagAndId.clear();
       errorMessage = "Error fetching data: $e";
     } finally {
       isLoading = false;

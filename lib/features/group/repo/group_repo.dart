@@ -19,9 +19,8 @@ class GroupRepo {
         EndPoint.groupScreenUrl,
         baseUrl: EndPoint.appBaseUrl,
         queryParameters: {
-          "client_id": clientId, 
+          "client_id": clientId,
         },
-        
       );
       return GroupModel.fromJson(response);
     } catch (e) {

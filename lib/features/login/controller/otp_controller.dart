@@ -91,7 +91,7 @@ class OtpController extends GetxController {
       final resp = await repo.verifyOtp(phone: phone!, otp: otp);
       await AuthStorageHelper.saveLoginResponse(resp);
       final navContext = LocalStorageKeyStrings.appNavKey.currentContext;
-      navContext?.push(AppRoutes.retailHomeScreen);
+      navContext?.push(AppRoutes.groupScreen);
     } catch (e) {
       ToastServices.error('OTP verification failed');
     }
