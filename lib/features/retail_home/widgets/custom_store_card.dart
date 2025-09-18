@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vyapo_app/features/retail_home/controller/rating_controller.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
+import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
 
@@ -65,7 +67,6 @@ class CustomStoreCard extends StatelessWidget {
                 ),
               ),
             ),
-
             Padding(
               padding: EdgeInsets.symmetric(horizontal: size.width * 0.025),
               child: Text(
@@ -76,7 +77,6 @@ class CustomStoreCard extends StatelessWidget {
                 ),
               ),
             ),
-
             Padding(
               padding: EdgeInsets.only(
                 left: size.width * 0.025,
@@ -109,7 +109,6 @@ class CustomStoreCard extends StatelessWidget {
                 ],
               ),
             ),
-
             Padding(
               padding: EdgeInsets.only(
                 left: size.width * 0.025,
@@ -123,9 +122,7 @@ class CustomStoreCard extends StatelessWidget {
                 ),
               ),
             ),
-
             const Spacer(),
-
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: size.width * 0.025,
@@ -139,7 +136,9 @@ class CustomStoreCard extends StatelessWidget {
                     width: size.width * 0.25,
                     child: PrimaryElevatedButton(
                       label: "View",
-                      onPressed: onViewPressed,
+                      onPressed: () {
+                        context.push(AppRoutes.storeDetailsScreen);
+                      },
                       buttonColor: AppColors.darkOrangeColor,
                       textColor: AppColors.whiteColor,
                       borderRadius: size.width * 0.03,
