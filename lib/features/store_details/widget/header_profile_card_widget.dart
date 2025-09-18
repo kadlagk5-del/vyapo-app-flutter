@@ -51,6 +51,7 @@ class ProfileCard extends StatelessWidget {
                 top: 15,
                 left: 10,
                 child: SvgPicture.asset(AppImages.circularBackArrowIcon)),
+                
             Positioned(
               top: 120,
               left: 20,
