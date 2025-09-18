@@ -14,6 +14,7 @@ class EndPoint {
   static const String loginUrl = '/auth/api/auth/login';
   static const String groupUrl = '/auth/api/clients';
   static const String getDeviceUrl = '/auth/api/clients/';
+  static const String groupScreenUrl='/auth/api/clients';
   static const String saveFirebaseToken = '/auth/api/firebase-tokens';
   static  String transactionUrl='http://$transactionBaseUrl/transactions_by_filter';
   static  String transactionBalenceApi= 'http://$transactionBaseUrl/balance';

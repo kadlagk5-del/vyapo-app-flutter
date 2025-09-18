@@ -121,7 +121,7 @@ class OtpScreen extends StatelessWidget {
                         onPressed: () {
                           bool isValid = controller.validateAndProceed();
                           if (isValid) {
-                            context.push(AppRoutes.retailHomeScreen);
+                            context.push(AppRoutes.groupScreen);
                           }
                         },
                         borderRadius: 12,
