@@ -41,6 +41,7 @@ class LoginScreen extends StatelessWidget {
               ),
               8.height,
               GetBuilder<LoginController>(
+                id: LoginController.uiKey,
                 builder: (ctrl) => CustomTextField(
                   controller: ctrl.emailController,
                   hintText: AppStrings.enterEmailOrMobile,
@@ -57,6 +58,36 @@ class LoginScreen extends StatelessWidget {
                   decoration: const InputDecoration(),
                 ),
               ),
+              12.height,
+              GetBuilder<LoginController>(
+                id: LoginController.uiKey,
+                builder: (ctrl) {
+                  if (!ctrl.isValidEmailEntered) return const SizedBox.shrink();
+                  return CustomTextField(
+                    controller: ctrl.passwordController,
+                    hintText: AppStrings.passwordText,
+                    obscureText: ctrl.isPasswordObscured,
+                    onChanged: (_) {},
+                    fillColor: AppColors.textFormFieldColor,
+                    borderRadius: 10,
+                    cursorColor: AppColors.customBrown,
+                    hintStyle: AppTextStyle.mediumHeader.copyWith(
+                      fontSize: 14,
+                      color: AppColors.customBrown,
+                    ),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        ctrl.isPasswordObscured
+                            ? Icons.visibility_off
+                            : Icons.visibility,
+                        color: AppColors.customBrown,
+                      ),
+                      onPressed: ctrl.togglePasswordVisibility,
+                    ),
+                    decoration: const InputDecoration(),
+                  );
+                },
+              ),
               const Spacer(flex: 2),
               SizedBox(
                 width: double.infinity,
@@ -68,11 +99,7 @@ class LoginScreen extends StatelessWidget {
                     fontSize: MediaQuery.of(context).size.width * 0.04,
                     color: AppColors.blackColor,
                   ),
-                  onPressed: () {
-                    if (controller.validateAndProceed()) {
-                      context.push(AppRoutes.otpScreen);
-                    }
-                  },
+                  onPressed: controller.login,
                   borderRadius: 12,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   fontSize: 18,

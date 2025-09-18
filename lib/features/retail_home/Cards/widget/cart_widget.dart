@@ -5,7 +5,6 @@ import 'package:vyapo_app/utils/constants/app_images.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
-import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
 
 class ProductCard extends StatelessWidget {
   final String productName;
@@ -54,7 +53,7 @@ class ProductCard extends StatelessWidget {
                       height: 100,
                       decoration: BoxDecoration(
                         image: DecorationImage(
-                          image: NetworkImage(imageUrl),
+                          image: AssetImage(imageUrl),
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -75,11 +74,14 @@ class ProductCard extends StatelessWidget {
                           8.height,
                           Row(
                             children: [
-                              Text(AppStrings.colortext,
-                                  style: AppTextStyle.smallHeader.copyWith(
-                                      color: AppColors.sizetext,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600)),
+                              Text(
+                                AppStrings.colortext,
+                                style: AppTextStyle.smallHeader.copyWith(
+                                  color: AppColors.sizetext,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                               ...availableColors.map((color) => Container(
                                     margin: const EdgeInsets.only(right: 4),
                                     width: 15,
@@ -100,9 +102,12 @@ class ProductCard extends StatelessWidget {
                             children: [
                               Text(AppStrings.sizetext,
                                   style: AppTextStyle.mediumNormalText),
-                              Text(availableSizes.join(', '),
-                                  style: AppTextStyle.mediumHeader
-                                      .copyWith(color: AppColors.sizetext)),
+                              Text(
+                                availableSizes.join(', '),
+                                style: AppTextStyle.mediumHeader.copyWith(
+                                  color: AppColors.sizetext,
+                                ),
+                              ),
                             ],
                           ),
                           8.height,
@@ -121,14 +126,14 @@ class ProductCard extends StatelessWidget {
                               Text(
                                 rating.toString(),
                                 style: AppTextStyle.mediumHeader.copyWith(
-                                  fontSize: 12,
+                                  fontSize: 9,
                                   color: AppColors.black,
                                 ),
                               ),
                               Text(
                                 ' ($reviewCount)',
                                 style: AppTextStyle.mediumHeader.copyWith(
-                                  fontSize: 12,
+                                  fontSize: 9,
                                   color: AppColors.black,
                                 ),
                               ),
@@ -171,7 +176,7 @@ class ProductCard extends StatelessWidget {
                                       .copyWith(fontSize: 12),
                                 ),
                               );
-                            }),
+                            }).toList(),
                             onChanged: (val) {},
                             underline: const SizedBox.shrink(),
                             icon: SvgPicture.asset(
@@ -186,11 +191,14 @@ class ProductCard extends StatelessWidget {
                     ),
                     30.width,
                     Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(AppStrings.fullsettext,
-                            style: AppTextStyle.smallNormalText.copyWith(
-                                color: AppColors.radioText, fontSize: 14)),
+                        Text(
+                          AppStrings.fullsettext,
+                          style: AppTextStyle.smallNormalText.copyWith(
+                            color: AppColors.radioText,
+                            fontSize: 14,
+                          ),
+                        ),
                         10.width,
                         Text(
                           '₹$price',
@@ -204,7 +212,7 @@ class ProductCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                5.height,
+                2.height,
                 Text(
                   'Pieces: $totalPieces',
                   style: AppTextStyle.mediumNormalText.copyWith(
@@ -216,6 +224,7 @@ class ProductCard extends StatelessWidget {
             ),
           ),
           Container(
+            height: 48,
             decoration: const BoxDecoration(
               border: Border(
                 top: BorderSide(color: AppColors.radioText, width: 0.3),
@@ -223,94 +232,22 @@ class ProductCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Expanded(
-                  child: PrimaryElevatedButton(
-                    buttonColor: AppColors.bottomBgColor,
-                    textColor: AppColors.black,
-                    borderRadius: 0,
-                    padding: EdgeInsets.zero,
-                    onPressed: () {},
-                    label: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SvgPicture.asset(
-                          AppImages.removeIcon,
-                          height: 16,
-                          width: 16,
-                        ),
-                        6.width,
-                        Text(
-                          AppStrings.removetext,
-                          style: AppTextStyle.mediumHeader.copyWith(
-                            fontSize: 14,
-                            color: AppColors.black,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                _buildActionItem(
+                  icon: AppImages.removeIcon,
+                  text: AppStrings.removetext,
+                  onTap: () {},
                 ),
-                Container(width: 0.3, height: 48, color: AppColors.radioText),
-                Expanded(
-                  child: PrimaryElevatedButton(
-                    buttonColor: AppColors.bottomBgColor,
-                    textColor: AppColors.black,
-                    borderRadius: 0,
-                    padding: EdgeInsets.zero,
-                    onPressed: () {},
-                    label: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SvgPicture.asset(
-                          AppImages.savekIcon,
-                          height: 16,
-                          width: 16,
-                        ),
-                        6.width,
-                        Text(
-                          AppStrings.savelatertext,
-                          style: AppTextStyle.smallNormalText.copyWith(
-                            fontSize: 14,
-                            color: AppColors.black,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                _divider(),
+                _buildActionItem(
+                  icon: AppImages.savekIcon,
+                  text: AppStrings.savelatertext,
+                  onTap: () {},
                 ),
-                Container(width: 0.3, height: 48, color: AppColors.radioText),
-                Expanded(
-                  child: PrimaryElevatedButton(
-                    buttonColor: AppColors.bottomBgColor,
-                    textColor: AppColors.black,
-                    borderRadius: 0,
-                    padding: EdgeInsets.zero,
-                    onPressed: () {},
-                    label: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SvgPicture.asset(
-                          AppImages.boxIcon,
-                          height: 16,
-                          width: 16,
-                        ),
-                        6.width,
-                        Text(
-                          AppStrings.buynowtext,
-                          style: AppTextStyle.smallNormalText.copyWith(
-                            fontSize: 14,
-                            color: AppColors.black,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                _divider(),
+                _buildActionItem(
+                  icon: AppImages.boxIcon,
+                  text: AppStrings.buynowtext,
+                  onTap: () {},
                 ),
               ],
             ),
@@ -318,5 +255,39 @@ class ProductCard extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Widget _buildActionItem({
+    required String icon,
+    required String text,
+    required VoidCallback onTap,
+  }) {
+    return Expanded(
+      child: InkWell(
+        onTap: onTap,
+        child: Center(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SvgPicture.asset(icon, height: 12, width: 12 ),
+              6.width,
+              Text(
+                text,
+                style: AppTextStyle.smallNormalText.copyWith(
+                  fontSize: 14,
+                  color: AppColors.black,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _divider() {
+    return Container(
+        width: 0.3, height: double.infinity, color: AppColors.radioText);
   }
 }

@@ -19,7 +19,7 @@ class GroupRepo {
         EndPoint.groupScreenUrl,
         baseUrl: EndPoint.appBaseUrl,
         queryParameters: {
-          "client_id": clientId, // 🔹 pass client id
+          "client_id": clientId, 
         },
         
       );
