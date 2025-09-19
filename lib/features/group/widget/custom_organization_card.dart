@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../utils/constants/app_colors.dart';
+import '../../../utils/constants/app_strings/local_storage_key_strings.dart';
 import '../../../utils/extension/sized_box_extension.dart';
+import '../../../utils/navigation/app_routes.dart';
 import '../../../utils/themes/app_text_style.dart';
 
 class OrganizationCard extends StatelessWidget {
@@ -18,7 +21,10 @@ class OrganizationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: () {
+        LocalStorageKeyStrings.appNavKey.currentContext
+            ?.push(AppRoutes.retailHomeScreen);
+      },
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 5),
         child: Container(
