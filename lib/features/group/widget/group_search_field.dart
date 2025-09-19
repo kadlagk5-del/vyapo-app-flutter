@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:vyapo_app/features/group/controller/group_controller.dart';
 import '../../../utils/constants/app_colors.dart';
 import '../../../utils/themes/app_text_style.dart';
 
 class GroupSearchField extends StatelessWidget {
-  final GroupController controller;
-  const GroupSearchField({super.key, required this.controller});
-
+   GroupSearchField({super.key});
+final GroupController controller = Get.find<GroupController>();
   @override
   Widget build(BuildContext context) {
+    
+
     return Container(
       decoration: BoxDecoration(
         color: AppColors.contentColor,

@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vyapo_app/features/group/controller/group_controller.dart';
 
-
 import 'custom_organization_card.dart';
 
 class OrganizationList extends StatelessWidget {
-  final GroupController controller;
-  const OrganizationList({super.key, required this.controller});
-
+  OrganizationList({
+    super.key,
+  });
+  final GroupController controller = Get.find<GroupController>();
   @override
   Widget build(BuildContext context) {
     return GetBuilder<GroupController>(
@@ -54,7 +54,8 @@ class OrganizationList extends StatelessWidget {
             return Column(
               children: orgs.map((org) {
                 return OrganizationCard(
-                  org: org,
+                  title: org.orgnName,
+                  subtitle: org.address,
                   onTap: () => controller.selectClient(clientId: org.id),
                 );
               }).toList(),

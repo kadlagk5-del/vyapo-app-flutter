@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:vyapo_app/features/group/controller/group_controller.dart';
-
 import '../../../utils/extension/sized_box_extension.dart';
 import '../../../utils/themes/app_text_style.dart';
 import 'group_search_field.dart';
 
 class GroupScreenHeader extends StatelessWidget {
-  final GroupController controller;
-  const GroupScreenHeader({super.key, required this.controller});
+  const GroupScreenHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +31,7 @@ class GroupScreenHeader extends StatelessWidget {
             ),
           ),
           20.height,
-          GroupSearchField(controller: controller),
+           GroupSearchField(), 
         ],
       ),
     );

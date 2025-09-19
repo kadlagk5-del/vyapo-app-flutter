@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vyapo_app/features/group/controller/group_controller.dart';
 
-import '../../../utils/constants/app_colors.dart';
 import '../../../utils/extension/sized_box_extension.dart';
 import '../widget/group_screen_header_widget.dart';
 import '../widget/organization_lists_widget.dart';
@@ -20,10 +19,10 @@ class GroupScreen extends StatelessWidget {
       body: Column(
         children: [
           30.height,
-          GroupScreenHeader(controller: controller),
+          const GroupScreenHeader(),
           20.height,
           Expanded(
-            child: OrganizationList(controller: controller),
+            child: OrganizationList(),
           ),
         ],
       ),
