@@ -134,7 +134,7 @@ class LoginController extends GetxController {
       final resp = await repo.login(email: identifier, password: password);
       await AuthStorageHelper.saveLoginResponse(resp);
       final navContext = LocalStorageKeyStrings.appNavKey.currentContext;
-      navContext?.push(AppRoutes.retailHomeScreen);
+      navContext?.push(AppRoutes.groupScreen);
     } catch (e) {
       ToastServices.error('Login failed');
     } finally {

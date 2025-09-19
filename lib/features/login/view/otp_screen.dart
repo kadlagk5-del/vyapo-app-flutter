@@ -120,6 +120,10 @@ class OtpScreen extends StatelessWidget {
                           color: AppColors.blackColor,
                         ),
                         onPressed: () {
+                          bool isValid = controller.validateAndProceed();
+                          if (isValid) {
+                            context.push(AppRoutes.groupScreen);
+                          }
                           controller.validateAndProceed();
                         },
                         borderRadius: 12,

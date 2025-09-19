@@ -22,7 +22,7 @@ class NetworkService {
   void updateAuthToken(String token) {
     _dio.options.headers[HttpHeaders.authorizationHeader] = 'Bearer $token';
   }
-  
+
   BaseOptions _getOptions() => BaseOptions(
         headers: _getHeaders(),
         connectTimeout: const Duration(seconds: 60),
@@ -36,11 +36,12 @@ class NetworkService {
       HttpHeaders.userAgentHeader: 'dio',
     };
 
-    String accessToken = GetStorage().read(LocalStorageKeyStrings.authToken) ?? '';
+    String accessToken =
+        GetStorage().read(LocalStorageKeyStrings.authToken) ?? '';
 
     if (accessToken.isNotEmpty) {
       headers[HttpHeaders.authorizationHeader] = 'Bearer $accessToken';
-    } 
+    }
 
     return headers;
   }
@@ -52,7 +53,7 @@ class NetworkService {
     bool unauthorizedFallback = false,
   }) async {
     final dioInstance = _createDioInstance(unauthorizedFallback);
-    
+
     Uri endpoint = Uri.https(baseUrl ?? _baseUrl, url, queryParameters);
     Uri.decodeQueryComponent(endpoint.toString());
     Response response = await dioInstance.getUri(endpoint);
@@ -66,7 +67,7 @@ class NetworkService {
     bool unauthorizedFallback = false,
   }) async {
     final dioInstance = _createDioInstance(unauthorizedFallback);
-    
+
     Uri endpoint = Uri.https(
       baseUrl ?? _baseUrl,
       url,
@@ -96,18 +97,17 @@ class NetworkService {
         receiveTimeout: const Duration(seconds: 60),
         sendTimeout: const Duration(seconds: 60),
       ));
-      
+
       if (!unauthorizedFallback) {
         uploadDio.interceptors.add(appInterceptor);
       }
-      
+
       uploadDio.interceptors.add(
         InterceptorsWrapper(
           onRequest: (options, handler) {
             if (options.data is FormData) {
-            } else {
-            }
-            
+            } else {}
+
             handler.next(options);
           },
           onResponse: (response, handler) {
@@ -118,33 +118,35 @@ class NetworkService {
           },
         ),
       );
-      
+
       final file = File(filePath);
       if (!file.existsSync()) {
         throw Exception("File does not exist");
       }
-      String accessToken = GetStorage().read(LocalStorageKeyStrings.authToken) ?? '';
+      String accessToken =
+          GetStorage().read(LocalStorageKeyStrings.authToken) ?? '';
       if (accessToken.isEmpty) {
         throw Exception("Access token not found");
       }
       final fileName = file.path.split('/').last;
       final contentType = fileName.getContentType();
-      
+
       final formData = FormData.fromMap({
         'file': await MultipartFile.fromFile(
-          filePath, 
+          filePath,
           filename: fileName,
           contentType: http_parser.MediaType.parse(contentType),
         ),
       });
       if (extraBody != null) {
         formData.fields.addAll(
-          extraBody.entries.map((entry) => MapEntry(entry.key, entry.value.toString())),
+          extraBody.entries
+              .map((entry) => MapEntry(entry.key, entry.value.toString())),
         );
       }
 
       Response response = await uploadDio.post(
-        url, 
+        url,
         data: formData,
         options: Options(
           headers: {
@@ -154,13 +156,13 @@ class NetworkService {
           },
           validateStatus: (status) => status != null && status < 500,
         ),
-        onSendProgress: onProgress != null 
-          ? (sent, total) {
-              if (total > 0) {
-                onProgress(sent / total);
+        onSendProgress: onProgress != null
+            ? (sent, total) {
+                if (total > 0) {
+                  onProgress(sent / total);
+                }
               }
-            }
-          : null,
+            : null,
       );
 
       if (response.data?.isNotEmpty ?? false) {
@@ -184,7 +186,7 @@ class NetworkService {
     bool unauthorizedFallback = false,
   }) async {
     final dioInstance = _createDioInstance(unauthorizedFallback);
-    
+
     Uri endpoint = Uri.https(_baseUrl, url);
     Response response = await dioInstance.putUri(endpoint, data: body ?? {});
 
@@ -196,7 +198,7 @@ class NetworkService {
     bool unauthorizedFallback = false,
   }) async {
     final dioInstance = _createDioInstance(unauthorizedFallback);
-    
+
     Uri endpoint = Uri.https(_baseUrl, url);
     Response response = await dioInstance.deleteUri(endpoint);
     return response.data;
@@ -204,7 +206,7 @@ class NetworkService {
 
   Dio _createDioInstance(bool unauthorizedFallback) {
     final dioInstance = Dio(_getOptions());
-    
+
     dioInstance.interceptors.add(Logging(dioInstance));
     if (!unauthorizedFallback) {
       dioInstance.interceptors.add(appInterceptor);

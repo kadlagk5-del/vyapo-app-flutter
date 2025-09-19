@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:get/get.dart';
+import 'package:vyapo_app/features/group/controller/group_controller.dart';
+import 'package:vyapo_app/features/group/view/group_screen.dart';
 import 'package:vyapo_app/features/login/controller/login_screen_controller.dart';
 import 'package:vyapo_app/features/login/view/otp_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/business_category/controller/business_category_controller.dart';
@@ -63,6 +65,13 @@ class AppRouter {
         builder: (context, state) {
           Get.lazyPut<LoginController>(() => LoginController());
           return LoginScreen();
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.groupScreen,
+        builder: (context, state) {
+          Get.lazyPut<GroupController>(() => GroupController());
+          return GroupScreen();
         },
       ),
       GoRoute(
