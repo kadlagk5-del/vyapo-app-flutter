@@ -1,15 +1,65 @@
 import 'package:flutter/material.dart';
-import 'package:get/state_manager.dart';
-
+import 'package:get/get.dart';
 
 class StoreDetailsController extends GetxController {
+  String selectedValue = "All";
+  final String productId = "products";
+
+  final List<Map<String, dynamic>> products = [
+    {
+      "name": "Cotton Solid Slim Fit Casual shirt",
+      "price": 499,
+      "category": "Men",
+      "image": "assets/images/blueseaimage.png",
+    },
+    {
+      "name": "Cotton Solid Slim Fit Casual shirt",
+      "price": 350,
+      "category": "Men",
+      "image": "assets/images/grey_tree.png.png",
+    },
+    {
+      "name": "Cotton Solid Slim Fit Casual shirt",
+      "price": 299,
+      "category": "Women",
+      "image": "assets/images/shirt.png",
+    },
+    {
+      "name": "Cotton Solid Slim Fit Casual shirt",
+      "price": 499,
+      "category": "Men",
+      "image": "assets/images/blueseaimage.png",
+    },
+    {
+      "name": "Cotton Solid Slim Fit Casual shirt",
+      "price": 350,
+      "category": "Men",
+      "image": "assets/images/grey_tree.png.png",
+    },
+    {
+      "name": "Cotton Solid Slim Fit Casual shirt",
+      "price": 299,
+      "category": "Women",
+      "image": "assets/images/shirt.png",
+    },
+  ];
+
+  List<Map<String, dynamic>> get filteredProducts {
+    if (selectedValue == "All") return products;
+    return products.where((p) => p["category"] == selectedValue).toList();
+  }
+
+  void changeCategory(String value) {
+    selectedValue = value;
+    update([productId]);
+  }
+
   bool isAddressOpen = false;
   bool isContactOpen = false;
   var tabbarId = "tabBar";
   var addressId = 'address';
   var contactId = 'contact';
 
-  //about widget controller
   void toggleAddress() {
     isAddressOpen = !isAddressOpen;
     update([addressId]);
@@ -20,7 +70,6 @@ class StoreDetailsController extends GetxController {
     update([contactId]);
   }
 
-//tabbar widget controller
   final PageController pageController = PageController();
   int selectedIndex = 0;
 
@@ -41,7 +90,6 @@ class StoreDetailsController extends GetxController {
     update([tabbarId]);
   }
 
-//review widget controller
   final List<List<dynamic>> reviews = [
     [
       "VT",

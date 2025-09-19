@@ -86,6 +86,7 @@ class AppImages {
   static const String searchbar = 'assets/images/searchbar.svg';
   static const String rightarrow = 'assets/images/right_arrow.svg';
   static const String shirt = 'assets/images/shirt.png';
+  static const String blueseaimage = 'assets/images/blueseaimage.png';
 
   //store details images
   static const String storeDetailsHeaderBackgroundImage =
@@ -94,6 +95,6 @@ class AppImages {
       'assets/images/profile.png';
   static const String circularBackArrowIcon =
       'assets/images/circular_back_arrow.svg';
-      static const String shareImage='assets/images/share_image.svg';
-      static const String chatboxImage='assets/images/chatbox_image.svg';
+  static const String shareImage = 'assets/images/share_image.svg';
+  static const String chatboxImage = 'assets/images/chatbox_image.svg';
 }
