@@ -135,5 +135,7 @@ class AppColors {
   static const Color faintBlackColor=Color(0xFF202020);
   static const Color ratingContainerColor=Color(0xFFFFF3E0);
   static const Color textBackgroundColor=Color(0xFFA1E1DA);
+  static const Color ratingColor=Color(0xFFB6B6B6);
+  
   
 }

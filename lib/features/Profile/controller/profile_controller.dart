@@ -1,6 +1,14 @@
 import 'package:get/get.dart';
+import 'package:vyapo_app/features/Profile/model/profile_model.dart';
+import 'package:vyapo_app/features/Profile/repo/profile_repo.dart';
 
 class ProfileController extends GetxController {
+  final ProfileRepository _repo = ProfileRepository();
+
+  UserProfileModel? profile;
+  bool isLoading = false;
+  String? errorMessage;
+
   
   bool personalOpen = false;
   bool organizationOpen = false;
@@ -29,5 +37,41 @@ class ProfileController extends GetxController {
   void toggleAddress() {
     addressOpen = !addressOpen;
     update([addressId]);
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    loadProfile();
+  }
+
+  Future<void> loadProfile() async {
+    try {
+      isLoading = true;
+      errorMessage = null;
+      update();
+      profile = await _repo.fetchProfile();
+    } catch (e) {
+      errorMessage = e.toString();
+    } finally {
+      isLoading = false;
+      update();
+    }
+  }
+
+  Future<bool> updateUserProfile(UserProfileModel updated) async {
+    try {
+      isLoading = true;
+      errorMessage = null;
+      update();
+      profile = await _repo.updateProfile(updated);
+      return true;
+    } catch (e) {
+      errorMessage = e.toString();
+      return false;
+    } finally {
+      isLoading = false;
+      update();
+    }
   }
 }

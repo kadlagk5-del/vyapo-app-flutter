@@ -11,10 +11,10 @@ import '../widget/profile_widget.dart';
 // ignore: must_be_immutable
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
-  ProfileController controller = Get.find<ProfileController>();
+  ProfileController controller = Get.put(ProfileController());
   @override
   Widget build(BuildContext context) {
-    Get.put(ProfileController());
+    final ProfileController c = controller;
 
     return Scaffold(
       backgroundColor: AppColors.white,
@@ -31,7 +31,8 @@ class ProfileScreen extends StatelessWidget {
                 bottomRight: Radius.circular(20),
               ),
             ),
-            child: Column(
+            child: GetBuilder<ProfileController>(
+              builder: (state) => Column(
               children: [
                 Row(
                   children: [
@@ -49,7 +50,7 @@ class ProfileScreen extends StatelessWidget {
                         style: AppTextStyle.largeNormalText
                             .copyWith(color: AppColors.black, fontSize: 20)),
                   ],
-                ),
+                ),  
                 16.height,
                 Stack(
                   children: [
@@ -78,7 +79,9 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 12.height,
                 Text(
-                  "Rao Ghuge",
+                  (state.profile?.firstName ?? '').isNotEmpty
+                      ? '${state.profile?.firstName ?? ''} ${state.profile?.lastName ?? ''}'.trim()
+                      : '—',
                   style: AppTextStyle.smallHeader.copyWith(
                       color: AppColors.black,
                       fontSize: 20,
@@ -86,23 +89,24 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 4.height,
                 Text(
-                  "The Baap Company",
+                  state.profile?.designation ?? '—',
                   style: AppTextStyle.smallHeader
                       .copyWith(color: AppColors.black, fontSize: 14),
                 ),
                 2.height,
                 Text(
-                  "Super Admin",
+                  state.profile?.role ?? '—',
                   style: AppTextStyle.smallHeader
                       .copyWith(color: AppColors.black, fontSize: 14),
                 ),
                 6.height,
                 Text(
-                  "8689988686",
+                  state.profile?.phone ?? '—',
                   style: AppTextStyle.smallHeader
                       .copyWith(color: Colors.black, fontSize: 14),
                 ),
               ],
+            ),
             ),
           ),
           20.height,
@@ -113,46 +117,46 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   //  Personal Info
                   GetBuilder<ProfileController>(
-                    id: controller.personalId,
-                    builder: (c) => DetailsCard(
+                    id: c.personalId,
+                    builder: (state) => DetailsCard(
                       title: "Personal Information",
-                      isOpen: c.personalOpen,
-                      onTap: c.togglePersonal,
-                      content: const Column(
+                      isOpen: state.personalOpen,
+                      onTap: state.togglePersonal,
+                      content: Column(
                         children: [
-                          InfoRow("Email :", "Vikasbhatkule@gmail.com"),
-                          InfoRow("Phone :", "9890229131"),
-                          InfoRow("Status :", "Active"),
-                          InfoRow("Blood Group :", "O+ve"),
+                          InfoRow("Email :", state.profile?.email ?? '—'),
+                          InfoRow("Phone :", state.profile?.phone ?? '—'),
+                          InfoRow("Status :", state.profile?.status ?? '—'),
+                          const InfoRow("Blood Group :", "-"),
                         ],
                       ),
                     ),
                   ),
                   // Organization
                   GetBuilder<ProfileController>(
-                    id: controller.organizationid,
-                    builder: (c) => DetailsCard(
+                    id: c.organizationid,
+                    builder: (state) => DetailsCard(
                       title: "Organization",
-                      isOpen: c.organizationOpen,
-                      onTap: c.toggleOrganization,
-                      content: const Column(
+                      isOpen: state.organizationOpen,
+                      onTap: state.toggleOrganization,
+                      content: Column(
                         children: [
-                          InfoRow("Company :", "Vaypoo "),
-                          InfoRow("Department :", "Administration"),
-                          InfoRow("Role :", "Super Admin"),
-                          InfoRow("Position :", "CEO"),
-                          InfoRow("Employee ID :", "EMP001"),
+                          const InfoRow("Company :", "-"),
+                          const InfoRow("Department :", "-"),
+                          InfoRow("Role :", state.profile?.role ?? '—'),
+                          InfoRow("Position :", state.profile?.designation ?? '—'),
+                          InfoRow("Employee ID :", state.profile?.employeeId ?? '—'),
                         ],
                       ),
                     ),
                   ),
                   //  Family Info
                   GetBuilder<ProfileController>(
-                    id: controller.familyId,
-                    builder: (c) => DetailsCard(
+                    id: c.familyId,
+                    builder: (state) => DetailsCard(
                       title: "Family Information",
-                      isOpen: c.familyOpen,
-                      onTap: c.toggleFamily,
+                      isOpen: state.familyOpen,
+                      onTap: state.toggleFamily,
                       content: const Column(
                         children: [
                           InfoRow("Father :", "Pandurang"),
@@ -164,11 +168,11 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   // Addresses
                   GetBuilder<ProfileController>(
-                    id: controller.addressId,
-                    builder: (c) => DetailsCard(
+                    id: c.addressId,
+                    builder: (state) => DetailsCard(
                       title: "Addresses",
-                      isOpen: c.addressOpen,
-                      onTap: c.toggleAddress,
+                      isOpen: state.addressOpen,
+                      onTap: state.toggleAddress,
                       content: const Column(
                         children: [
                           InfoRow(

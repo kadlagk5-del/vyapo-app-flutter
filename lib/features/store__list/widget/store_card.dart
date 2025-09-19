@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
+import 'package:vyapo_app/utils/constants/app_images.dart';
+import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import 'package:vyapo_app/utils/widgets/buttons/primary_elevated_button.dart';
 
@@ -29,7 +32,7 @@ class StoreCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: AppColors.black.withOpacity(0.05),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -41,12 +44,11 @@ class StoreCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Store image
               Container(
                 width: 60,
                 height: 60,
                 decoration: const BoxDecoration(
-                  shape: BoxShape.circle, // Circle container
+                  shape: BoxShape.circle,
                 ),
                 child: ClipOval(
                   child: Image.asset(
@@ -54,10 +56,10 @@ class StoreCard extends StatelessWidget {
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) {
                       return Container(
-                        color: Colors.grey[300],
+                        color: AppColors.radioText,
                         child: const Icon(
                           Icons.store,
-                          color: Colors.grey,
+                          color: AppColors.white,
                           size: 30,
                         ),
                       );
@@ -65,9 +67,7 @@ class StoreCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
-
-              // Store details
+              12.width,
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,32 +77,36 @@ class StoreCard extends StatelessWidget {
                       style: AppTextStyle.mediumHeader.copyWith(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: Colors.black87,
+                        color: AppColors.black,
                       ),
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 4),
+                    4.height,
                     Text(
                       categories,
-                      style: TextStyle(
+                      style: AppTextStyle.mediumNormalText.copyWith(
                         fontSize: 14,
-                        color: Colors.grey[600],
+                        color: AppColors.radioText,
                       ),
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 8),
                     Row(
                       children: [
-                        const Icon(
-                          Icons.access_time,
-                          size: 16,
-                          color: Colors.green,
+                        SvgPicture.asset(
+                          AppImages.point,
+                          height: 15,
+                          width: 15,
                         ),
-                        const SizedBox(width: 4),
-                        Text(
-                          distance,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: Colors.green,
-                            fontWeight: FontWeight.w500,
+                        4.width,
+                        Flexible(
+                          child: Text(
+                            distance,
+                            style: AppTextStyle.smallNormalText.copyWith(
+                              fontSize: 12,
+                              color: AppColors.darkgreenColor,
+                              fontWeight: FontWeight.w500,
+                            ),
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ],
@@ -110,79 +114,84 @@ class StoreCard extends StatelessWidget {
                   ],
                 ),
               ),
-
-              // Rating section
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: List.generate(5, (starIndex) {
-                      return Icon(
-                        Icons.star,
-                        size: 16,
-                        color: starIndex < rating.floor()
-                            ? Colors.amber
-                            : Colors.grey[300],
+                      return SvgPicture.asset(
+                        AppImages.star,
+                        height: 15,
+                        width: 15,
+                        color: AppColors.ratingColor,
                       );
                     }),
                   ),
-                  const SizedBox(height: 4),
+                  4.height,
                   Text(
                     '$reviewCount Reviews',
-                    style: TextStyle(
+                    style: AppTextStyle.smallNormalText.copyWith(
                       fontSize: 12,
-                      color: Colors.grey[600],
+                      color: AppColors.buttonColor,
                     ),
                   ),
                 ],
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SizedBox(
-                width: 91,
-                height: 21,
-                child: Expanded(
-                  child: PrimaryElevatedButton(
-                    buttonColor: Colors.white,
-                    textColor: Colors.black87,
-                    borderRadius: 8,
-                    onPressed: () {
-                      print('Connect pressed for $storeName');
-                    },
-                    label: 'Connect',
-                    textStyle: const TextStyle(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14,
+          12.height,
+          Padding(
+            padding: const EdgeInsets.only(left: 30),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final maxWidth = constraints.maxWidth;
+
+                final connectBtnWidth = (maxWidth * 0.30).clamp(80, 120);
+                final reviewBtnWidth = (maxWidth * 0.45).clamp(100, 160);
+
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      width: connectBtnWidth.toDouble(),
+                      height: 40,
+                      child: PrimaryElevatedButton(
+                        buttonColor: AppColors.connectButtonColor,
+                        textColor: AppColors.black,
+                        borderRadius: 8,
+                        onPressed: () {
+                          print('Connect pressed for $storeName');
+                        },
+                        label: 'Connect',
+                        textStyle: AppTextStyle.mediumNormalText.copyWith(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              SizedBox(
-                width: 91,
-                height: 21,
-                child: Expanded(
-                  child: PrimaryElevatedButton(
-                    buttonColor: Colors.orange[100]!,
-                    textColor: Colors.orange[800]!,
-                    borderRadius: 8,
-                    onPressed: () {
-                      print('Rate And Review pressed for $storeName');
-                    },
-                    label: 'Rate And Review',
-                    textStyle: const TextStyle(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14,
+                    12.width,
+                    SizedBox(
+                      width: reviewBtnWidth.toDouble(),
+                      height: 40,
+                      child: PrimaryElevatedButton(
+                        buttonColor: AppColors.lightBrownColor,
+                        textColor: AppColors.black,
+                        borderRadius: 8,
+                        onPressed: () {
+                          print('Rate And Review pressed for $storeName');
+                        },
+                        label: 'Rate And Review',
+                        textStyle: AppTextStyle.mediumNormalText.copyWith(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 14,
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ),
-            ],
+                  ],
+                );
+              },
+            ),
           )
         ],
       ),

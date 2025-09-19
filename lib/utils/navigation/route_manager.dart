@@ -15,7 +15,6 @@ import 'package:vyapo_app/features/merchant_registration/select_business/view/wh
 import 'package:vyapo_app/features/merchant_registration/select_store_category/Controller/store_category_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/select_store_category/view/select_store_category.dart';
 import 'package:vyapo_app/features/order/controller/order_bottom_controller.dart';
-import 'package:vyapo_app/features/order/order.dart';
 import 'package:vyapo_app/features/order/view/oreder_screen.dart';
 import 'package:vyapo_app/features/retail_home/Cards/controller/cart_controller.dart';
 import 'package:vyapo_app/features/retail_home/Cards/view/cart_screen.dart';
@@ -34,7 +33,6 @@ import 'package:vyapo_app/features/thank%20you/view/thank_you_screen.dart';
 import 'package:vyapo_app/utils/navigation/app_routes.dart';
 import '../../features/Profile/controller/profile_controller.dart';
 import '../../features/Profile/view/profile_screen.dart';
-import '../../features/login/controller/otp_controller.dart';
 import '../../features/splash/view/splash_screen.dart';
 import '../../features/store__list/view/store_listing_page.dart';
 import '../constants/app_strings/local_storage_key_strings.dart';
@@ -78,7 +76,8 @@ class AppRouter {
         path: AppRoutes.otpScreen,
         builder: (context, state) {
           final extra = state.extra as Map<String, dynamic>?;
-          final String? phone = extra != null ? extra['phone'] as String? : null;
+          final String? phone =
+              extra != null ? extra['phone'] as String? : null;
           return OtpScreen(phone: phone);
         },
       ),
