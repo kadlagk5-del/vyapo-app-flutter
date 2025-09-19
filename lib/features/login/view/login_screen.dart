@@ -98,7 +98,7 @@ class LoginScreen extends StatelessWidget {
                   textStyle: AppTextStyle.regularTextStyle.copyWith(
                     fontSize: MediaQuery.of(context).size.width * 0.04,
                     color: AppColors.blackColor,
-                  ),
+                  ),                  
                   onPressed: controller.login,
                   borderRadius: 12,
                   padding: const EdgeInsets.symmetric(vertical: 16),
