@@ -125,15 +125,15 @@ class AppColors {
   static const Color textFielBgColor = Color(0x80FEEBD3);
   //store details screen colors
   static const Color connectButtonColor = Color(0xffFFE5C3);
-  static const Color manufacturerButtonColor=Color(0xff10AB9A);
-  static const Color locationTextColor=Color(0xFF202020);
-  static const Color connectionsButtonColor=Color(0xFFFDDFA6);
-  static const Color tabbarBackgroundColor=Color(0xFFFEF6EC);
-  static const Color addressTabColor=Color(0xFFECECEC);
-  static const Color addressDataContainerColor=Color(0xFFF9F9F9);
-  static const Color aboutTextColor=Color(0xFFD38C00);
-  static const Color faintBlackColor=Color(0xFF202020);
-  static const Color ratingContainerColor=Color(0xFFFFF3E0);
-  static const Color textBackgroundColor=Color(0xFFA1E1DA);
-  
+  static const Color manufacturerButtonColor = Color(0xff10AB9A);
+  static const Color locationTextColor = Color(0xFF202020);
+  static const Color connectionsButtonColor = Color(0xFFFDDFA6);
+  static const Color tabbarBackgroundColor = Color(0xFFFEF6EC);
+  static const Color addressTabColor = Color(0xFFECECEC);
+  static const Color addressDataContainerColor = Color(0xFFF9F9F9);
+  static const Color aboutTextColor = Color(0xFFD38C00);
+  static const Color faintBlackColor = Color(0xFF202020);
+  static const Color ratingContainerColor = Color(0xFFFFF3E0);
+  static const Color textBackgroundColor = Color(0xFFA1E1DA);
+  static const Color prodouctdropdownColor = Color(0xFEEBD380);
 }
