@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:vyapo_app/features/group/controller/group_controller.dart';
 import 'package:vyapo_app/features/group/view/group_screen.dart';
 import 'package:vyapo_app/features/login/controller/login_screen_controller.dart';
+import 'package:vyapo_app/features/login/controller/otp_controller.dart';
 import 'package:vyapo_app/features/login/view/otp_screen.dart';
 import 'package:vyapo_app/features/merchant_registration/business_category/controller/business_category_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/business_category/view/select_business_ctegory_screen.dart';
@@ -44,6 +45,11 @@ class AppRouter {
     navigatorKey: LocalStorageKeyStrings.appNavKey,
     initialLocation: AppRoutes.splash,
     routes: [
+      // Handle default path '/' to avoid GoException: no routes for location: /
+      GoRoute(
+        path: AppRoutes.defaultLocation,
+        redirect: (context, state) => AppRoutes.splash,
+      ),
       GoRoute(
         path: AppRoutes.splash,
         builder: (context, state) {
@@ -87,6 +93,7 @@ class AppRouter {
           final extra = state.extra as Map<String, dynamic>?;
           final String? phone =
               extra != null ? extra['phone'] as String? : null;
+          Get.lazyPut<OtpController>(() => OtpController()..phone = phone);
           return OtpScreen(phone: phone);
         },
       ),
@@ -165,25 +172,6 @@ class AppRouter {
           return const SelectBusinessCategoryScreen();
         },
       ),
-      GoRoute(
-        path: AppRoutes.selectStoreCategory,
-        builder: (context, state) {
-          Get.lazyPut<StoreCategoryController>(() => StoreCategoryController());
-          return StoreCategoryScreen();
-        },
-      ),
-      GoRoute(
-        path: AppRoutes.ownerDetailsScreen,
-        builder: (context, state) {
-          Get.lazyPut<SliderController>(() => SliderController());
-          return const OwnerDetailsScreen();
-        },
-      ),
-      GoRoute(
-          path: AppRoutes.wholesaleWelcomeScreen,
-          builder: (context, state) {
-            return const WholesaleWelcomeScreen();
-          }),
       GoRoute(
         path: AppRoutes.bankDetailsScreen,
         builder: (context, state) {

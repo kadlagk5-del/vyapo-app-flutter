@@ -23,7 +23,6 @@ class OtpScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.whiteColor,
       body: GetBuilder<OtpController>(
-        init: OtpController()..phone = phone,
         builder: (controller) {
           return CustomLoginBackground(
             child: Padding(
@@ -122,9 +121,8 @@ class OtpScreen extends StatelessWidget {
                         onPressed: () {
                           bool isValid = controller.validateAndProceed();
                           if (isValid) {
-                            context.push(AppRoutes.groupScreen);
+                            context.go(AppRoutes.groupScreen);
                           }
-                          controller.validateAndProceed();
                         },
                         borderRadius: 12,
                         padding: EdgeInsets.symmetric(

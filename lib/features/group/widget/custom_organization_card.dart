@@ -22,8 +22,8 @@ class OrganizationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        LocalStorageKeyStrings.appNavKey.currentContext
-            ?.push(AppRoutes.retailHomeScreen);
+        onTap();
+        LocalStorageKeyStrings.appNavKey.currentContext?.go(AppRoutes.retailHomeScreen);
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 5),

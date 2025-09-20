@@ -1,5 +1,6 @@
 import 'package:vyapo_app/utils/networks/end_point.dart';
 import 'package:vyapo_app/utils/networks/network_service.dart';
+import 'package:vyapo_app/utils/dependency_locator.dart';
 
 import '../model/group_model.dart';
 
@@ -10,7 +11,7 @@ class GroupRepo {
     return _instance;
   }
 
-  final NetworkService _service = NetworkService();
+  final NetworkService _service = getIt<NetworkService>();
   Future<GroupModel?> groupModelRepo({
     required String clientId,
   }) async {

@@ -10,8 +10,8 @@ class ProfileController extends GetxController {
   String? errorMessage;
 
   
-  bool personalOpen = false;
-  bool organizationOpen = false;
+  bool personalOpen = true;
+  bool organizationOpen = true;
   bool familyOpen = false;
   bool addressOpen = false;
 

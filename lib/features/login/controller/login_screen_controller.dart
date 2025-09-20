@@ -133,14 +133,26 @@ class LoginController extends GetxController {
       final repo = LoginRepository();
       final resp = await repo.login(email: identifier, password: password);
       await AuthStorageHelper.saveLoginResponse(resp);
+      
+      // Wait a moment to ensure authentication is fully set up
+      await Future.delayed(const Duration(milliseconds: 300));
+      
+      // Hide loading dialog before navigation
+      hideLoadingDialog();
+      
+      // Wait a bit more to ensure dialog is closed
+      await Future.delayed(const Duration(milliseconds: 100));
+      
       final navContext = LocalStorageKeyStrings.appNavKey.currentContext;
-      navContext?.push(AppRoutes.groupScreen);
+      if (navContext != null) {
+        navContext.go(AppRoutes.groupScreen);
+      }
     } catch (e) {
+      hideLoadingDialog();
       ToastServices.error('Login failed');
     } finally {
       isLoading = false;
       update([uiKey]);
-      hideLoadingDialog();
     }
   }
 }
