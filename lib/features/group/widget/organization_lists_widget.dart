@@ -145,7 +145,6 @@ class OrganizationList extends StatelessWidget {
                   return OrganizationCard(
                     title: org.orgnName,
                     subtitle: org.address,
-                    // Persist the selected client_id, not organization id
                     onTap: () => controller.selectClient(clientId: client.id),
                   );
                 }).toList(),

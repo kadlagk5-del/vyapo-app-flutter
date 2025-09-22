@@ -20,7 +20,6 @@ class DetailsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // Header
         Container(
           height: 40,
           margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),

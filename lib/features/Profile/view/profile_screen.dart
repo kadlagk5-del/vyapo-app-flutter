@@ -8,7 +8,6 @@ import 'package:vyapo_app/utils/themes/app_text_style.dart';
 import '../controller/profile_controller.dart';
 import '../widget/profile_widget.dart';
 
-// ignore: must_be_immutable
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
 
@@ -60,7 +59,6 @@ class ProfileScreen extends StatelessWidget {
 
           return Column(
             children: [
-              // Header Section
               Container(
                 width: double.infinity,
                 padding:
@@ -184,12 +182,10 @@ class ProfileScreen extends StatelessWidget {
               ),
               20.height,
 
-              // Body
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
-                      // Personal Info
                       GetBuilder<ProfileController>(
                         id: c.personalId,
                         builder: (state) {
@@ -234,7 +230,6 @@ class ProfileScreen extends StatelessWidget {
                         },
                       ),
 
-                      // Organization
                       GetBuilder<ProfileController>(
                         id: c.organizationid,
                         builder: (state) {
@@ -286,7 +281,6 @@ class ProfileScreen extends StatelessWidget {
                         },
                       ),
 
-                      // Family Info (left static)
                       GetBuilder<ProfileController>(
                         id: c.familyId,
                         builder: (state) => DetailsCard(
@@ -303,7 +297,6 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
 
-                      // Addresses (from orgn address shown above; keep section for layout)
                       GetBuilder<ProfileController>(
                         id: c.addressId,
                         builder: (state) {

@@ -44,7 +44,6 @@ class ProfileRepository {
       throw Exception('User ID not set');
     }
 
-    // Use clients endpoint which returns { message, user, clients }
     final resp = await _service.getRequest(
       EndPoint.groupScreenUrl,
       baseUrl: EndPoint.appBaseUrl,

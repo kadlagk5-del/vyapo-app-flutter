@@ -9,7 +9,6 @@ class ProfileController extends GetxController {
   bool isLoading = false;
   String? errorMessage;
 
-  
   bool personalOpen = true;
   bool organizationOpen = true;
   bool familyOpen = false;
@@ -19,6 +18,7 @@ class ProfileController extends GetxController {
   var organizationid = 'organization';
   var familyId = 'family';
   var addressId = 'address';
+  var profileId = 'profile';
   void togglePersonal() {
     personalOpen = !personalOpen;
     update([personalId]);
@@ -49,13 +49,13 @@ class ProfileController extends GetxController {
     try {
       isLoading = true;
       errorMessage = null;
-      update();
+      update([profileId]);
       profile = await _repo.fetchProfile();
     } catch (e) {
       errorMessage = e.toString();
     } finally {
       isLoading = false;
-      update();
+      update([profileId]);
     }
   }
 
@@ -63,7 +63,7 @@ class ProfileController extends GetxController {
     try {
       isLoading = true;
       errorMessage = null;
-      update();
+      update([profileId]);
       profile = await _repo.updateProfile(updated);
       return true;
     } catch (e) {
@@ -71,7 +71,7 @@ class ProfileController extends GetxController {
       return false;
     } finally {
       isLoading = false;
-      update();
+      update([profileId]);
     }
   }
 }

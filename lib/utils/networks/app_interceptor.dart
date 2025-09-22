@@ -56,9 +56,7 @@ class AppInterceptor extends Interceptor {
         return;
       }
 
-      // final loginResponse = LoginResponse.fromJson(loginResp);
 
-      // newAccessToken = await onRequireRefreshAccessToken(response, loginResponse.refreshToken ?? '');
 
       try {
         final requestOptions = err.response!.requestOptions;

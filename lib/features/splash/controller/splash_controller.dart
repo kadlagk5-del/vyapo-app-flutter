@@ -1,4 +1,3 @@
-// ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -17,13 +16,10 @@ class SplashController extends GetxController {
         final String clientId = (box.read(LocalStorageKeyStrings.clientId) ?? '').toString();
 
         if (isLoggedIn && clientId.isNotEmpty) {
-          // User already selected a client and is logged in -> go to Home
           context.go(AppRoutes.retailHomeScreen);
         } else if (isLoggedIn) {
-          // Logged in but no client selected -> go to Group selection
           context.go(AppRoutes.groupScreen);
         } else {
-          // Not logged in -> onboarding/login
           context.go(AppRoutes.welcomeScreen);
         }
       });

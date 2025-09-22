@@ -20,13 +20,9 @@ class _GroupScreenState extends State<GroupScreen> {
   @override
   void initState() {
     super.initState();
-    // Initialize controller directly
     try {
       controller = Get.put(GroupController());
-      ('GroupScreen: Controller initialized successfully');
     } catch (e) {
-      ('GroupScreen: Error initializing controller: $e');
-      // Fallback: try to find existing controller or create new one
       if (Get.isRegistered<GroupController>()) {
         controller = Get.find<GroupController>();
       } else {
@@ -37,7 +33,6 @@ class _GroupScreenState extends State<GroupScreen> {
 
   @override
   Widget build(BuildContext context) {
-    ('GroupScreen: build() called');
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(

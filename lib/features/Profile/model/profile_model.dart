@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-//     final userProfileModel = userProfileModelFromJson(jsonString);
-
 import 'dart:convert';
 
 UserProfileModel userProfileModelFromJson(String str) => UserProfileModel.fromJson(json.decode(str));

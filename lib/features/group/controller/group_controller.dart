@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:vyapo_app/utils/constants/app_strings/local_storage_key_strings.dart';
-import 'package:vyapo_app/utils/auth_storage_helper.dart';
 import 'package:vyapo_app/utils/dependency_locator.dart';
 import 'package:vyapo_app/utils/networks/network_service.dart';
 
@@ -24,7 +22,6 @@ class GroupController extends GetxController {
   List<String> tags = [];
   Map<String, String> tagAndId = {};
 
-  // IDs for GetBuilder
   static const String loadingId = "loading";
   static const String errorId = "error";
   static const String dataId = "data";
@@ -34,7 +31,6 @@ class GroupController extends GetxController {
   void onInit() {
     super.onInit();
     
-    // Initialize with loading state to show loading indicator initially
     isLoading = true;
     errorMessage = "";
     groupModelResponse = null;
@@ -42,7 +38,6 @@ class GroupController extends GetxController {
     tagAndId.clear();
     update([loadingId]);
     
-    // Ensure authentication is set up before making API calls
     _initializeAndFetchData();
   }
 
@@ -52,12 +47,9 @@ class GroupController extends GetxController {
   }
 
   Future<void> _initializeAndFetchData() async {
-    // Wait for the next frame to ensure authentication is fully set up
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      // Give more time for authentication to be properly set up
       await Future.delayed(const Duration(milliseconds: 500));
       
-      // Ensure NetworkService has the latest auth token
       final box = GetStorage();
       final authToken = box.read(LocalStorageKeyStrings.authToken) ?? "";
       
@@ -66,7 +58,6 @@ class GroupController extends GetxController {
         networkService.updateAuthToken(authToken);
       }
       
-      // Now fetch the data
       await fetchGroupModel();
     });
   }
@@ -77,7 +68,6 @@ class GroupController extends GetxController {
       errorMessage = "";
       update([loadingId]);
 
-      // Ensure authentication is properly set up
       if (!_ensureAuthentication()) {
         return;
       }
@@ -85,7 +75,6 @@ class GroupController extends GetxController {
       final box = GetStorage();
       final clientId = box.read(LocalStorageKeyStrings.clientId) ?? "";
 
-      // If clientId is empty, try with empty string or a default value
       final response = await _repo.groupModelRepo(clientId: clientId.isEmpty ? "" : clientId);
 
       if (response == null || response.clients.isEmpty) {
@@ -127,9 +116,7 @@ class GroupController extends GetxController {
     GetStorage().write(LocalStorageKeyStrings.clientId, clientId);
   }
 
-  /// Force refresh the data
   Future<void> refreshData() async {
-    // Ensure authentication is properly set up before refresh
     final box = GetStorage();
     final authToken = box.read(LocalStorageKeyStrings.authToken) ?? "";
     if (authToken.isNotEmpty) {
@@ -140,12 +127,9 @@ class GroupController extends GetxController {
     await fetchGroupModel();
   }
 
-  /// Retry fetching data with authentication check
   Future<void> retryWithAuth() async {
-    // Wait a bit more and try again
     await Future.delayed(const Duration(milliseconds: 500));
     
-    // Ensure authentication is properly set up before retry
     final box = GetStorage();
     final authToken = box.read(LocalStorageKeyStrings.authToken) ?? "";
     if (authToken.isNotEmpty) {
@@ -156,10 +140,8 @@ class GroupController extends GetxController {
     await fetchGroupModel();
   }
 
-  /// Check if data needs to be loaded
   bool get needsData => groupModelResponse == null;
 
-  /// Ensure authentication is properly set up
   bool _ensureAuthentication() {
     final box = GetStorage();
     final authToken = box.read(LocalStorageKeyStrings.authToken) ?? "";
@@ -172,11 +154,9 @@ class GroupController extends GetxController {
       return false;
     }
     
-    // Update NetworkService with current token
     final networkService = getIt<NetworkService>();
     networkService.updateAuthToken(authToken);
     
-    // Authentication is valid if we have a token and login status
     return true;
   }
 

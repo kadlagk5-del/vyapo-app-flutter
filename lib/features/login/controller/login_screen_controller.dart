@@ -98,7 +98,6 @@ class LoginController extends GetxController {
     if (!validateAndProceed()) return;
     final String identifier = emailController.text.trim();
 
-    // Phone OTP flow
     if (RegexStrings.onlyDigits.hasMatch(identifier) &&
         identifier.length == 10) {
       isLoading = true;
@@ -119,7 +118,6 @@ class LoginController extends GetxController {
       return;
     }
 
-    // Email/password flow
     final String password = passwordController.text.trim();
     if (password.isEmpty) {
       ToastServices.warning('Password is required');
@@ -133,16 +131,9 @@ class LoginController extends GetxController {
       final repo = LoginRepository();
       final resp = await repo.login(email: identifier, password: password);
       await AuthStorageHelper.saveLoginResponse(resp);
-      
-      // Wait a moment to ensure authentication is fully set up
       await Future.delayed(const Duration(milliseconds: 300));
-      
-      // Hide loading dialog before navigation
       hideLoadingDialog();
-      
-      // Wait a bit more to ensure dialog is closed
       await Future.delayed(const Duration(milliseconds: 100));
-      
       final navContext = LocalStorageKeyStrings.appNavKey.currentContext;
       if (navContext != null) {
         navContext.go(AppRoutes.groupScreen);
