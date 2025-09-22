@@ -90,13 +90,16 @@ class OtpController extends GetxController {
       final repo = LoginRepository();
       final resp = await repo.verifyOtp(phone: phone!, otp: otp);
       await AuthStorageHelper.saveLoginResponse(resp);
-      final navContext = LocalStorageKeyStrings.appNavKey.currentContext;
-      navContext?.push(AppRoutes.groupScreen);
-    } catch (e) {
-      ToastServices.error('OTP verification failed');
-    }
-    finally {
+      await Future.delayed(const Duration(milliseconds: 300));
       hideLoadingDialog();
+      await Future.delayed(const Duration(milliseconds: 100));
+      final navContext = LocalStorageKeyStrings.appNavKey.currentContext;
+      if (navContext != null) {
+        navContext.go(AppRoutes.groupScreen);
+      }
+    } catch (e) {
+      hideLoadingDialog();
+      ToastServices.error('OTP verification failed');
     }
   }
 

@@ -40,7 +40,8 @@ class AppInterceptor extends Interceptor {
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) async {
     Response? response = err.response;
-    final skipHandler = err.requestOptions.extra['skipUnauthorizedHandler'] as bool? ?? false;
+    final skipHandler =
+        err.requestOptions.extra['skipUnauthorizedHandler'] as bool? ?? false;
     if (err.response?.statusCode == 401) {
       if (skipHandler) {
         handler.next(err);
@@ -48,16 +49,14 @@ class AppInterceptor extends Interceptor {
       }
 
       String? newAccessToken;
-      Map<String, dynamic> loginResp = GetStorage().read(LocalStorageKeyStrings.loginResp)??{};
+      Map<String, dynamic> loginResp =
+          GetStorage().read(LocalStorageKeyStrings.loginResp) ?? {};
       if (loginResp.isEmpty) {
         logout();
         return;
       }
 
-    // final loginResponse = LoginResponse.fromJson(loginResp);
 
-
-      // newAccessToken = await onRequireRefreshAccessToken(response, loginResponse.refreshToken ?? '');
 
       try {
         final requestOptions = err.response!.requestOptions;
@@ -91,29 +90,30 @@ class AppInterceptor extends Interceptor {
     handler.next(err);
   }
 
-Future<String?> onRequireRefreshAccessToken(Response? response, String refreshToken) async {
-  try {
-    const refreshTokenUrl = EndPoint.refreshTokenUrl;
-    GetStorage().remove(LocalStorageKeyStrings.refreshToken);
-    Uri uri = Uri.https(_baseUrl, refreshTokenUrl);
-    final resp = await Dio().postUri(uri, data: {
-      'refresh_token': refreshToken,
-    });
-    final newRefreshToken = resp.data['refresh_token'];
-    GetStorage().write(LocalStorageKeyStrings.refreshToken, newRefreshToken);
+  Future<String?> onRequireRefreshAccessToken(
+      Response? response, String refreshToken) async {
+    try {
+      const refreshTokenUrl = EndPoint.refreshTokenUrl;
+      GetStorage().remove(LocalStorageKeyStrings.refreshToken);
+      Uri uri = Uri.https(_baseUrl, refreshTokenUrl);
+      final resp = await Dio().postUri(uri, data: {
+        'refresh_token': refreshToken,
+      });
+      final newRefreshToken = resp.data['refresh_token'];
+      GetStorage().write(LocalStorageKeyStrings.refreshToken, newRefreshToken);
 
-    final accessToken = resp.data['assess_token'];
-    if (accessToken != null) {
-      GetStorage().write(LocalStorageKeyStrings.authToken, "$accessToken");
+      final accessToken = resp.data['assess_token'];
+      if (accessToken != null) {
+        GetStorage().write(LocalStorageKeyStrings.authToken, "$accessToken");
+      }
+
+      return accessToken;
+    } catch (e, stack) {
+      log('Error while refreshing token: $e\n$stack');
+      return null;
     }
-
-    return accessToken;
-  } catch (e, stack) {
-    log('Error while refreshing token: $e\n$stack');
-    return null;
   }
-}}
-
+}
 
 logout() async {
   await GetStorage().erase();

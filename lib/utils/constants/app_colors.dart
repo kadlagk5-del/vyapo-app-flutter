@@ -125,6 +125,7 @@ class AppColors {
   static const Color textFielBgColor = Color(0x80FEEBD3);
   //store details screen colors
   static const Color connectButtonColor = Color(0xffFFE5C3);
+
   static const Color manufacturerButtonColor = Color(0xff10AB9A);
   static const Color locationTextColor = Color(0xFF202020);
   static const Color connectionsButtonColor = Color(0xFFFDDFA6);
@@ -135,5 +136,7 @@ class AppColors {
   static const Color faintBlackColor = Color(0xFF202020);
   static const Color ratingContainerColor = Color(0xFFFFF3E0);
   static const Color textBackgroundColor = Color(0xFFA1E1DA);
+  static const Color ratingColor = Color(0xFFB6B6B6);
+
   static const Color prodouctdropdownColor = Color(0xFEEBD380);
 }

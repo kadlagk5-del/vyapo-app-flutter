@@ -6,12 +6,12 @@ import '../../../utils/themes/app_text_style.dart';
 
 class GroupSearchField extends StatelessWidget {
    GroupSearchField({super.key});
-final GroupController controller = Get.find<GroupController>();
+  
   @override
   Widget build(BuildContext context) {
-    
-
-    return Container(
+    try {
+      final controller = Get.find<GroupController>();
+      return Container(
       decoration: BoxDecoration(
         color: AppColors.contentColor,
         borderRadius: BorderRadius.circular(12),
@@ -19,7 +19,7 @@ final GroupController controller = Get.find<GroupController>();
       child: TextFormField(
         controller: controller.searchController,
         onChanged: (value) {
-          controller.update([controller.organizationListId]);
+          controller.updateSearchText(value);
         },
         decoration: InputDecoration(
           hintText: "Search organizations...",
@@ -40,5 +40,17 @@ final GroupController controller = Get.find<GroupController>();
         keyboardType: TextInputType.text,
       ),
     );
+    } catch (e) {
+      return Container(
+        height: 50,
+        decoration: BoxDecoration(
+          color: AppColors.contentColor,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: const Center(
+          child: Text('Search field unavailable'),
+        ),
+      );
+    }
   }
 }

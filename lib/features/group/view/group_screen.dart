@@ -7,25 +7,40 @@ import '../../../utils/extension/sized_box_extension.dart';
 import '../widget/group_screen_header_widget.dart';
 import '../widget/organization_lists_widget.dart';
 
-class GroupScreen extends StatelessWidget {
-  GroupScreen({super.key});
-  final GroupController controller = Get.find<GroupController>();
+class GroupScreen extends StatefulWidget {
+  const GroupScreen({super.key});
+
+  @override
+  State<GroupScreen> createState() => _GroupScreenState();
+}
+
+class _GroupScreenState extends State<GroupScreen> {
+  late GroupController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!Get.isRegistered<GroupController>()) {
+      Get.lazyPut<GroupController>(() => GroupController());
+    }
+    controller = Get.find<GroupController>();
+  }
 
   @override
   Widget build(BuildContext context) {
-    controller.fetchGroupModel();
-
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: Column(
-        children: [
-          30.height,
-          const GroupScreenHeader(),
-          20.height,
-          Expanded(
-            child: OrganizationList(),
-          ),
-        ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            30.height,
+            const GroupScreenHeader(),
+            20.height,
+            Expanded(
+              child: OrganizationList(),
+            ),
+          ],
+        ),
       ),
     );
   }
