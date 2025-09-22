@@ -20,6 +20,7 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.white,
       body: GetBuilder<ProfileController>(
+        id: c.profileId,
         builder: (state) {
           if (state.isLoading) {
             return const Center(child: CircularProgressIndicator());

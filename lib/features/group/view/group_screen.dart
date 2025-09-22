@@ -20,15 +20,10 @@ class _GroupScreenState extends State<GroupScreen> {
   @override
   void initState() {
     super.initState();
-    try {
-      controller = Get.put(GroupController());
-    } catch (e) {
-      if (Get.isRegistered<GroupController>()) {
-        controller = Get.find<GroupController>();
-      } else {
-        controller = Get.put(GroupController());
-      }
+    if (!Get.isRegistered<GroupController>()) {
+      Get.lazyPut<GroupController>(() => GroupController());
     }
+    controller = Get.find<GroupController>();
   }
 
   @override
