@@ -10,9 +10,9 @@ class BusinessDetailsController extends GetxController {
   int currentPage = 0;
   final List<Widget> pages = [
     const OwnerDetailsScreen(),
+    const BusinessNameAddressWidget(),
     const BankDetailsWidget(),
     const AncountTypeWidget(),
-    const BusinessNameAddressWidget(),
   ];
 
   String pageIndicatorId = "pageIndicator";

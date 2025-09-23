@@ -21,6 +21,7 @@ class OtpScreen extends StatelessWidget {
     final screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: AppColors.whiteColor,
       body: GetBuilder<OtpController>(
         builder: (controller) {

@@ -13,7 +13,6 @@ class BusinessNameAddressWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
         color: AppColors.white,
-   
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -32,7 +31,9 @@ class BusinessNameAddressWidget extends StatelessWidget {
                         fillColor: AppColors.peachBackground,
                         controller: TextEditingController(),
                         hintText: AppStrings.dhoteeTextileLimitedText,
-                        hintStyle: AppTextStyle.mediumHeader,
+                        hintStyle: AppTextStyle.mediumHeader.copyWith(
+                          color: AppColors.hinttextcolor.withOpacity(0.4),
+                        ),
                         decoration: const InputDecoration(),
                       ),
                     ),
@@ -75,8 +76,9 @@ class BusinessNameAddressWidget extends StatelessWidget {
             borderRadius: 5,
             controller: TextEditingController(),
             hintText: AppStrings.addressLineOneText,
-            hintStyle: AppTextStyle.mediumHeader
-                .copyWith(color: AppColors.customBrown),
+            hintStyle: AppTextStyle.mediumHeader.copyWith(
+              color: AppColors.hinttextcolor.withOpacity(0.4),
+            ),
             decoration: const InputDecoration(),
           ),
         ),
@@ -91,8 +93,9 @@ class BusinessNameAddressWidget extends StatelessWidget {
                   controller: TextEditingController(),
                   hintText: AppStrings.addressLineTwoText,
                   borderRadius: 5,
-                  hintStyle: AppTextStyle.mediumHeader
-                      .copyWith(color: AppColors.customBrown),
+                  hintStyle: AppTextStyle.mediumHeader.copyWith(
+                    color: AppColors.hinttextcolor.withOpacity(0.4),
+                  ),
                   decoration: const InputDecoration(),
                 ),
               ),
@@ -106,8 +109,9 @@ class BusinessNameAddressWidget extends StatelessWidget {
                   fillColor: AppColors.peachBackground,
                   controller: TextEditingController(),
                   hintText: AppStrings.pincodeText,
-                  hintStyle: AppTextStyle.mediumHeader
-                      .copyWith(color: AppColors.customBrown),
+                  hintStyle: AppTextStyle.mediumHeader.copyWith(
+                    color: AppColors.hinttextcolor.withOpacity(0.4),
+                  ),
                   decoration: const InputDecoration(),
                 ),
               ),
@@ -125,8 +129,9 @@ class BusinessNameAddressWidget extends StatelessWidget {
                   fillColor: AppColors.peachBackground,
                   controller: TextEditingController(),
                   hintText: AppStrings.stateText,
-                  hintStyle: AppTextStyle.mediumHeader
-                      .copyWith(color: AppColors.customBrown),
+                  hintStyle: AppTextStyle.mediumHeader.copyWith(
+                    color: AppColors.hinttextcolor.withOpacity(0.4),
+                  ),
                   decoration: const InputDecoration(),
                 ),
               ),
@@ -140,8 +145,9 @@ class BusinessNameAddressWidget extends StatelessWidget {
                   fillColor: AppColors.peachBackground,
                   controller: TextEditingController(),
                   hintText: AppStrings.countryText,
-                  hintStyle: AppTextStyle.mediumHeader
-                      .copyWith(color: AppColors.customBrown),
+                  hintStyle: AppTextStyle.mediumHeader.copyWith(
+                    color: AppColors.hinttextcolor.withOpacity(0.4),
+                  ),
                   decoration: const InputDecoration(),
                 ),
               ),

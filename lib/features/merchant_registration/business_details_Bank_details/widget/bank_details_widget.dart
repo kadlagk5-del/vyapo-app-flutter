@@ -18,7 +18,6 @@ class BankDetailsWidget extends StatelessWidget {
         children: [
           Expanded(
             child: Card(
-
               color: AppColors.whiteColor,
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -35,7 +34,9 @@ class BankDetailsWidget extends StatelessWidget {
                         controller: TextEditingController(),
                         borderRadius: 5,
                         hintText: AppStrings.enterGSTPANNumberText,
-                        hintStyle: AppTextStyle.mediumHeader,
+                        hintStyle: AppTextStyle.mediumHeader.copyWith(
+                          color: AppColors.hinttextcolor.withOpacity(0.4),
+                        ),
                         decoration: const InputDecoration(),
                       ),
                     ),

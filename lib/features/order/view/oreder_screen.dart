@@ -19,40 +19,34 @@ class OrderHistoryScreen extends StatelessWidget {
     final controller = Get.find<OrderHistoryController>();
 
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: AppColors.bottomBgColor,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        leading: GestureDetector(
+          onTap: () => Navigator.of(context).pop(),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: SvgPicture.asset(
+              AppImages.backArrowIcon,
+              color: AppColors.black,
+            ),
+          ),
+        ),
+        title: Text(
+          AppStrings.wishlistext,
+          style: AppTextStyle.largeHeader.copyWith(
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
+            color: AppColors.black,
+          ),
+        ),
+      ),
       body: Padding(
-        padding: const EdgeInsets.only(top: 25),
+        padding: EdgeInsets.zero,
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-            Container(
-              color: AppColors.bottomBgColor,
-              padding: const EdgeInsets.only(
-                top: 14,
-                left: 16,
-                right: 16,
-                bottom: 16,
-              ),
-              child: Row(
-                children: [
-                  GestureDetector(
-                    onTap: () => Navigator.of(context).pop(),
-                    child: SvgPicture.asset(
-                      AppImages.backArrowIcon,
-                      color: AppColors.black,
-                    ),
-                  ),
-                  16.width,
-                  Text(
-                    AppStrings.wishlistext,
-                    style: AppTextStyle.largeHeader.copyWith(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.black,
-                    ),
-                  ),
-                ],
-              ),
-            ),
             10.height,
             Center(
               child: SizedBox(

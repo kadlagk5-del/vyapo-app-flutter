@@ -52,146 +52,146 @@ class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.splash,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           Get.lazyPut<SplashController>(() => SplashController());
-          return const SplashScreen();
+          return hcCustomTransitionPage(const SplashScreen());
         },
       ),
       GoRoute(
         path: AppRoutes.welcomeScreen,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           Get.lazyPut<SliderController>(() => SliderController());
-          return const GetStartScreen();
+          return hcCustomTransitionPage(const GetStartScreen());
         },
       ),
       GoRoute(
         path: AppRoutes.loginScreen,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           Get.lazyPut<LoginController>(() => LoginController());
-          return LoginScreen();
+          return hcCustomTransitionPage(LoginScreen());
         },
       ),
       GoRoute(
         path: AppRoutes.groupScreen,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           Get.lazyPut<GroupController>(() => GroupController());
-          return GroupScreen();
+          return hcCustomTransitionPage(const GroupScreen());
         },
       ),
       GoRoute(
         path: AppRoutes.storeDetailsScreen,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           Get.lazyPut<BottomNavigationController>(
               () => BottomNavigationController());
           Get.lazyPut<StoreDetailsController>(() => StoreDetailsController());
-          return const StoreDetailsScreen();
+          return hcCustomTransitionPage(const StoreDetailsScreen());
         },
       ),
       GoRoute(
         path: AppRoutes.otpScreen,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final extra = state.extra as Map<String, dynamic>?;
           final String? phone =
               extra != null ? extra['phone'] as String? : null;
           Get.lazyPut<OtpController>(() => OtpController()..phone = phone);
-          return OtpScreen(phone: phone);
+          return hcCustomTransitionPage(OtpScreen(phone: phone));
         },
       ),
       GoRoute(
         path: AppRoutes.retailHomeScreen,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           Get.lazyPut<BottomNavigationController>(
               () => BottomNavigationController());
           Get.lazyPut<SliderController>(() => SliderController());
           Get.lazyPut<RetailHomeController>(() => RetailHomeController());
-          return const RetailHomeScreen();
+          return hcCustomTransitionPage(const RetailHomeScreen());
         },
       ),
       GoRoute(
         path: AppRoutes.selectBusinessTypeScreen,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           Get.lazyPut<BusinessTypeController>(() => BusinessTypeController());
-          return const SelectBusinessTypeScreen();
+          return hcCustomTransitionPage(const SelectBusinessTypeScreen());
         },
       ),
       GoRoute(
         path: AppRoutes.selectStoreCategory,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           Get.lazyPut<StoreCategoryController>(() => StoreCategoryController());
-          return StoreCategoryScreen();
+          return hcCustomTransitionPage(StoreCategoryScreen());
         },
       ),
       GoRoute(
           path: AppRoutes.wholesaleWelcomeScreen,
-          builder: (context, state) => const WholesaleWelcomeScreen()),
+          pageBuilder: (context, state) => hcCustomTransitionPage(const WholesaleWelcomeScreen())),
       GoRoute(
           path: AppRoutes.storelistScreen,
-          builder: (context, state) => const StoreListingPage()),
+          pageBuilder: (context, state) => hcCustomTransitionPage(const StoreListingPage())),
       GoRoute(
         path: AppRoutes.orderHistoryScreen,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           Get.lazyPut<OrderHistoryController>(() => OrderHistoryController());
-          return const OrderHistoryScreen();
+          return hcCustomTransitionPage(const OrderHistoryScreen());
         },
       ),
       GoRoute(
         path: AppRoutes.cartscreen,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           if (!Get.isRegistered<BottomNavigationController>()) {
             Get.lazyPut<BottomNavigationController>(
                 () => BottomNavigationController());
           }
           Get.lazyPut<CartController>(() => CartController());
-          return const CartScreen();
+          return hcCustomTransitionPage(const CartScreen());
         },
       ),
       GoRoute(
           path: AppRoutes.productGridScreen,
-          builder: (context, state) {
+          pageBuilder: (context, state) {
             if (!Get.isRegistered<BottomNavigationController>()) {
               Get.lazyPut<BottomNavigationController>(
                   () => BottomNavigationController());
             }
-            return const ProductGridScreen();
+            return hcCustomTransitionPage(const ProductGridScreen());
           }),
       GoRoute(
           path: AppRoutes.thankyouscreen,
-          builder: (context, state) => const ThankYouScreen()),
+          pageBuilder: (context, state) => hcCustomTransitionPage(const ThankYouScreen())),
       GoRoute(
         path: AppRoutes.ownerDetailsScreen,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           Get.lazyPut<SliderController>(() => SliderController());
-          return const OwnerDetailsScreen();
+          return hcCustomTransitionPage(const OwnerDetailsScreen());
         },
       ),
       GoRoute(
         path: AppRoutes.selectBusinessCtegoryScreen,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           Get.lazyPut<BusinessCategoryController>(
               () => BusinessCategoryController());
-          return const SelectBusinessCategoryScreen();
+          return hcCustomTransitionPage(const SelectBusinessCategoryScreen());
         },
       ),
       GoRoute(
         path: AppRoutes.bankDetailsScreen,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           Get.lazyPut<BusinessDetailsController>(
               () => BusinessDetailsController());
-          return const BusinessDetailsPage();
+          return hcCustomTransitionPage(const BusinessDetailsPage());
         },
       ),
       GoRoute(
         path: AppRoutes.storeDetailsScreen,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           Get.lazyPut<StoreController>(() => StoreController());
-          return const StoreDetailsScreen();
+          return hcCustomTransitionPage(const StoreDetailsScreen());
         },
       ),
       GoRoute(
         path: AppRoutes.profileScreen,
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           Get.lazyPut<ProfileController>(() => ProfileController());
-          return ProfileScreen();
+          return hcCustomTransitionPage(ProfileScreen());
         },
       ),
     ],
