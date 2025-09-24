@@ -21,6 +21,7 @@ class OtpScreen extends StatelessWidget {
     final screenHeight = MediaQuery.of(context).size.height;
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: AppColors.whiteColor,
       body: GetBuilder<OtpController>(
         builder: (controller) {
@@ -119,10 +120,7 @@ class OtpScreen extends StatelessWidget {
                           color: AppColors.blackColor,
                         ),
                         onPressed: () {
-                          bool isValid = controller.validateAndProceed();
-                          if (isValid) {
-                            context.go(AppRoutes.groupScreen);
-                          }
+                          controller.validateAndProceed();
                         },
                         borderRadius: 12,
                         padding: EdgeInsets.symmetric(

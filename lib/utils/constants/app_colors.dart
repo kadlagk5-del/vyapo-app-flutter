@@ -139,4 +139,5 @@ class AppColors {
   static const Color ratingColor = Color(0xFFB6B6B6);
 
   static const Color prodouctdropdownColor = Color(0xFEEBD380);
+   static const Color hinttextcolor = Color(0xFE856F5B);
 }

@@ -22,7 +22,7 @@ class AncountTypeWidget extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: AppColors.white,
-              borderRadius: BorderRadius.circular(5),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,15 +69,15 @@ class AncountTypeWidget extends StatelessWidget {
                   hint: Text(
                     AppStrings.selectaccountType,
                     style: AppTextStyle.mediumHeader
-                        .copyWith(color: Colors.black54),
+                        .copyWith(color: AppColors.hinttextcolor),
                   ),
                   items: controller.accountTypes.map((accountType) {
                     return DropdownMenuItem<String>(
                       value: accountType,
                       child: Text(
                         accountType,
-                        style: AppTextStyle.mediumHeader
-                            .copyWith(color: AppColors.black),
+                        style: AppTextStyle.mediumHeader.copyWith(
+                            color: AppColors.hinttextcolor.withOpacity(0.4)),
                         overflow: TextOverflow.ellipsis,
                       ),
                     );
@@ -111,8 +111,9 @@ class AncountTypeWidget extends StatelessWidget {
                   controller: controller.accountNumberController,
                   keyboardType: TextInputType.number,
                   hintText: AppStrings.enterYouraccountNumber,
-                  hintStyle: AppTextStyle.mediumHeader
-                      .copyWith(color: AppColors.black),
+                  hintStyle: AppTextStyle.mediumHeader.copyWith(
+                    color: AppColors.hinttextcolor.withOpacity(0.4),
+                  ),
                   fillColor: AppColors.peachBackground,
                   borderRadius: 5,
                   decoration: const InputDecoration(),
@@ -125,8 +126,9 @@ class AncountTypeWidget extends StatelessWidget {
                 CustomTextField(
                   controller: controller.accountNameController,
                   hintText: AppStrings.enterYouraccountName,
-                  hintStyle: AppTextStyle.mediumHeader
-                      .copyWith(color: AppColors.black),
+                  hintStyle: AppTextStyle.mediumHeader.copyWith(
+                    color: AppColors.hinttextcolor.withOpacity(0.4),
+                  ),
                   fillColor: AppColors.peachBackground,
                   borderRadius: 5,
                   decoration: const InputDecoration(),
@@ -139,8 +141,9 @@ class AncountTypeWidget extends StatelessWidget {
                 CustomTextField(
                   controller: controller.ifscController,
                   hintText: AppStrings.enterifscCode,
-                  hintStyle: AppTextStyle.mediumHeader
-                      .copyWith(color: AppColors.black),
+                  hintStyle: AppTextStyle.mediumHeader.copyWith(
+                    color: AppColors.hinttextcolor.withOpacity(0.4),
+                  ),
                   fillColor: AppColors.peachBackground,
                   borderRadius: 5,
                   decoration: const InputDecoration(),

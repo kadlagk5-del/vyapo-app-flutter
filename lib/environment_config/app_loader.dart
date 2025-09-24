@@ -52,6 +52,11 @@ class MyApp extends StatelessWidget {
           useMaterial3: true,
           splashColor: AppColors.transparent,
           highlightColor: AppColors.transparent,
+          appBarTheme: const AppBarTheme(
+            surfaceTintColor: AppColors.transparent,
+            scrolledUnderElevation: 0,
+            elevation: 0,
+          ),
           bottomNavigationBarTheme: const BottomNavigationBarThemeData(elevation: 8.0),
           scaffoldBackgroundColor: AppColors.backgroundColor,
           bottomSheetTheme: const BottomSheetThemeData(
