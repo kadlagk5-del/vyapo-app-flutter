@@ -3,6 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_images.dart';
 import 'package:vyapo_app/utils/constants/app_strings/local_storage_key_strings.dart';
+import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
+import 'package:vyapo_app/utils/themes/app_text_style.dart';
 
 class ToastServices {
   ToastServices._();
@@ -108,7 +110,6 @@ class ToastServices {
     );
   }
 
-  // Improved progress toast methods for download functionality
   static void showProgress(String message) {
     showProgressWithPercentage(message, 0);
   }
@@ -145,7 +146,6 @@ class ToastServices {
     }
   }
 
-  // Helper method to safely dispose notifiers
   static void _disposeNotifiers() {
     try {
       _progressNotifier?.dispose();
@@ -162,19 +162,14 @@ class ToastServices {
     _progressTitleNotifier = null;
   }
 
-  // Enhanced progress toast with determinate progress and smooth updates
-  // Enhanced progress toast with determinate progress and smooth updates
   static void showProgressWithPercentage(String title, int percentage) {
     if (LocalStorageKeyStrings.appNavKey.currentContext != null) {
-      // Initialize notifiers if not already done
       _progressNotifier ??= ValueNotifier<int>(0);
       _progressTitleNotifier ??= ValueNotifier<String>(title);
 
-      // Update values
       _progressNotifier!.value = percentage.clamp(0, 100);
       _progressTitleNotifier!.value = title;
 
-      // Only create new toast if one doesn't exist
       _currentProgressToast ??= ScaffoldMessenger.of(
         LocalStorageKeyStrings.appNavKey.currentContext!,
       ).showSnackBar(
@@ -202,7 +197,6 @@ class ToastServices {
                     title: currentTitle,
                     message:
                         progress == 100 ? 'Completing...' : 'Please wait...',
-                    // Pass progress data as custom content
                     customContent: Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -212,8 +206,8 @@ class ToastServices {
                             Expanded(
                               child: Text(
                                 currentTitle,
-                                style: const TextStyle(
-                                  color: Colors.white,
+                                style: AppTextStyle.mediumNormalText.copyWith(
+                                  color: AppColors.white,
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -221,31 +215,31 @@ class ToastServices {
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            const SizedBox(width: 8),
+                            8.width,
                             Text(
                               '$progress%',
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: AppTextStyle.mediumNormalText.copyWith(
+                                color: AppColors.white,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 8),
+                        8.height,
                         LinearProgressIndicator(
                           value: progress / 100,
-                          backgroundColor: Colors.white.withOpacity(0.2),
+                          backgroundColor: AppColors.white.withOpacity(0.2),
                           valueColor:
                               const AlwaysStoppedAnimation<Color>(Colors.white),
                           minHeight: 4,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        const SizedBox(height: 4),
+                        4.height,
                         Text(
                           progress == 100 ? 'Completing...' : 'Please wait...',
-                          style: TextStyle(
-                            color: Colors.white.withOpacity(0.8),
+                          style: AppTextStyle.mediumNormalText.copyWith(
+                            color: AppColors.white.withOpacity(0.8),
                             fontSize: 12,
                           ),
                         ),
@@ -261,24 +255,19 @@ class ToastServices {
     }
   }
 
-  // Method to update existing progress toast without recreating it
   static void updateProgressWithPercentage(String title, int percentage) {
     if (_progressNotifier != null && _progressTitleNotifier != null) {
-      // Check if notifiers are not disposed before updating
       try {
         _progressNotifier!.value = percentage.clamp(0, 100);
         _progressTitleNotifier!.value = title;
       } catch (e) {
-        // If notifiers are disposed, create new ones
         showProgressWithPercentage(title, percentage);
       }
     } else {
-      // If no progress toast exists, create one
       showProgressWithPercentage(title, percentage);
     }
   }
 
-  // Helper method to dismiss all toasts
   static void dismissAll() {
     if (LocalStorageKeyStrings.appNavKey.currentContext != null) {
       try {
@@ -324,7 +313,8 @@ class _ToastCard extends StatelessWidget {
         color: backgroundColor,
         borderRadius: BorderRadius.circular(12),
         boxShadow: const [
-          BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4)),
+          BoxShadow(
+              color: AppColors.black, blurRadius: 8, offset: Offset(0, 4)),
         ],
       ),
       child: Row(
@@ -332,7 +322,7 @@ class _ToastCard extends StatelessWidget {
         children: [
           if (leadingIcon != null) ...[
             _IconAsset(path: leadingIcon!, width: 20, height: 20),
-            const SizedBox(width: 8),
+            8.width
           ],
           Expanded(
             child: customContent ??
@@ -342,7 +332,7 @@ class _ToastCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: TextStyle(
+                      style: AppTextStyle.mediumNormalText.copyWith(
                         color: textColor,
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -350,10 +340,10 @@ class _ToastCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 4),
+                    4.height,
                     Text(
                       message,
-                      style: TextStyle(
+                      style: AppTextStyle.mediumNormalText.copyWith(
                         color: textColor.withOpacity(0.9),
                         fontSize: 13,
                         fontWeight: FontWeight.w400,
@@ -363,7 +353,7 @@ class _ToastCard extends StatelessWidget {
                 ),
           ),
           if (trailingIcon != null) ...[
-            const SizedBox(width: 8),
+            8.width,
             Container(
               width: 18,
               height: 18,

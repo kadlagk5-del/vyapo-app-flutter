@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:vyapo_app/features/order/controller/order_bottom_controller.dart';
-import 'package:vyapo_app/features/order/order.dart';
+import 'package:vyapo_app/features/order/widget/order_widget.dart';
 
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_images.dart';
