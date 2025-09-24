@@ -71,7 +71,7 @@ class OtpController extends GetxController {
     update([otpFieldKey]);
 
     if (invalidIndexes.isNotEmpty) {
-      ToastServices.error("Please fill all OTP digits");
+      ToastServices.error('Error', 'Please fill all OTP digits');
       return false;
     }
 
@@ -82,7 +82,7 @@ class OtpController extends GetxController {
 
   Future<void> _verifyOtp(String otp) async {
     if (phone == null || phone!.isEmpty) {
-      ToastServices.error('Phone number missing');
+      ToastServices.error('Error', 'Phone number missing');
       return;
     }
     try {
@@ -93,13 +93,16 @@ class OtpController extends GetxController {
       await Future.delayed(const Duration(milliseconds: 300));
       hideLoadingDialog();
       await Future.delayed(const Duration(milliseconds: 100));
+      ToastServices.success('Success', 'OTP verified');
+
+      await Future.delayed(const Duration(milliseconds: 1200));
       final navContext = LocalStorageKeyStrings.appNavKey.currentContext;
       if (navContext != null) {
         navContext.go(AppRoutes.groupScreen);
       }
     } catch (e) {
       hideLoadingDialog();
-      ToastServices.error('OTP verification failed');
+      ToastServices.error('Error', 'OTP verification failed');
     }
   }
 

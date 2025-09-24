@@ -106,10 +106,13 @@ class LoginController extends GetxController {
       try {
         final repo = LoginRepository();
         await repo.requestOtp(phone: identifier);
+        ToastServices.success('Success', 'OTP sent');
+
+        await Future.delayed(const Duration(milliseconds: 1200));
         final navContext = LocalStorageKeyStrings.appNavKey.currentContext;
         navContext?.push(AppRoutes.otpScreen, extra: {'phone': identifier});
       } catch (e) {
-        ToastServices.error('OTP request failed');
+        ToastServices.error('Error', 'OTP request failed');
       } finally {
         isLoading = false;
         update([uiKey]);
@@ -120,7 +123,7 @@ class LoginController extends GetxController {
 
     final String password = passwordController.text.trim();
     if (password.isEmpty) {
-      ToastServices.warning('Password is required');
+      ToastServices.warning('Warning', 'Password is required');
       return;
     }
 
@@ -134,13 +137,16 @@ class LoginController extends GetxController {
       await Future.delayed(const Duration(milliseconds: 300));
       hideLoadingDialog();
       await Future.delayed(const Duration(milliseconds: 100));
+      ToastServices.success('Success', 'Login successful');
+
+      await Future.delayed(const Duration(milliseconds: 1200));
       final navContext = LocalStorageKeyStrings.appNavKey.currentContext;
       if (navContext != null) {
         navContext.go(AppRoutes.groupScreen);
       }
     } catch (e) {
       hideLoadingDialog();
-      ToastServices.error('Login failed');
+      ToastServices.error('Error', 'Login failed');
     } finally {
       isLoading = false;
       update([uiKey]);

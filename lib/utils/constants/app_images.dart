@@ -71,6 +71,8 @@ class AppImages {
   static const String cameraIcon = 'assets/images/camera_icon.svg';
   static const String userIcon = 'assets/images/person_icon.svg';
   static const String checkIcon = 'assets/images/check.svg';
+   static const String check2Icon = 'assets/images/check2.svg';
+    static const String check3Icon = 'assets/images/check3.png';
   static const String check1Icon = 'assets/images/check1.gif';
   static const String removeIcon = 'assets/images/remove.svg';
   static const String savekIcon = 'assets/images/save.svg';
