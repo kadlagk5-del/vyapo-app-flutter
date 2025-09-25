@@ -71,8 +71,8 @@ class AppImages {
   static const String cameraIcon = 'assets/images/camera_icon.svg';
   static const String userIcon = 'assets/images/person_icon.svg';
   static const String checkIcon = 'assets/images/check.svg';
-   static const String check2Icon = 'assets/images/check2.svg';
-    static const String check3Icon = 'assets/images/check3.png';
+  static const String check2Icon = 'assets/images/check2.svg';
+  static const String tostcheckIcon = 'assets/images/toast_check.png';
   static const String check1Icon = 'assets/images/check1.gif';
   static const String removeIcon = 'assets/images/remove.svg';
   static const String savekIcon = 'assets/images/save.svg';
@@ -89,6 +89,7 @@ class AppImages {
   static const String searchbar = 'assets/images/searchbar.svg';
   static const String rightarrow = 'assets/images/right_arrow.svg';
   static const String shirt = 'assets/images/shirt.png';
+  static const String error = 'assets/images/error.png';
   static const String blueseaimage = 'assets/images/blueseaimage.png';
 
   //store details images

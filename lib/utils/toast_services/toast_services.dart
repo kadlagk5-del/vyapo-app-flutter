@@ -56,7 +56,7 @@ class ToastServices {
       message: message,
       backgroundColor: AppColors.greenAccentColor,
       textColor: AppColors.whiteColor,
-      leadingIcon: AppImages.check3Icon,
+      leadingIcon: AppImages.tostcheckIcon,
       trailingIcon: AppImages.bellIcon,
       bubbleColor: AppColors.backgroundColor,
     );
@@ -68,7 +68,7 @@ class ToastServices {
       message: message,
       backgroundColor: AppColors.pinkColor,
       textColor: AppColors.whiteColor,
-      leadingIcon: AppImages.backArrowIcon,
+      leadingIcon: AppImages.error,
       trailingIcon: AppImages.bellIcon,
       bubbleColor: AppColors.backgroundColor,
     );

@@ -14,6 +14,7 @@ class CustomTextField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final String? errorText;
   final Color? cursorColor;
+  final InputDecoration? decoration;
 
   const CustomTextField({
     super.key,
@@ -28,30 +29,40 @@ class CustomTextField extends StatelessWidget {
     this.onChanged,
     this.errorText,
     this.cursorColor,
-    required InputDecoration decoration,
+    this.decoration,
   });
 
   @override
   Widget build(BuildContext context) {
+    final InputDecoration baseDecoration = InputDecoration(
+      hintText: hintText,
+      hintStyle: hintStyle ??
+          AppTextStyle.mediumNormalText.copyWith(
+            color: AppColors.hintTextColor,
+          ),
+      filled: true,
+      fillColor: fillColor,
+      suffixIcon: suffixIcon,
+      errorText: errorText,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(borderRadius),
+        borderSide: BorderSide.none,
+      ),
+    );
+
     return TextField(
       controller: controller,
       obscureText: obscureText,
       onChanged: onChanged,
       cursorColor: cursorColor,
-      decoration: InputDecoration(
-        hintText: hintText,
-        hintStyle: hintStyle ??
-            AppTextStyle.mediumNormalText.copyWith(
-              color: AppColors.hintTextColor,
-            ),
-        filled: true,
-        fillColor: fillColor,
-        suffixIcon: suffixIcon,
-        errorText: errorText,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(borderRadius),
-          borderSide: BorderSide.none,
-        ),
+      decoration: baseDecoration.copyWith(
+        // If a custom decoration is provided, overlay its fields
+        prefixIcon: decoration?.prefixIcon ?? baseDecoration.prefixIcon,
+        suffixIcon: decoration?.suffixIcon ?? baseDecoration.suffixIcon,
+        enabledBorder: decoration?.enabledBorder ?? baseDecoration.enabledBorder,
+        focusedBorder: decoration?.focusedBorder ?? baseDecoration.focusedBorder,
+        border: decoration?.border ?? baseDecoration.border,
+        contentPadding: decoration?.contentPadding ?? baseDecoration.contentPadding,
       ),
     );
   }
