@@ -23,10 +23,13 @@ class OrderHistoryScreen extends StatelessWidget {
         backgroundColor: AppColors.bottomBgColor,
         elevation: 0,
         scrolledUnderElevation: 0,
+        leadingWidth: 48,
         leading: GestureDetector(
-          onTap: () => Navigator.of(context).pop(),
+          onTap: () {
+            Navigator.pop(context); 
+          },
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(13),
             child: SvgPicture.asset(
               AppImages.backArrowIcon,
               color: AppColors.black,
@@ -34,10 +37,10 @@ class OrderHistoryScreen extends StatelessWidget {
           ),
         ),
         title: Text(
-          AppStrings.wishlistext,
+          AppStrings.myorderText,
           style: AppTextStyle.largeHeader.copyWith(
             fontSize: 20,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w700,
             color: AppColors.black,
           ),
         ),
@@ -69,8 +72,8 @@ class OrderHistoryScreen extends StatelessWidget {
                       padding: const EdgeInsets.all(12),
                       child: SvgPicture.asset(
                         AppImages.searchbar,
-                        height: 22,
-                        width: 24,
+                        height: 20,
+                        width: 20,
                         color: AppColors.resendOtpTextColor,
                       ),
                     ),
