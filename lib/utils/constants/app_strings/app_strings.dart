@@ -186,4 +186,5 @@ class AppStrings {
   static const String locationDetailText = "Main Road Paratwada";
   static const String contactDetailsText = "Contact Details";
   static const String emailIdText = " Vikasbhatkule@gmail.com";
+   static const String myorderText = "My Orders";
 }
