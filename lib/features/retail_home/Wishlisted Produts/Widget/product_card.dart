@@ -52,13 +52,13 @@ class ProductCard extends StatelessWidget {
                             style: AppTextStyle.mediumHeader.copyWith(
                                 fontSize: 13, fontWeight: FontWeight.w700),
                           ),
-                          SizedBox(height: 4),
+                          4.height,
                           Text(
                             p.price,
                             style: AppTextStyle.mediumHeader.copyWith(
                                 fontSize: 13, fontWeight: FontWeight.w700),
                           ),
-                          SizedBox(height: 4),
+                          4.height,
                           Row(
                             children: [
                               Text(p.rating),
