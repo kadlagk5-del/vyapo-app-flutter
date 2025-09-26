@@ -24,7 +24,7 @@ class ProductCard extends StatelessWidget {
         child: Column(
           children: [
             Expanded(
-              flex: 2,
+              flex: 1,
               child: ClipRRect(
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(0)),
@@ -35,73 +35,75 @@ class ProductCard extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(
-              child: Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        p.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyle.mediumHeader.copyWith(
-                            fontSize: 13, fontWeight: FontWeight.w700),
-                      ),
-                      Text(
-                        p.price,
-                        style: AppTextStyle.mediumHeader.copyWith(
-                            fontSize: 13, fontWeight: FontWeight.w700),
-                      ),
-                      Row(
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(p.rating),
-                          4.width,
-                          SvgPicture.asset(
-                            AppImages.star,
-                            height: 12,
-                            width: 16,
+                          Text(
+                            p.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyle.mediumHeader.copyWith(
+                                fontSize: 13, fontWeight: FontWeight.w700),
                           ),
-                          4.width,
-                          Text("| ${p.reviews}",
-                              style: AppTextStyle.mediumNormalText
-                                  .copyWith(fontSize: 12)),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          SizedBox(
-                            height: 30,
-                            child: Expanded(
-                              child: PrimaryElevatedButton(
-                                buttonColor: AppColors.resendOtpTextColor,
-                                textColor: AppColors.white,
-                                label: AppStrings.buytext,
-                                textStyle: AppTextStyle.mediumNormalText
-                                    .copyWith(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColors.white),
-                                onPressed: () {
-                                  context
-                                      .push(AppRoutes.orderHistoryScreen);
-                                },
-                                borderRadius: 4,
+                          SizedBox(height: 4),
+                          Text(
+                            p.price,
+                            style: AppTextStyle.mediumHeader.copyWith(
+                                fontSize: 13, fontWeight: FontWeight.w700),
+                          ),
+                          SizedBox(height: 4),
+                          Row(
+                            children: [
+                              Text(p.rating),
+                              4.width,
+                              SvgPicture.asset(
+                                AppImages.star,
+                                height: 12,
+                                width: 16,
                               ),
-                            ),
-                          ),
-                          Spacer(),
-                          SvgPicture.asset(
-                            AppImages.removeIcon,
-                            height: 16,
-                            width: 16,
+                              4.width,
+                              Text("| ${p.reviews}",
+                                  style: AppTextStyle.mediumNormalText
+                                      .copyWith(fontSize: 12)),
+                            ],
                           ),
                         ],
-                      )
-                    ],
-                  ),
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        SizedBox(
+                          height: 30,
+                          child: PrimaryElevatedButton(
+                            buttonColor: AppColors.resendOtpTextColor,
+                            textColor: AppColors.white,
+                            label: AppStrings.buytext,
+                            textStyle: AppTextStyle.mediumNormalText.copyWith(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.white),
+                            onPressed: () {
+                              context.push(AppRoutes.orderHistoryScreen);
+                            },
+                            borderRadius: 4,
+                          ),
+                        ),
+                        Spacer(),
+                        SvgPicture.asset(
+                          AppImages.removeIcon,
+                          height: 16,
+                          width: 16,
+                        ),
+                      ],
+                    )
+                  ],
                 ),
               ),
             )

@@ -68,6 +68,13 @@ class ProductController {
         rating: "4.0",
         reviews: "15",
       ),
+      Product(
+        img: AppImages.wash4,
+        title: "Formal Cotton Shirt",
+        price: "₹399",
+        rating: "4.1",
+        reviews: "28",
+      ),
     ];
   }
 }
