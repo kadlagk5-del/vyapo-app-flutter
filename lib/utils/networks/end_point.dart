@@ -20,6 +20,8 @@ class EndPoint {
       'http://$transactionBaseUrl/transactions_by_filter';
   static String transactionBalenceApi = 'http://$transactionBaseUrl/balance';
   static String getProfileData = "/auth/api/users/client";
+  static String getProductCategories(String clientId) =>
+      '/auth/api/product-category/client/$clientId/categories';
 
   static String updateUserProfilePath(
           {required String clientId, required String userId}) =>
