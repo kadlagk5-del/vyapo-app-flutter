@@ -3,23 +3,23 @@ import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
 import 'package:vyapo_app/utils/themes/app_text_style.dart';
 
 class BusinessCardWidget extends StatelessWidget {
-  final Color backgroundColor;
-  final String imagePath;
+  final Color? backgroundColor;
+  final String? imagePath;
   final String title;
-  final String description;
-  final Color titleColor;
-  final Color descriptionTextColor;
+  final String? description;
+  final Color? titleColor;
+  final Color? descriptionTextColor;
   final VoidCallback? onTap;
   final bool isImageOnRight;
 
   const BusinessCardWidget({
     Key? key,
-    required this.backgroundColor,
-    required this.imagePath,
+    this.backgroundColor,
+    this.imagePath,
     required this.title,
-    required this.description,
-    this.titleColor = Colors.white,
-    this.descriptionTextColor = Colors.white70,
+    this.description,
+    this.titleColor,
+    this.descriptionTextColor,
     this.onTap,
     this.isImageOnRight = true,
   }) : super(key: key);
@@ -32,7 +32,7 @@ class BusinessCardWidget extends StatelessWidget {
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: backgroundColor,
+          color: backgroundColor ?? Colors.white,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
@@ -60,55 +60,57 @@ class BusinessCardWidget extends StatelessWidget {
           children: [
             Text(
               title,
-              style:AppTextStyle.veryLargeHeader.copyWith(color: titleColor)
+              style: AppTextStyle.veryLargeHeader.copyWith(color: titleColor ?? Colors.black),
             ),
             12.height,
-            Text(
-              description,
-              style: AppTextStyle.mediumHeader.copyWith(color: descriptionTextColor,height: 1.4)
-             ,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-            ),
+            if ((description ?? '').isNotEmpty)
+              Text(
+                description!,
+                style: AppTextStyle.mediumHeader
+                    .copyWith(color: descriptionTextColor ?? Colors.black54, height: 1.4),
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
           ],
         ),
       ),
       16.width,
-      Expanded(
-        flex: 1,
-        child: _buildImageContainer(),
-      ),
+      if ((imagePath ?? '').isNotEmpty)
+        Expanded(
+          flex: 1,
+          child: _buildImageContainer(),
+        ),
     ];
   }
 
   List<Widget> _buildLeftImageLayout() {
     return [
-      Expanded(
-        flex: 1,
-        child: _buildImageContainer(),
-      ),
+      if ((imagePath ?? '').isNotEmpty)
+        Expanded(
+          flex: 1,
+          child: _buildImageContainer(),
+        ),
       16.height,
       Expanded(
         flex: 2,
         child: Column(
-          crossAxisAlignment:
-              CrossAxisAlignment.end, 
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Text(
               title,
-              textAlign: TextAlign.right, 
-              style:AppTextStyle.veryLargeHeader.copyWith(color: titleColor) 
-            
+              textAlign: TextAlign.right,
+              style: AppTextStyle.veryLargeHeader.copyWith(color: titleColor ?? Colors.black),
             ),
             12.height,
-            Text(
-              description,
-              textAlign: TextAlign.right,
-              style: AppTextStyle.mediumHeader.copyWith(color: descriptionTextColor,height: 1.4)
-             ,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-            ),
+            if ((description ?? '').isNotEmpty)
+              Text(
+                description!,
+                textAlign: TextAlign.right,
+                style: AppTextStyle.mediumHeader
+                    .copyWith(color: descriptionTextColor ?? Colors.black54, height: 1.4),
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
           ],
         ),
       ),
@@ -124,7 +126,7 @@ class BusinessCardWidget extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: Image.network(
-          imagePath,
+          imagePath!,
           height: 50,
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) {

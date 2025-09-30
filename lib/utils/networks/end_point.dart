@@ -16,12 +16,20 @@ class EndPoint {
   static const String getDeviceUrl = '/auth/api/clients/';
   static const String groupScreenUrl='/auth/api/clients';
   static const String saveFirebaseToken = '/auth/api/firebase-tokens';
+  static const String createBusiness = '/auth/api/business/';
   static String transactionUrl =
       'http://$transactionBaseUrl/transactions_by_filter';
   static String transactionBalenceApi = 'http://$transactionBaseUrl/balance';
   static String getProfileData = "/auth/api/users/client";
   static String getProductCategories(String clientId) =>
       '/auth/api/product-category/client/$clientId/categories';
+  static String getProductSubcategories(String clientId) =>
+      '/auth/api/product-subcategory/client/$clientId/subcategories';
+  static String getAllProducts(String clientId) =>
+      '/auth/api/product/client/$clientId/get-products';
+
+  // Merchant Registration - Business Types
+  static const String getBusinessTypes = '/auth/api/business/business_types';
 
   static String updateUserProfilePath(
           {required String clientId, required String userId}) =>

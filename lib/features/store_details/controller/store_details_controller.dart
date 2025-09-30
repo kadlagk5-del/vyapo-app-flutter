@@ -1,52 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:vyapo_app/features/store_details/models/get_all_product_model.dart';
+import 'package:vyapo_app/features/store_details/repository/product_repository.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:vyapo_app/utils/constants/app_strings/local_storage_key_strings.dart';
+import 'package:vyapo_app/utils/dependency_locator.dart';
+import 'package:vyapo_app/utils/networks/network_service.dart';
 
 class StoreDetailsController extends GetxController {
   String selectedValue = "All";
   final String productId = "products";
 
-  final List<Map<String, dynamic>> products = [
-    {
-      "name": "Cotton Solid Slim Fit Casual shirt",
-      "price": 499,
-      "category": "Men",
-      "image": "assets/images/blueseaimage.png",
-    },
-    {
-      "name": "Cotton Solid Slim Fit Casual shirt",
-      "price": 350,
-      "category": "Men",
-      "image": "assets/images/grey_tree.png.png",
-    },
-    {
-      "name": "Cotton Solid Slim Fit Casual shirt",
-      "price": 299,
-      "category": "Women",
-      "image": "assets/images/shirt.png",
-    },
-    {
-      "name": "Cotton Solid Slim Fit Casual shirt",
-      "price": 499,
-      "category": "Men",
-      "image": "assets/images/blueseaimage.png",
-    },
-    {
-      "name": "Cotton Solid Slim Fit Casual shirt",
-      "price": 350,
-      "category": "Men",
-      "image": "assets/images/grey_tree.png.png",
-    },
-    {
-      "name": "Cotton Solid Slim Fit Casual shirt",
-      "price": 299,
-      "category": "Women",
-      "image": "assets/images/shirt.png",
-    },
-  ];
+  final ProductRepository _repo = ProductRepository();
+  List<ProductDatum> products = [];
+  bool isLoading = false;
+  String errorMessage = '';
 
-  List<Map<String, dynamic>> get filteredProducts {
-    if (selectedValue == "All") return products;
-    return products.where((p) => p["category"] == selectedValue).toList();
+  List<ProductDatum> get filteredProducts {
+    // No category data provided from API model mapping yet; show all
+    return products;
   }
 
   void changeCategory(String value) {
@@ -74,6 +46,34 @@ class StoreDetailsController extends GetxController {
   int selectedIndex = 0;
 
   final List<String> tabs = ["About", "Reviews", "Products"];
+
+  @override
+  void onInit() {
+    super.onInit();
+    // Ensure auth header is present
+    final box = GetStorage();
+    final token = (box.read(LocalStorageKeyStrings.authToken) ?? '').toString();
+    if (token.isNotEmpty) {
+      final service = getIt<NetworkService>();
+      service.updateAuthToken(token);
+    }
+    _loadProducts();
+  }
+
+  Future<void> _loadProducts() async {
+    try {
+      isLoading = true;
+      errorMessage = '';
+      update([productId]);
+      final list = await _repo.fetchProducts();
+      products = list;
+    } catch (_) {
+      errorMessage = 'Failed to load products';
+    } finally {
+      isLoading = false;
+      update([productId]);
+    }
+  }
 
   void changeTab(int index) {
     selectedIndex = index;

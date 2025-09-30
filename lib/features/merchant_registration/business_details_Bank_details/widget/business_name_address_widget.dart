@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/controller/business_details_controller.dart';
 import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/widget/registration_details_card_widget.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
@@ -11,6 +13,7 @@ class BusinessNameAddressWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ctrl = Get.find<BusinessDetailsController>();
     return Card(
         color: AppColors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -29,7 +32,7 @@ class BusinessNameAddressWidget extends StatelessWidget {
                       child: CustomTextField(
                         borderRadius: 5,
                         fillColor: AppColors.peachBackground,
-                        controller: TextEditingController(),
+                        controller: ctrl.businessName,
                         hintText: AppStrings.dhoteeTextileLimitedText,
                         hintStyle: AppTextStyle.mediumHeader.copyWith(
                           color: AppColors.hinttextcolor.withOpacity(0.4),
@@ -67,6 +70,7 @@ class BusinessNameAddressWidget extends StatelessWidget {
   }
 
   Widget _buildAddressFields() {
+    final ctrl = Get.find<BusinessDetailsController>();
     return Column(
       children: [
         SizedBox(
@@ -74,7 +78,7 @@ class BusinessNameAddressWidget extends StatelessWidget {
           child: CustomTextField(
             fillColor: AppColors.peachBackground,
             borderRadius: 5,
-            controller: TextEditingController(),
+            controller: ctrl.addressLine1,
             hintText: AppStrings.addressLineOneText,
             hintStyle: AppTextStyle.mediumHeader.copyWith(
               color: AppColors.hinttextcolor.withOpacity(0.4),
@@ -90,7 +94,7 @@ class BusinessNameAddressWidget extends StatelessWidget {
                 height: 40,
                 child: CustomTextField(
                   fillColor: AppColors.peachBackground,
-                  controller: TextEditingController(),
+                  controller: ctrl.addressLine2,
                   hintText: AppStrings.addressLineTwoText,
                   borderRadius: 5,
                   hintStyle: AppTextStyle.mediumHeader.copyWith(
@@ -107,7 +111,7 @@ class BusinessNameAddressWidget extends StatelessWidget {
                 child: CustomTextField(
                   borderRadius: 5,
                   fillColor: AppColors.peachBackground,
-                  controller: TextEditingController(),
+                  controller: ctrl.pincode,
                   hintText: AppStrings.pincodeText,
                   hintStyle: AppTextStyle.mediumHeader.copyWith(
                     color: AppColors.hinttextcolor.withOpacity(0.4),
@@ -127,7 +131,7 @@ class BusinessNameAddressWidget extends StatelessWidget {
                 child: CustomTextField(
                   borderRadius: 5,
                   fillColor: AppColors.peachBackground,
-                  controller: TextEditingController(),
+                  controller: ctrl.state,
                   hintText: AppStrings.stateText,
                   hintStyle: AppTextStyle.mediumHeader.copyWith(
                     color: AppColors.hinttextcolor.withOpacity(0.4),
@@ -143,7 +147,7 @@ class BusinessNameAddressWidget extends StatelessWidget {
                 child: CustomTextField(
                   borderRadius: 5,
                   fillColor: AppColors.peachBackground,
-                  controller: TextEditingController(),
+                  controller: ctrl.country,
                   hintText: AppStrings.countryText,
                   hintStyle: AppTextStyle.mediumHeader.copyWith(
                     color: AppColors.hinttextcolor.withOpacity(0.4),

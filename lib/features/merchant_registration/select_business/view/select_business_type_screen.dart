@@ -51,34 +51,68 @@ class SelectBusinessTypeScreen extends StatelessWidget {
             ),
             10.height,
             Expanded(
-              child: GetBuilder<BusinessTypeController>(
-                 id: controller.businessList,
-                builder: (controller) {
-                  return ListView.builder(
-                    itemCount: BusinessTypeController.businessTypes.length,
-                    itemBuilder: (context, index) {
-                      final businessType =
-                          BusinessTypeController.businessTypes[index];
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 16),
-                        child: BusinessCardWidget(
-                          backgroundColor: businessType['backgroundColor'],
-                          titleColor: businessType['titleColor'],
-                          descriptionTextColor:
-                              businessType['descriptionTextColor'],
-                          imagePath: businessType['imagePath'],
-                          title: businessType['title'],
-                          description: businessType['description'],
-                          isImageOnRight: index % 2 == 0,
-                          onTap: () {
-                            controller.selectBusinessType(index);
-                            context.push(AppRoutes.selectBusinessCtegoryScreen);
-                          },
-                        ),
-                      );
+              child: Column(
+                children: [
+                  GetBuilder<BusinessTypeController>(
+                    id: controller.loadingId,
+                    builder: (c) {
+                      if (c.isLoading) {
+                        return const Padding(
+                          padding: EdgeInsets.only(top: 32),
+                          child: Center(child: CircularProgressIndicator()),
+                        );
+                      }
+                      return const SizedBox.shrink();
                     },
-                  );
-                },
+                  ),
+                  GetBuilder<BusinessTypeController>(
+                    id: controller.errorId,
+                    builder: (c) {
+                      if (c.errorMessage.isNotEmpty) {
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 32),
+                          child: Column(
+                            children: [
+                              Text(c.errorMessage),
+                              8.height,
+                              ElevatedButton(
+                                onPressed: () => c.fetchBusinessTypes(),
+                                child: const Text('Retry'),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                      return const SizedBox.shrink();
+                    },
+                  ),
+                  Expanded(
+                    child: GetBuilder<BusinessTypeController>(
+                      id: controller.businessList,
+                      builder: (c) {
+                        return ListView.builder(
+                          itemCount: c.businessTypes.length,
+                          itemBuilder: (context, index) {
+                            final item = c.businessTypes[index];
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 16),
+                              child: BusinessCardWidget(
+                                title: item.businessType ?? '',
+                                description: null,
+                                imagePath: null,
+                                isImageOnRight: index % 2 == 0,
+                                onTap: () {
+                                  c.selectBusinessType(index);
+                                  context.push(AppRoutes.selectBusinessCtegoryScreen);
+                                },
+                              ),
+                            );
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
