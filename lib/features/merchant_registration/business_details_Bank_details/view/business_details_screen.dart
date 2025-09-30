@@ -85,20 +85,44 @@ class BusinessDetailsPage extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.all(10),
-                      child: PrimaryElevatedButton(
-                        buttonColor: AppColors.nextBtnColor,
-                        width: double.infinity,
-                        textColor: AppColors.blackTextColor,
-                        fontSize: 20,
-                        borderRadius: 12,
-                        height: 50,
-                        onPressed: () {
-                          context.push(AppRoutes.thankyouscreen);
-                        },
-                        label: AppStrings.nextText,
-                      ),
+                    GetBuilder<BusinessDetailsController>(
+                      id: controller.submitId,
+                      builder: (c) {
+                        return Column(
+                          children: [
+                            if (c.submitError.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 8),
+                                child: Text(c.submitError, style: AppTextStyle.mediumHeader.copyWith(color: Colors.red)),
+                              ),
+                            Padding(
+                              padding: const EdgeInsets.all(10),
+                              child: PrimaryElevatedButton(
+                                buttonColor: AppColors.nextBtnColor,
+                                width: double.infinity,
+                                textColor: AppColors.blackTextColor,
+                                fontSize: 20,
+                                borderRadius: 12,
+                                height: 50,
+                                onPressed: c.isSubmitting
+                                    ? null
+                                    : () async {
+                                        if (controller.currentPage < controller.pages.length - 1) {
+                                          controller.nextPage();
+                                        } else {
+                                          await controller.submit();
+                                          if (controller.submitError.isEmpty) {
+                                            // Navigate on success
+                                            context.push(AppRoutes.thankyouscreen);
+                                          }
+                                        }
+                                      },
+                                label: c.isSubmitting ? 'Please wait...' : AppStrings.nextText,
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                     ),
                   ],
                 ),

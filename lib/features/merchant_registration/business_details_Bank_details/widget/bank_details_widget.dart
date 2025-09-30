@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:vyapo_app/features/merchant_registration/business_details_Bank_details/controller/business_details_controller.dart';
 import 'package:vyapo_app/utils/constants/app_colors.dart';
 import 'package:vyapo_app/utils/constants/app_strings/app_strings.dart';
 import 'package:vyapo_app/utils/extension/sized_box_extension.dart';
@@ -13,6 +14,7 @@ class BankDetailsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final details = Get.find<BusinessDetailsController>();
     return Scaffold(
       body: Column(
         children: [
@@ -31,7 +33,7 @@ class BankDetailsWidget extends StatelessWidget {
                       height: 40,
                       child: CustomTextField(
                         fillColor: AppColors.peachBackground,
-                        controller: TextEditingController(),
+                        controller: details.gstin,
                         borderRadius: 5,
                         hintText: AppStrings.enterGSTPANNumberText,
                         hintStyle: AppTextStyle.mediumHeader.copyWith(
